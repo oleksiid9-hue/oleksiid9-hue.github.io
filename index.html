@@ -661,9 +661,11 @@ document.querySelectorAll('.cf').forEach(sec=>{
 
 // AI-фото оживають: наведи мишку (на телефоні — натисни) на центральне фото, і грає його відео
 document.querySelectorAll('.cf-item.live').forEach(it=>{const v=it.querySelector('video'),w=it.closest('.cf'),hov=()=>matchMedia('(hover:hover)').matches;
-  const go=()=>{it.classList.add('play');v.play().catch(()=>{})};
+  // відео запускаємо одразу в момент дотику (телефони дозволяють відтворення лише так), а показуємо після лазера
+  const go=()=>{if(it._z)it.classList.add('play')};
   const on=()=>{if(!it.classList.contains('on')||it._z)return;if(v.preload==='none')v.preload='auto';it._z=1;w.classList.add('rage');window.botTease&&window.botTease(true);
-    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches)window.botZap(it,()=>{if(it._z)go()});else go();if(!hov())w.dispatchEvent(new Event('mouseenter'))};
+    try{v.currentTime=0}catch(_){}v.play().catch(()=>{});
+    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(it,go);setTimeout(go,1400)}else go();if(!hov())w.dispatchEvent(new Event('mouseenter'))};
   const off=()=>{if(!it._z)return;it._z=0;window.botZap&&window.botZap(null);it.classList.remove('play');w.classList.remove('rage');window.botTease&&window.botTease(false);v.pause();if(!hov())w.dispatchEvent(new Event('mouseleave'))};
   it._off=off;
   it.addEventListener('mouseenter',()=>{if(hov())on()});
@@ -672,11 +674,12 @@ document.querySelectorAll('.cf-item.live').forEach(it=>{const v=it.querySelector
 
 // hero і «про мене»: так само оживають від наведення (на телефоні — від натискання)
 document.querySelectorAll('figure[data-live]').forEach(fig=>{const img=fig.querySelector('img'),v=document.createElement('video');
-  fig.classList.add('livefig');v.src=fig.dataset.live;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');
+  fig.classList.add('livefig');v.src=fig.dataset.live;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');
   v.style.objectPosition=getComputedStyle(img).objectPosition;fig.appendChild(v);
-  const hov=()=>matchMedia('(hover:hover)').matches,go=()=>{fig.classList.add('play');v.play().catch(()=>{})};
+  const hov=()=>matchMedia('(hover:hover)').matches,go=()=>{if(fig._z)fig.classList.add('play')};
   const on=()=>{if(fig._z)return;fig._z=1;if(v.preload==='none')v.preload='auto';fig.classList.add('on-rage');window.botTease&&window.botTease(true);
-    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches)window.botZap(fig,()=>{if(fig._z)go()});else go()};
+    try{v.currentTime=0}catch(_){}v.play().catch(()=>{});
+    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(fig,go);setTimeout(go,1400)}else go()};
   const off=()=>{if(!fig._z)return;fig._z=0;window.botZap&&window.botZap(null);fig.classList.remove('play','on-rage');window.botTease&&window.botTease(false);v.pause()};
   fig.addEventListener('mouseenter',()=>{if(hov())on()});fig.addEventListener('mouseleave',()=>{if(hov())off()});
   fig.addEventListener('click',()=>{if(!hov())fig._z?off():on()});
