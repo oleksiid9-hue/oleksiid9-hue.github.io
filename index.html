@@ -705,14 +705,14 @@ document.querySelectorAll('figure[data-live]').forEach(fig=>{const img=fig.query
   new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)off()})).observe(fig);});
 
 // якщо людина довго стоїть на одному місці — робот сам пускає лазер і оживляє фото на екрані
-(()=>{let last=Date.now(),autoY=-1e6,autoEl=null;const bump=()=>{last=Date.now()};
+(()=>{let last=Date.now();const bump=()=>{last=Date.now()};
   ['scroll','pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,bump,{passive:true}));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.target._off)e.target._off()}));
   document.querySelectorAll('.cf-live .cf-item.live').forEach(el=>io.observe(el));
   setInterval(()=>{if(document.hidden||Date.now()-last<1000)return;
     if(document.querySelector('.cf-item.live.play,.livefig.play'))return;
-    const c=[...document.querySelectorAll('.cf-live .cf-item.live.on,figure.livefig')].find(el=>{const r=el.getBoundingClientRect();return r.height>0&&r.top>30&&r.bottom<innerHeight-10});
-    if(!c||!c._on||(c===autoEl&&Math.abs(scrollY-autoY)<5))return;autoY=scrollY;autoEl=c;c._on()},250)})();
+    const c=[...document.querySelectorAll('.cf-live .cf-item.live.on,figure.livefig')].find(el=>{const r=el.getBoundingClientRect();const vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return r.height>0&&vis>r.height*.6});
+    if(c&&c._on)c._on()},250)})();
 
 // швидке завантаження: спершу перший екран, а коли він готовий — тихо підвантажуємо решту фото й відео
 (()=>{const c=navigator.connection||{},slow=c.saveData||/2g/.test(c.effectiveType||'');
