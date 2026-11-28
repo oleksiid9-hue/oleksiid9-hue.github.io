@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oleksii — websites, AI avatars and video</title>
 <meta name="description" content="Turnkey website design, AI avatars and video for business. Oleksii's portfolio.">
@@ -158,6 +161,7 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .svc .card.has-open .svc-fold{display:inline-flex}
 .svc .note{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);color:var(--mute);font-size:14px}
 .svc .note b{color:var(--green);font-weight:600}
+.svc .note b.dev{color:var(--red)}
 
 /* портфоліо */
 .works{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -195,6 +199,36 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
   transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .9s,filter .9s;cursor:pointer;border:1px solid var(--line);overflow:hidden;background:#050806;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .cf-item.on{border-color:var(--green);box-shadow:0 0 34px rgba(var(--g-rgb),.28),0 30px 60px rgba(0,0,0,.6)}
 .cf-item img,.cf-item video{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;pointer-events:none}
+/* AI-фото оживають при наведенні */
+.cf-item.live video{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+.cf-item.live.play video{opacity:1}
+/* робот злиться, коли фото оживає: фон під фото червоніє з поміхами, саме фото лишається чистим */
+.cf-live .cf-stage{isolation:isolate}
+.cf-live .cf-stage::before,.cf-live .cf-stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.cf-live .cf-stage::before{background:radial-gradient(32% 60% at 50% 46%,rgba(200,30,60,.45),rgba(200,30,60,.12) 60%,transparent 80%),repeating-linear-gradient(0deg,rgba(255,40,70,.09) 0 1px,transparent 1px 4px)}
+.cf-live .cf-stage::after{background:linear-gradient(transparent 0 18%,rgba(255,40,70,.22) 18% 20%,transparent 20% 47%,rgba(200,30,60,.3) 47% 48.5%,transparent 48.5% 71%,rgba(255,60,90,.18) 71% 74%,transparent 74%)}
+.cf-live.rage .cf-stage::before{opacity:1;animation:cfJit 2.4s steps(1) infinite}
+.cf-live.rage .cf-stage::after{opacity:1;animation:cfBars .9s steps(1) infinite}
+.cf-live.rage .cf-item.on{border-color:#c81e3c;box-shadow:0 0 44px rgba(200,30,60,.6),0 30px 60px rgba(0,0,0,.6)}
+@keyframes cfJit{0%,100%{transform:none}12%{transform:translateX(-6px)}14%{transform:translateX(4px)}16%{transform:none}58%{transform:translateX(5px) skewX(-2deg)}60%{transform:none}}
+@keyframes cfBars{0%{transform:translate(0,0);opacity:.9}20%{transform:translate(-14px,22px);opacity:.4}40%{transform:translate(10px,-38px);opacity:1}60%{transform:translate(-4px,64px);opacity:.2}80%{transform:translate(18px,-12px);opacity:.8}}
+/* лазер робота: промінь з ока на фото, по фото пробігає червона смуга сканування */
+.bot-laser{position:fixed;inset:0;width:100vw;height:100vh;z-index:44;pointer-events:none;opacity:0;overflow:visible}
+.cf-item.live.zap::after{content:"";position:absolute;left:0;right:0;top:-22%;height:22%;z-index:3;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(transparent,rgba(255,40,70,.3) 40%,rgba(255,210,220,.75) 50%,rgba(255,40,70,.3) 60%,transparent);animation:zapScan .93s .22s linear both}
+@keyframes zapScan{to{top:100%}}
+/* живі фото (hero і «про мене»): наведи/натисни — робот лазером оживляє фото */
+.livefig{position:relative;cursor:pointer}
+.livefig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .45s ease,transform 1.4s ease;pointer-events:none}
+.livefig.play video{opacity:1}
+.shot:hover .livefig video{transform:scale(1.04)}
+.livefig.on-rage{box-shadow:0 0 0 1px #c81e3c,0 0 40px rgba(200,30,60,.45)}
+.livefig.zap::before{content:"";position:absolute;left:0;right:0;top:-22%;height:22%;z-index:3;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(transparent,rgba(255,40,70,.3) 40%,rgba(255,210,220,.75) 50%,rgba(255,40,70,.3) 60%,transparent);animation:zapScan .93s .22s linear both}
+@media (prefers-reduced-motion:reduce){.cf-live.rage .cf-stage::before,.cf-live.rage .cf-stage::after{animation:none}}
+.cf-hint{text-align:center;color:var(--green);font-size:12px;margin:8px 0 0}
+.cf-hint .h-tap{display:none}
+@media (hover:none){.cf-hint .h-hover{display:none}.cf-hint .h-tap{display:inline}}
 .cf-item .vid{position:absolute;top:10px;left:10px;padding:3px 8px;background:var(--red);color:#fff;font:700 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.1em}
 .cf-ctrl{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none;z-index:20}
 .cf-ctrl button{pointer-events:auto;width:52px;height:52px;border:1px solid var(--green);background:rgba(5,8,6,.7);color:var(--green);font:700 20px/1 "JetBrains Mono",monospace;cursor:pointer;transition:.2s}
@@ -255,7 +289,9 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .skills span[data-tip]:hover::after,.skills span[data-tip]:focus::after{display:block}
 /* зелені слова з поясненням у «Про мене» */
 .about p .term{position:relative;color:var(--green);text-decoration:underline dotted;text-underline-offset:4px;cursor:help;outline:none;white-space:nowrap}
+.about p .term{display:inline-block;transition:transform .2s ease;transform-origin:50% 80%}
 .about p .term:hover,.about p .term:focus{text-decoration-style:solid;z-index:40}
+.about p .term:hover,.about p .term:focus{transform:scale(1.035)}
 .about p .term::after{content:attr(data-tip);position:absolute;left:var(--tx,0);bottom:calc(100% + 10px);width:max-content;max-width:min(300px,calc(100vw - 48px));
   padding:12px 14px;background:#0d1a11;border:1px solid var(--green);color:var(--ink);
   font:500 14px/1.5 Manrope,sans-serif;white-space:normal;text-decoration:none;
@@ -278,7 +314,8 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .tl li{position:relative;opacity:0;transform:translateX(80px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
 .tl li.in{opacity:1;transform:none}
 .tl-dot{position:absolute;left:-44px;top:2px;width:24px;height:24px;border:2px solid var(--green);background:var(--bg,#050806);transform:rotate(45deg);z-index:1}
-.tl li.in .tl-dot{background:var(--green);box-shadow:0 0 16px rgba(var(--g-rgb),.7);transition:background .4s .3s,box-shadow .4s .3s}
+.tl li.in .tl-dot{background:var(--green);box-shadow:0 0 16px rgba(var(--g-rgb),.7);animation:dotIn .4s .3s both}
+@keyframes dotIn{from{background:var(--bg,#050806);box-shadow:none}}
 .tl-tag{display:inline-block;color:var(--green);font-size:12px;letter-spacing:.12em;padding:3px 8px;border:1px solid rgba(var(--g-rgb),.4)}
 .tl h3{font:700 22px/1.2 Unbounded,sans-serif;margin:10px 0 6px}
 .tl p{color:var(--mute);font-size:16px;max-width:52ch}
@@ -328,6 +365,17 @@ html.tw .tw-on{visibility:visible!important}
   filter:drop-shadow(0 0 16px var(--glow,rgba(var(--g-rgb),.35)));will-change:transform}
 .bot canvas{display:block;width:100%;height:100%;pointer-events:auto;cursor:pointer;border-radius:50%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* курсор: зелена стрілка з оком робота (лише для мишки) */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url(../img/cursor/arrow.svg) 2 2,auto}
+  p,li,h1,h2,h3,.lead,.sub,blockquote,input,textarea{cursor:url(../img/cursor/text.svg) 7 13,text}
+  a,button,summary,label,select,[role="button"],.btn,.pf-toggle,.cf-item,.burger,.lang,.svc summary,.faq summary,.bot canvas,[data-tip],.term,.svc-fold,.work,.arc-card{cursor:url(../img/cursor/link.svg) 2 2,pointer!important}
+  .cf-live .cf-item.on,.livefig{cursor:url(../img/cursor/photo.svg) 2 2,pointer!important}
+  /* робот злиться — стрілка червоніє разом із сайтом */
+  html.cur-rage{cursor:url(../img/cursor/arrow-red.svg) 2 2,auto}
+  html.cur-rage p,html.cur-rage li,html.cur-rage h1,html.cur-rage h2,html.cur-rage h3,html.cur-rage .lead,html.cur-rage .sub{cursor:url(../img/cursor/text-red.svg) 7 13,text}
+  html.cur-rage :is(a,button,summary,label,select,[role="button"],.btn,.pf-toggle,.cf-item,.burger,.lang,.bot canvas,[data-tip],.term,.svc-fold,.work){cursor:url(../img/cursor/link-red.svg) 2 2,pointer!important}
+}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('tw')</script>
 </head>
@@ -364,7 +412,7 @@ html.tw .tw-on{visibility:visible!important}
 
     <div class="shot">
       <i class="c1"></i><i class="c2"></i>
-      <figure><img src="../img/hero-studio.jpg" alt="Oleksii working with holographic screens showing website mockups" fetchpriority="high"></figure>
+      <figure data-live="../video/v-hero-holo.mp4"><img src="../img/hero-studio.jpg" alt="Oleksii working with holographic screens showing website mockups" fetchpriority="high"></figure>
       <div class="hud mono"><span>Player: <b>Oleksii</b></span><span>Class: <b>Digital Architect · Full-stack Creative Dev</b></span></div>
     </div>
   </section>
@@ -377,9 +425,9 @@ html.tw .tw-on{visibility:visible!important}
     <div class="works-wrap">
     <div class="cf cf-sites" id="sitesWheel" aria-roledescription="carousel" aria-label="Websites I've built">
       <div class="cf-stage">
-        <div class="cf-item" data-name="VÉLA — nail polish &amp; lipstick store" data-href="https://oleksiid9-hue.github.io/vela/" data-go="Open website →"><img src="../img/pf-vela.jpg" alt="VÉLA website"></div>
-        <div class="cf-item" data-name="AURELIAN — made-to-measure menswear" data-href="https://oleksiid9-hue.github.io/aurelian/" data-go="Open website →"><img src="../img/pf-aurelian.jpg" alt="AURELIAN website" style="object-position:50% 0"></div>
-        <div class="cf-item" data-name="SUZIRIA — an astrologer's website" data-href="https://oleksiid9-hue.github.io/suzirya/" data-go="Open website →"><img src="../img/pf-oksana.jpg" alt="SUZIRIA website" style="object-position:50% 78%"></div>
+        <div class="cf-item" data-name="VÉLA — nail polish &amp; lipstick store" data-href="https://oleksiid9-hue.github.io/vela/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-vela.jpg" alt="VÉLA website"></div>
+        <div class="cf-item" data-name="AURELIAN — made-to-measure menswear" data-href="https://oleksiid9-hue.github.io/aurelian/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-aurelian.jpg" alt="AURELIAN website" style="object-position:50% 0"></div>
+        <div class="cf-item" data-name="SUZIRIA — an astrologer's website" data-href="https://oleksiid9-hue.github.io/suzirya/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-oksana.jpg" alt="SUZIRIA website" style="object-position:50% 78%"></div>
       </div>
       <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
       <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
@@ -420,7 +468,7 @@ html.tw .tw-on{visibility:visible!important}
           <details><summary>Vertical 9:16 format</summary><p>I make videos for the phone screen, with no black bars or cropped faces.</p></details>
           <details><summary>Ready for Instagram and TikTok</summary><p>You get a file you can post right away.</p></details>
         </div>
-        <p class="note"><b>A direction I'm growing in.</b> I already have my first projects and keep levelling up.</p>
+        <p class="note"><b class="dev">A direction I'm growing in.</b> I already have my first projects and keep levelling up.</p>
       </article>
     </div>
   </section>
@@ -429,37 +477,26 @@ html.tw .tw-on{visibility:visible!important}
     <span class="kick mono">› AI avatar</span>
     <h2 class="t">One photo set, any look</h2>
     <p class="sub">These shots were made from my photos with AI. I can do the same for you: for your site, ads or social media.</p>
-    <h3 class="cf-title">AI photos</h3>
-    <div class="cf" aria-roledescription="carousel" aria-label="AI photos">
+    <h3 class="cf-title">AI photos that come alive</h3>
+    <p class="cf-hint mono"><span class="h-hover">Hover over a photo to bring it to life</span><span class="h-tap">Tap a photo to bring it to life</span></p>
+    <div class="cf cf-live" aria-roledescription="carousel" aria-label="AI photos that come alive">
       <div class="cf-stage">
-        <div class="cf-item" data-name="Welcome to the Sunshine State" data-sub="Palm trees, sunset and an open-world game style — for profile pictures, streams and social media"><img src="../img/hero-illustr.jpg" alt="AI avatar in an illustrated game style"></div>
-        <div class="cf-item" data-name="Pinstripe classic" data-sub="A restrained business look for your site, LinkedIn and ads"><img src="../img/av-pinstripe.jpg" alt="AI avatar in a white pinstripe suit" loading="lazy"></div>
-        <div class="cf-item" data-name="King of your business" data-sub="A leader's look people remember at first sight"><img src="../img/av-tron.jpg" alt="AI avatar on a throne"></div>
-        <div class="cf-item" data-name="Golden hour at the fortress" data-sub="Any location in the world — no tickets, no shooting day"><img src="../img/av-kamianets.jpg" alt="AI avatar in Kamianets-Podilskyi"></div>
+        <div class="cf-item live" data-name="Welcome to the Sunshine State" data-sub="Palm trees, sunset and an open-world game style — for profile pictures, streams and social media"><img loading="lazy" decoding="async" src="../img/hero-illustr.jpg" alt="AI avatar in an illustrated game style"><video src="../video/v-sunshine.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="cf-item live" data-name="Pinstripe classic" data-sub="A restrained business look for your site, LinkedIn and ads"><img loading="lazy" decoding="async" src="../img/av-pinstripe.jpg" alt="AI avatar in a white pinstripe suit"><video src="../video/v-pinstripe.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="cf-item live" data-name="King of your business" data-sub="A leader's look people remember at first sight"><img loading="lazy" decoding="async" src="../img/av-tron.jpg" alt="AI avatar on a throne"><video src="../video/v-tron.mp4?v=3" muted loop playsinline preload="none"></video></div>
+        <div class="cf-item live" data-name="Golden hour at the fortress" data-sub="Any location in the world — no tickets, no shooting day"><img loading="lazy" decoding="async" src="../img/av-kamianets.jpg" alt="AI avatar in Kamianets-Podilskyi"><video src="../video/v-kamianets.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="cf-item live" data-name="Riviera Mood" data-sub="A summer look full of light"><img loading="lazy" decoding="async" src="../img/av-riviera.jpg" alt="AI avatar in a beige linen suit"><video src="../video/v-linen.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
       <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
       <div class="cf-dots"></div>
     </div>
 
-    <h3 class="cf-title">AI video from a single photo</h3>
-    <div class="cf" aria-roledescription="carousel" aria-label="AI video from a single photo">
-      <div class="cf-stage">
-        <div class="cf-item" data-name="Sunshine State comes alive" data-sub="A game-style illustration in motion — for streams, profile pictures and reels"><video src="../video/v-sunshine.mp4" poster="../video/v-sunshine.jpg" muted loop playsinline preload="metadata"></video></div>
-        <div class="cf-item" data-name="Leader scene" data-sub="A living shot from one photo — for ads and covers"><video src="../video/v-tron.mp4?v=3" poster="../video/v-tron.jpg" muted loop playsinline preload="metadata"></video></div>
-        <div class="cf-item" data-name="Pinstripe classic in motion" data-sub="A calm glance aside — a living shot for your site and stories"><video src="../video/v-pinstripe.mp4" poster="../video/v-pinstripe.jpg" muted loop playsinline preload="metadata"></video></div>
-        <div class="cf-item" data-name="A walk through the fortress" data-sub="A cinematic shot for reels and stories"><video src="../video/v-kamianets.mp4" poster="../video/v-kamianets.jpg" muted loop playsinline preload="metadata"></video></div>
-        <div class="cf-item" data-name="Riviera Mood" data-sub="A summer look full of light"><video src="../video/v-linen.mp4" poster="../video/v-linen.jpg" muted loop playsinline preload="metadata"></video></div>
-      </div>
-      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
-      <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
-      <div class="cf-dots"></div>
-    </div>
   </section>
 
   <section class="sec" id="about">
     <div class="about">
-      <figure><img src="../img/about-hacker.jpg" alt="Oleksii in a hoodie working on a laptop" style="object-position:66% 50%"></figure>
+      <figure data-live="../video/v-about-code.mp4"><img loading="lazy" decoding="async" src="../img/about-hacker.jpg" alt="Oleksii in a hoodie working on a laptop" style="object-position:66% 50%"></figure>
       <div>
         <span class="kick mono">› About me</span>
         <h2 class="t">Hi, I'm Oleksii</h2>
@@ -593,7 +630,7 @@ document.querySelectorAll('.cf').forEach(sec=>{
       it.style.opacity=a>3?0:a>2?.35:1;
       it.style.filter=a?`brightness(${1-a*.25}) saturate(${1-a*.2})`:'none';
       it.style.zIndex=10-a; it.classList.toggle('on',a===0);
-      const v=it.querySelector('video'); if(v){ if(a===0&&seen){v.play().catch(()=>{})} else v.pause(); }
+      const v=it.querySelector('video'); if(v){ if(it.classList.contains('live')){ if(a!==0&&it._off)it._off() } else if(a===0&&seen){v.play().catch(()=>{})} else v.pause(); }
     });
     nm.textContent=items[cur].dataset.name;
     const sb=sec.querySelector('.cf-sub'); if(sb)sb.textContent=items[cur].dataset.sub||'';
@@ -614,6 +651,43 @@ document.querySelectorAll('.cf').forEach(sec=>{
   new IntersectionObserver(es=>{seen=es[0].isIntersecting;render();restart()},{threshold:.3}).observe(sec);
   render();
 });
+
+// AI-фото оживають: наведи мишку (на телефоні — натисни) на центральне фото, і грає його відео
+document.querySelectorAll('.cf-item.live').forEach(it=>{const v=it.querySelector('video'),w=it.closest('.cf'),hov=()=>matchMedia('(hover:hover)').matches;
+  const go=()=>{it.classList.add('play');v.play().catch(()=>{})};
+  const on=()=>{if(!it.classList.contains('on')||it._z)return;if(v.preload==='none')v.preload='auto';it._z=1;w.classList.add('rage');window.botTease&&window.botTease(true);
+    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches)window.botZap(it,()=>{if(it._z)go()});else go();if(!hov())w.dispatchEvent(new Event('mouseenter'))};
+  const off=()=>{if(!it._z)return;it._z=0;window.botZap&&window.botZap(null);it.classList.remove('play');w.classList.remove('rage');window.botTease&&window.botTease(false);v.pause();if(!hov())w.dispatchEvent(new Event('mouseleave'))};
+  it._off=off;
+  it.addEventListener('mouseenter',()=>{if(hov())on()});
+  it.addEventListener('mouseleave',()=>{if(hov())off()});
+  it.addEventListener('click',()=>{if(hov()){if(it.matches(':hover'))on();return}it._z?off():on()});});
+
+// hero і «про мене»: так само оживають від наведення (на телефоні — від натискання)
+document.querySelectorAll('figure[data-live]').forEach(fig=>{const img=fig.querySelector('img'),v=document.createElement('video');
+  fig.classList.add('livefig');v.src=fig.dataset.live;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');
+  v.style.objectPosition=getComputedStyle(img).objectPosition;fig.appendChild(v);
+  const hov=()=>matchMedia('(hover:hover)').matches,go=()=>{fig.classList.add('play');v.play().catch(()=>{})};
+  const on=()=>{if(fig._z)return;fig._z=1;if(v.preload==='none')v.preload='auto';fig.classList.add('on-rage');window.botTease&&window.botTease(true);
+    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches)window.botZap(fig,()=>{if(fig._z)go()});else go()};
+  const off=()=>{if(!fig._z)return;fig._z=0;window.botZap&&window.botZap(null);fig.classList.remove('play','on-rage');window.botTease&&window.botTease(false);v.pause()};
+  fig.addEventListener('mouseenter',()=>{if(hov())on()});fig.addEventListener('mouseleave',()=>{if(hov())off()});
+  fig.addEventListener('click',()=>{if(!hov())fig._z?off():on()});
+  // на телефоні: коли фото пішло з екрана — зупинити
+  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)off()})).observe(fig);});
+
+// швидке завантаження: спершу перший екран, а коли він готовий — тихо підвантажуємо решту фото й відео
+(()=>{const c=navigator.connection||{},slow=c.saveData||/2g/.test(c.effectiveType||'');
+  const idle=f=>('requestIdleCallback' in window)?requestIdleCallback(f,{timeout:2500}):setTimeout(f,1200);
+  const start=()=>idle(()=>{
+    document.querySelectorAll('img[loading="lazy"]').forEach(i=>{i.loading='eager'});
+    if(slow)return;                                                     // на повільному інтернеті відео не тягнемо наперед
+    const vids=[...document.querySelectorAll('video[preload="none"]')];
+    const next=()=>{const v=vids.shift();if(!v)return;if(v.preload!=='none'){next();return}
+      v.preload='auto';let done=false;const go=()=>{if(done)return;done=true;setTimeout(next,300)};
+      v.addEventListener('canplaythrough',go,{once:true});v.addEventListener('error',go,{once:true});setTimeout(go,6000);v.load()};
+    setTimeout(next,1500)});
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});})();
 
 // галерея-дуга: картки пливуть по дузі, центральна вирівнюється, і в ній сайт гортається вниз
 (()=>{const sec=document.querySelector('.arc');if(!sec)return;
@@ -661,7 +735,7 @@ links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io
   if(lk)lk.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
     const y=scrollY+hh()+1,ss=secs();let i=ss.findIndex(s=>y>=top(s)&&y<top(s)+s.offsetHeight);if(i<0)i=0;
     const s=ss[i],f=(y-top(s))/Math.max(1,s.offsetHeight);
-    try{sessionStorage.setItem(KEY,JSON.stringify({i,f,start:scrollY<5,pf:pf.classList.contains('open'),t:Date.now()}))}catch(_){}
+    try{sessionStorage.setItem(KEY,JSON.stringify({i,f,start:scrollY<5,pf:pf.classList.contains('open'),t:Date.now()}))}catch(_){}try{localStorage.setItem('lang','uk')}catch(_){}
     const go=()=>{location.href=lk.href};
     if(window.botFlash){window.botFlash(700);setTimeout(go,650)}else go()});
   let st=null;try{st=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch(_){}
@@ -687,7 +761,13 @@ links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io
       setTimeout(step,ms*(.6+Math.random()*.8))};
     step()});
   const h=document.querySelector('.hero');
-  (async()=>{for(const [s,ms] of [['.status',32],['h1',48],['.lead',17],['.offer p',15]]){const el=h.querySelector(s);if(el)await type(el,ms)}})();
+  // текст біля Direct друкується окремо: щойно користувач до нього догорнув (або коли закінчився заголовок)
+  const op=h.querySelector('.offer p');let opGo=false,heroDone=false;
+  const goOffer=()=>{if(opGo||!op)return;opGo=true;type(op,15)};
+  const opSeen=()=>{if(!op)return false;const r=op.getBoundingClientRect();return r.top<innerHeight*.92&&r.bottom>0};
+  const onScr=()=>{if(scrollY>30&&opSeen()){goOffer();removeEventListener('scroll',onScr)}};
+  addEventListener('scroll',onScr,{passive:true});
+  (async()=>{for(const [s,ms] of [['.status',32],['h1',48],['.lead',17]]){const el=h.querySelector(s);if(el)await type(el,ms)}heroDone=true;goOffer()})();
   const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);
     const k=e.target.querySelector('.kick'),t=e.target.querySelector('h2.t');
     (async()=>{if(k)await type(k,30);if(t)await type(t,40)})()}),{rootMargin:'0px 0px -20% 0px'});

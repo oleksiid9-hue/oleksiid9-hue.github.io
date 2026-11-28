@@ -206,8 +206,29 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
   addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.has = true; ptr.last = performance.now(); }, { passive: true });
   document.addEventListener('mouseleave', () => { ptr.has = false; });
 
-  let hoverCta = false;
-  document.addEventListener('pointerover', (e) => { hoverCta = !!e.target.closest('.btn, .fab, a[href*="ig.me"], a[href*="t.me"], .pf-toggle, .cf-go'); });
+  // кнопки зв'язку й портфоліо — радіє; підказки-пояснення (бекенд, KPI…) — уважний, зіниці широкі
+  const CTA = '.btn, .fab, a[href*="ig.me"], a[href*="instagram"], a[href*="t.me"], a[href*="telegram"], a[href="#contact"], a[href="#portfolio"], .links a, .pf-toggle, .cf-go';
+  const TIP = '[data-tip], .term';
+  let hoverCta = false, ctaEl = null, tipEl = null, attn = 0, wasHappy = false;
+  let lastCta = null, joyAt = -1e9, wantJoyHop = false;
+  const pick = (e) => { const t = e.target.closest ? e.target : null; ctaEl = t && t.closest(CTA); tipEl = t && t.closest(TIP); hoverCta = !!ctaEl;
+    if (ctaEl && ctaEl !== lastCta && performance.now() - joyAt > 700 && angerVis < 0.3) { joyAt = performance.now(); happy = Math.max(happy, 0.7); hearts(); wantJoyHop = true; }
+    lastCta = ctaEl; };
+  document.addEventListener('pointerover', pick);
+  document.addEventListener('pointerdown', pick, true);   // на телефоні: затиснув пальцем — уже радіє
+  document.addEventListener('focusin', pick);
+  // сердечка-іскри, коли радіє
+  const hs = document.createElement('style');
+  hs.textContent = '.bot-heart{position:fixed;z-index:46;pointer-events:none;color:#39ff7a;font:700 22px/1 system-ui,sans-serif;text-shadow:0 0 10px rgba(57,255,122,.8);animation:botHeart 1.3s ease-out forwards}' +
+    '@keyframes botHeart{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--hx),-70px) scale(1.15);opacity:0}}';
+  document.head.appendChild(hs);
+  function hearts() {
+    if (reduce) return; const r = canvas.getBoundingClientRect();
+    ['❤', '✦', '❤', '✦', '❤'].forEach((ch, i) => { const h = document.createElement('span'); h.className = 'bot-heart'; h.textContent = ch;
+      h.style.left = (r.left + r.width * (0.1 + i * 0.2)) + 'px'; h.style.top = (r.top + r.height * 0.15) + 'px';
+      h.style.setProperty('--hx', ((i - 2) * 16) + 'px'); h.style.animationDelay = (i * 0.08) + 's';
+      document.body.appendChild(h); setTimeout(() => h.remove(), 1700); });
+  }
 
   let agit = 0, angerVis = 0, happy = 0, flinch = 0, lastPoke = -1e9;
   canvas.addEventListener('pointerdown', () => { agit = Math.min(1.5, agit + 0.6); lastPoke = performance.now(); flinch = 1; });
@@ -305,9 +326,58 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
   // перемикання мови: короткий червоний спалах без злості (botFlash), а на новій сторінці — плавний відхід
   let flashUntil = window.__langIn ? performance.now() + 350 : 0, flashFade = 0;
   window.botFlash = (ms) => { flashUntil = performance.now() + (ms || 700); };
+  // фото в колесі оживає → робот трохи злиться (лише сам робот)
+  let tease = false, teaseA = 0;
+  window.botTease = (v) => { tease = !!v; };
+  // лазер: робот дивиться на фото й «оживляє» його променем з ока
+  const NS = 'http://www.w3.org/2000/svg';
+  const zsvg = document.createElementNS(NS, 'svg');
+  zsvg.setAttribute('class', 'bot-laser'); zsvg.setAttribute('aria-hidden', 'true');
+  // голограмний промінь: напівпрозорий віяловий конус з ока на смугу фото, з горизонтальними лініями й мерехтінням
+  zsvg.innerHTML = '<defs>' +
+    '<linearGradient id="zgr" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="rgb(255,120,140)" stop-opacity=".55"/><stop offset="1" stop-color="rgb(255,60,90)" stop-opacity=".08"/></linearGradient>' +
+    '<pattern id="zsl" width="6" height="4" patternUnits="userSpaceOnUse"><rect width="6" height="1.3" fill="rgba(255,220,230,.35)"/></pattern>' +
+    '<filter id="zblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>' +
+    '<polygon class="zf" fill="url(#zgr)"/><polygon class="zs" fill="url(#zsl)" opacity=".5"/>' +
+    '<line class="zc" stroke="rgba(255,200,210,.45)" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<line class="zb" stroke="rgba(255,150,170,.55)" stroke-width="2" filter="url(#zblur)"/>' +
+    '<circle class="zo" r="6" fill="rgba(255,170,185,.7)" filter="url(#zblur)"/>';
+  document.body.appendChild(zsvg);
+  const zf = zsvg.querySelector('.zf'), zs = zsvg.querySelector('.zs'), zc = zsvg.querySelector('.zc'), zb = zsvg.querySelector('.zb'), zo = zsvg.querySelector('.zo'), zgr = zsvg.querySelector('#zgr');
+  const zv = new THREE.Vector3();
+  let zap = null;   // {el, t0, done, cb}
+  const ZAP_MS = 1150, ZAP_AIM = 220;   // спершу ~0.2 с повертається до фото, потім стріляє
+  window.botZap = (el, cb) => {
+    if (!el) { if (zap) zap.end = performance.now(); return; }
+    zap = { el, t0: performance.now(), cb, fired: false, end: 0 };
+    el.classList.remove('zap'); void el.offsetWidth; el.classList.add('zap');
+  };
+  function drawZap(now, ex, ey) {
+    if (!zap) return;
+    const e = now - zap.t0;
+    if (!zap.fired && e >= ZAP_MS) { zap.fired = true; zap.cb && zap.cb(); zap.end = zap.end || now; }
+    const fade = zap.end ? 1 - (now - zap.end) / 320 : 1;
+    if (fade <= 0 || !zap.el.isConnected) { zsvg.style.opacity = 0; zap.el.classList.remove('zap'); zap = null; return; }
+    if (e < ZAP_AIM) { zsvg.style.opacity = 0; return; }
+    const r = zap.el.getBoundingClientRect();
+    // промінь віялом накриває смугу фото, яка йде зверху вниз
+    const p = Math.min(1, (e - ZAP_AIM) / (ZAP_MS - ZAP_AIM)), grow = Math.min(1, (e - ZAP_AIM) / 160);
+    const y = r.top + r.height * (0.04 + 0.92 * p), half = r.height * 0.035;
+    const L = (x, yy) => [ex + (x - ex) * grow, ey + (yy - ey) * grow];
+    const a = L(r.left, y - half), b = L(r.right, y - half), c = L(r.right, y + half), d = L(r.left, y + half);
+    const pts = `${ex},${ey} ${a} ${b} ${c} ${d}`;
+    zf.setAttribute('points', pts); zs.setAttribute('points', pts);
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + d[1]) / 2;
+    zgr.setAttribute('x1', ex); zgr.setAttribute('y1', ey); zgr.setAttribute('x2', mx); zgr.setAttribute('y2', my);
+    [zc, zb].forEach((l) => { l.setAttribute('x1', a[0]); l.setAttribute('y1', my); l.setAttribute('x2', b[0]); l.setAttribute('y2', my); });
+    zo.setAttribute('cx', ex); zo.setAttribute('cy', ey); zo.setAttribute('r', 4 + Math.random() * 3);
+    // мерехтіння голограми
+    zsvg.style.opacity = (fade * (0.7 + Math.random() * 0.3) * (Math.random() < 0.06 ? 0.35 : 1)).toFixed(2);
+  }
+
   let mev = null, nextMev = performance.now() + (/[?&]mev=1/.test(location.search) ? 2000 : 25000 + Math.random() * 20000), lastMev = '';
   const tmp = new THREE.Color();
-  let lastRgb = '', siteVis = 0, siteHold = 0;
+  let lastRgb = '', siteVis = 0, siteHold = 0; let lastCurRage = false;
   const clock = new THREE.Clock();
   let visible = true;
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { clock.getDelta(); requestAnimationFrame(tick); } });
@@ -346,6 +416,7 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
         const type = EVENTS[Math.floor(Math.random() * EVENTS.length)];
         ev = { type, t0: now, dur: EV_DUR[type], dir: Math.random() < 0.5 ? -1 : 1 };
       }
+      if (wantJoyHop) { wantJoyHop = false; if (!mev && angerVis < 0.3) ev = { type: 'hop', t0: now, dur: 750, dir: 1 }; }
       if (ev) {
         const p = (now - ev.t0) / ev.dur;
         if (p >= 1 || angerVis > 0.5) { ev = null; nextEv = now + 7000 + Math.random() * 9000; }
@@ -372,6 +443,11 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
       tx = THREE.MathUtils.clamp((ptr.x - cx) / (vw * 0.45), -1.2, 1.2);
       ty = THREE.MathUtils.clamp(-(ptr.y - cy) / (vh * 0.45), -1.2, 1.2);
     }
+    // дивиться на кнопку, яку збираються натиснути, або на підказку
+    const lookEl = !zap && (tipEl || ctaEl);
+    if (lookEl && lookEl.isConnected && !idle) { const lr = lookEl.getBoundingClientRect(); tx = THREE.MathUtils.clamp((lr.left + lr.width / 2 - cx) / (vw * 0.45), -1.2, 1.2); ty = THREE.MathUtils.clamp(-(lr.top + lr.height / 2 - cy) / (vh * 0.45), -1.2, 1.2); }
+    // лазер: дивиться прямо на фото
+    if (zap) { const zr = zap.el.getBoundingClientRect(); tx = THREE.MathUtils.clamp((zr.left + zr.width / 2 - cx) / (vw * 0.45), -1.2, 1.2); ty = THREE.MathUtils.clamp(-(zr.top + zr.height / 2 - cy) / (vh * 0.45), -1.2, 1.2); }
     // івент «зазирнути»: дивиться вбік і вниз, на текст
     if (evLook > 0) { tx = THREE.MathUtils.lerp(tx, -Math.sign(posX - vw / 2 || 1) * 1.1, evLook); ty = THREE.MathUtils.lerp(ty, -0.6, evLook); }
     // при прокрутці дивиться в бік руху
@@ -413,15 +489,18 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
     }
     const fl = now < flashUntil ? 1 : 0;
     if (fl) flashFade = now + 1800;
-    const eyeA = Math.max(angerVis, mevA, fl * 0.95);   // для вигляду самого робота (сайт дивиться лише на angerVis)
+    teaseA += ((tease ? 0.72 : 0) - teaseA) * Math.min(1, dt * (tease ? 2.5 : 1.2));
+    const eyeA = Math.max(angerVis, mevA, fl * 0.95, teaseA);   // для вигляду самого робота (сайт дивиться лише на angerVis)
     let nearContact = false;
     if (contact) { const r = contact.getBoundingClientRect(); nearContact = r.top < vh * 0.6 && r.bottom > vh * 0.3; }
     // у польоті дивиться туди, куди летить
     if (flyK > 0.05) { tx = THREE.MathUtils.lerp(tx, Math.sign(targetX - posX) * 1.1, Math.min(1, flyK * 3)); ty = THREE.MathUtils.lerp(ty, 0.15, flyK); }
-    const wantHappy = angerVis < 0.3 ? Math.max(hoverCta || nearContact ? 1 : 0, joy > 0.15 ? 0.9 : 0) : 0;
+    attn += ((tipEl && angerVis < 0.3 ? 1 : 0) - attn) * Math.min(1, dt * (tipEl ? 4 : 2));
+    const wantHappy = angerVis < 0.3 ? Math.max(hoverCta || nearContact || tipEl ? 1 : 0, joy > 0.15 ? 0.9 : 0) : 0;
+
     happy += (wantHappy - happy) * Math.min(1, dt * (wantHappy > happy ? 2.5 : 1.2));
 
-    const follow = angerVis > 0.5 ? 10 : 4.5;
+    const follow = zap ? 14 : angerVis > 0.5 ? 10 : 4.5;
     look.x += (-ty * 0.55 - look.x) * Math.min(1, dt * follow);
     look.y += (tx * 0.75 - look.y) * Math.min(1, dt * follow);
 
@@ -442,17 +521,18 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
     // невдоволення, коли щось згорнули: «ні-ні» головою
     const sulkP = (now - sulkAt) / 1100, sulk = sulkP >= 0 && sulkP < 1 ? 1 - sulkP : 0;
     if (sulk > 0 && !reduce) head.rotation.y += Math.sin(sulkP * Math.PI * 6) * 0.28 * sulk;
-    const sway = reduce ? 0 : joy * (1 - angerVis);
+    const sway = reduce ? 0 : Math.max(joy, hoverCta ? happy * 0.85 : 0) * (1 - angerVis);
     head.rotation.z += sway * 0.16 * Math.sin(t * 5);
     root.position.x = sway * 0.06 * Math.sin(t * 5 - 0.6);
     head.rotation.x += aPitch; head.rotation.y += aYaw; head.rotation.z += aRoll;
+    head.rotation.z += attn * 0.2; head.position.z += attn * 0.06;   // уважний: нахиляє голову й тягнеться вперед
     head.position.z += aZ; root.position.y += aY;
     root.rotation.z = reduce ? 0 : (Math.sin(t * 8.5) * 0.05 + Math.sin(t * 13.1) * 0.02) * mevA;
 
     pOff.x += (tx * 0.07 - pOff.x) * Math.min(1, dt * 12);
     pOff.y += (ty * 0.07 - pOff.y) * Math.min(1, dt * 12);
     pupil.position.set(pOff.x, pOff.y, 0.004);
-    const dil = 1 + happy * 0.35 * (1 - eyeA);
+    const dil = 1 + (happy * 0.35 + attn * 0.55) * (1 - eyeA);
     const slit = THREE.MathUtils.smoothstep(eyeA, 0.4, 0.85);
     pupil.scale.set(THREE.MathUtils.lerp(dil, 0.24, slit), THREE.MathUtils.lerp(dil, 1.95, slit), 1);
 
@@ -461,7 +541,8 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
       const p = (blinkT - nextBlink) / 0.16;
       if (p >= 1) { blinkT = 0; nextBlink = 2.5 + Math.random() * 4; } else ls = Math.max(0.05, Math.abs(1 - 2 * p));
     }
-    lid.scale.y = Math.min(ls, aLid);
+    if (attn > 0.3) ls = 1;
+    lid.scale.y = Math.min(ls, aLid, 1 - (hoverCta ? happy * 0.22 * (0.85 + 0.15 * Math.sin(t * 9)) : 0));
 
     if (eyeA < 0.5) tmp.copy(C.calm).lerp(C.amber, eyeA * 2); else tmp.copy(C.amber).lerp(C.angry, (eyeA - 0.5) * 2);
     const pulse = eyeA > 0.5 ? 1 + Math.sin(t * 14) * 0.18 : 1 + Math.sin(t * 2) * 0.06 + happy * 0.12;
@@ -481,6 +562,8 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
     else if (now < flashFade && rageTarget < siteVis) siteVis += (rageTarget - siteVis) * Math.min(1, dt * 2.2);
     else if (rageTarget > siteVis || now > siteHold) siteVis += (rageTarget - siteVis) * Math.min(1, dt * (rageTarget > siteVis ? 1.4 : 0.5));
     const siteRage = siteVis < 0.004 ? 0 : siteVis;
+    const curRage = siteRage > 0.45 || eyeA > 0.6;
+    if (curRage !== lastCurRage) { lastCurRage = curRage; document.documentElement.classList.toggle('cur-rage', curRage); }
     glitch(Math.max(THREE.MathUtils.smoothstep(angerVis, 0.45, 0.85), fl * 0.75), now);
     // зелений → бордовий (у тон рамки Direct)
     const rgb = [Math.round(57 + (200 - 57) * siteRage), Math.round(255 + (30 - 255) * siteRage), Math.round(122 + (60 - 122) * siteRage)].join(',');
@@ -500,6 +583,8 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
       m.material.opacity = Math.pow(1 - ph, 1.3) * rg * (0.75 + Math.random() * 0.25);
     });
 
+    if (zap) { const er = canvas.getBoundingClientRect(); pupil.getWorldPosition(zv); zv.project(camera);
+      drawZap(now, er.left + (zv.x + 1) / 2 * er.width, er.top + (1 - zv.y) / 2 * er.height); }
     renderer.render(scene, camera);
     requestAnimationFrame(tick);
   }
