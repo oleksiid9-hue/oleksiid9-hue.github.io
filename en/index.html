@@ -660,10 +660,10 @@ document.querySelectorAll('.cf').forEach(sec=>{
 });
 
 // телефон: утримання пальця на фото теж оживляє його (без меню «зберегти фото»)
-function holdToLive(el,on,isOn){let t=0,x=0,y=0,held=false;
-  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;held=false;x=e.clientX;y=e.clientY;clearTimeout(t);
-    t=setTimeout(()=>{held=true;if(!isOn())on()},320)});
-  el.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>12)clearTimeout(t)});
+function holdToLive(el,on,isOn){let t=0,x=0,y=0,sy=0,held=false;addEventListener('scroll',()=>clearTimeout(t),{passive:true});
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;held=false;x=e.clientX;y=e.clientY;sy=scrollY;clearTimeout(t);
+    t=setTimeout(()=>{if(Math.abs(scrollY-sy)>2)return;held=true;if(!isOn())on()},320)});
+  el.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>6)clearTimeout(t)});
   el.addEventListener('pointercancel',()=>clearTimeout(t));
   el.addEventListener('pointerup',()=>{clearTimeout(t);if(held){el._sup=Date.now();const v=el.querySelector('video');if(v&&isOn())v.play().catch(()=>{})}});
   el.addEventListener('contextmenu',e=>{if(matchMedia('(hover:none)').matches)e.preventDefault()});}
@@ -702,7 +702,7 @@ document.querySelectorAll('figure[data-live]').forEach(fig=>{const img=fig.query
   ['scroll','pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,bump,{passive:true}));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.target._off)e.target._off()}));
   document.querySelectorAll('.cf-live .cf-item.live').forEach(el=>io.observe(el));
-  setInterval(()=>{if(document.hidden||Date.now()-last<4000||Math.abs(scrollY-autoY)<5)return;
+  setInterval(()=>{if(document.hidden||Date.now()-last<2000||Math.abs(scrollY-autoY)<5)return;
     if(document.querySelector('.cf-item.live.play,.livefig.play'))return;
     const c=[...document.querySelectorAll('.cf-live .cf-item.live.on,figure.livefig')].find(el=>{const r=el.getBoundingClientRect();return r.height>0&&r.top>30&&r.bottom<innerHeight-10});
     if(c&&c._on){autoY=scrollY;c._on()}},1000)})();
