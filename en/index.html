@@ -233,7 +233,7 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .cf-item .vid{position:absolute;top:10px;left:10px;padding:3px 8px;background:var(--red);color:#fff;font:700 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.1em}
 .cf-ctrl{position:relative;display:flex;justify-content:center;gap:96px;margin:16px 0 4px;z-index:20}
 .cf-ctrl button{pointer-events:auto;width:76px;height:60px;border:1px solid var(--green);background:rgba(5,8,6,.7);color:var(--green);font:700 20px/1 "JetBrains Mono",monospace;cursor:pointer;transition:.2s}
-.cf-ctrl button:hover{background:var(--green);color:#03140a}
+.cf-ctrl button{display:grid;place-items:center}.cf-ctrl button:hover{background:var(--green);color:#03140a}
 .cf-name{text-align:center;margin-top:14px;color:var(--ink);font:700 16px/1.3 Unbounded,sans-serif;min-height:1.3em}
 .cf-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .cf-dots button{width:8px;height:8px;border:0;padding:0;background:rgba(var(--g-rgb),.3);cursor:pointer;transition:.4s}
@@ -430,7 +430,7 @@ html.tw .tw-on{visibility:visible!important}
         <div class="cf-item" data-name="AURELIAN — made-to-measure menswear" data-href="https://oleksiid9-hue.github.io/aurelian/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-aurelian.jpg" alt="AURELIAN website" style="object-position:50% 0"></div>
         <div class="cf-item" data-name="SUZIRIA — an astrologer's website" data-href="https://oleksiid9-hue.github.io/suzirya/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-oksana.jpg" alt="SUZIRIA website" style="object-position:50% 78%"></div>
       </div>
-      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
+      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M16 1 2 10l14 9z" fill="currentColor"/></svg></button><button class="cf-next" aria-label="Next"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1l14 9-14 9z" fill="currentColor"/></svg></button></div>
       <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
       <div class="cf-link"><a class="cf-go mono" href="#" target="_blank" rel="noopener"></a></div>
       <div class="cf-dots"></div>
@@ -488,7 +488,7 @@ html.tw .tw-on{visibility:visible!important}
         <div class="cf-item live" data-name="Golden hour at the fortress" data-sub="Any location in the world — no tickets, no shooting day"><img loading="lazy" decoding="async" src="../img/av-kamianets.jpg" alt="AI avatar in Kamianets-Podilskyi"><video src="../video/v-kamianets.mp4" muted loop playsinline preload="none"></video></div>
         <div class="cf-item live" data-name="Riviera Mood" data-sub="A summer look full of light"><img loading="lazy" decoding="async" src="../img/av-riviera.jpg" alt="AI avatar in a beige linen suit"><video src="../video/v-linen.mp4" muted loop playsinline preload="none"></video></div>
       </div>
-      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
+      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M16 1 2 10l14 9z" fill="currentColor"/></svg></button><button class="cf-next" aria-label="Next"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1l14 9-14 9z" fill="currentColor"/></svg></button></div>
       <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
       <div class="cf-dots"></div>
     </div>
