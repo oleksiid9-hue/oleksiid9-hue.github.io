@@ -225,7 +225,8 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
   background:linear-gradient(transparent,rgba(255,40,70,.3) 40%,rgba(255,210,220,.75) 50%,rgba(255,40,70,.3) 60%,transparent);animation:zapScan .93s .22s linear both}
 @keyframes zapScan{to{top:100%}}
 /* живі фото (hero і «про мене»): наведи/натисни — робот лазером оживляє фото */
-.livefig{position:relative;cursor:pointer}
+.livefig{position:relative;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.livefig img,.cf-item img,.cf-item video{-webkit-touch-callout:none}.cf-item{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .livefig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .45s ease,transform 1.4s ease;pointer-events:none}
 .livefig.play video{opacity:1}
 .shot:hover .livefig video{transform:scale(1.04)}
@@ -650,14 +651,29 @@ document.querySelectorAll('.cf').forEach(sec=>{
   sec.querySelector('.cf-next').onclick=()=>go(cur+1);
   items.forEach((it,i)=>it.addEventListener('click',()=>{if(i!==cur)go(i);else if(it.dataset.href){const h=it.dataset.href;h.startsWith('#')?location.hash=h:open(h,'_blank','noopener')}}));
   sec.addEventListener('mouseenter',()=>clearInterval(timer));sec.addEventListener('mouseleave',restart);
-  let x0=null;const st=sec.querySelector('.cf-stage');
-  st.addEventListener('pointerdown',e=>{x0=e.clientX});
-  addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
+  // свайп: гортається вже під час руху пальця/мишки (без чекання, поки відпустиш); тачпад — двома пальцями вбік
+  let x0=null,y0=0,lastSwipe=0;const st=sec.querySelector('.cf-stage');
+  st.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+  addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;
+    if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)*1.2){go(cur+(dx<0?1:-1));lastSwipe=Date.now();x0=null}},{passive:true});   // один свайп = одне фото
+  addEventListener('pointerup',()=>{x0=null});addEventListener('pointercancel',()=>{x0=null});
+  sec.addEventListener('click',e=>{if(Date.now()-lastSwipe<450){e.stopPropagation();e.preventDefault()}},true);
+  st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
+    if(Math.abs(e.deltaX)>20&&Date.now()-lastSwipe>500){lastSwipe=Date.now();go(cur+(e.deltaX>0?1:-1))}},{passive:false});
   sec.tabIndex=0;sec.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
   addEventListener('resize',render);
   new IntersectionObserver(es=>{seen=es[0].isIntersecting;render();restart()},{threshold:.3}).observe(sec);
   render();
 });
+
+// телефон: утримання пальця на фото теж оживляє його (без меню «зберегти фото»)
+function holdToLive(el,on,isOn){let t=0,x=0,y=0,held=false;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;held=false;x=e.clientX;y=e.clientY;clearTimeout(t);
+    t=setTimeout(()=>{held=true;if(!isOn())on()},320)});
+  el.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>12)clearTimeout(t)});
+  el.addEventListener('pointercancel',()=>clearTimeout(t));
+  el.addEventListener('pointerup',()=>{clearTimeout(t);if(held){el._sup=Date.now();const v=el.querySelector('video');if(v&&isOn())v.play().catch(()=>{})}});
+  el.addEventListener('contextmenu',e=>{if(matchMedia('(hover:none)').matches)e.preventDefault()});}
 
 // AI-фото оживають: наведи мишку (на телефоні — натисни) на центральне фото, і грає його відео
 document.querySelectorAll('.cf-item.live').forEach(it=>{const v=it.querySelector('video'),w=it.closest('.cf'),hov=()=>matchMedia('(hover:hover)').matches;
@@ -670,7 +686,8 @@ document.querySelectorAll('.cf-item.live').forEach(it=>{const v=it.querySelector
   it._off=off;
   it.addEventListener('mouseenter',()=>{if(hov())on()});
   it.addEventListener('mouseleave',()=>{if(hov())off()});
-  it.addEventListener('click',()=>{if(hov()){if(it.matches(':hover'))on();return}it._z?off():on()});});
+  it.addEventListener('click',()=>{if(hov()){if(it.matches(':hover'))on();return}if(Date.now()-(it._sup||0)<600)return;it._z?off():on()});
+  holdToLive(it,on,()=>!!it._z);});
 
 // hero і «про мене»: так само оживають від наведення (на телефоні — від натискання)
 document.querySelectorAll('figure[data-live]').forEach(fig=>{const img=fig.querySelector('img'),v=document.createElement('video');
@@ -682,7 +699,8 @@ document.querySelectorAll('figure[data-live]').forEach(fig=>{const img=fig.query
     if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(fig,go);setTimeout(go,1400)}else go()};
   const off=()=>{if(!fig._z)return;fig._z=0;window.botZap&&window.botZap(null);fig.classList.remove('play','on-rage');window.botTease&&window.botTease(false);v.pause()};
   fig.addEventListener('mouseenter',()=>{if(hov())on()});fig.addEventListener('mouseleave',()=>{if(hov())off()});
-  fig.addEventListener('click',()=>{if(!hov())fig._z?off():on()});
+  fig.addEventListener('click',()=>{if(hov())return;if(Date.now()-(fig._sup||0)<600)return;fig._z?off():on()});
+  holdToLive(fig,on,()=>!!fig._z);
   // на телефоні: коли фото пішло з екрана — зупинити
   new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)off()})).observe(fig);});
 
