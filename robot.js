@@ -302,6 +302,9 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
   // рідкі «злі» івенти (раз на 25–45 с): червоніє лише сам робот і робить один злий жест; сайт не змінюється
   const ANGRY_EV = ['shake', 'glare', 'nod', 'turn', 'lunge', 'boil'];
   const ANGRY_DUR = { shake: 900, glare: 1300, nod: 650, turn: 1000, lunge: 750, boil: 850 };
+  // перемикання мови: короткий червоний спалах без злості (botFlash), а на новій сторінці — плавний відхід
+  let flashUntil = window.__langIn ? performance.now() + 350 : 0, flashFade = 0;
+  window.botFlash = (ms) => { flashUntil = performance.now() + (ms || 700); };
   let mev = null, nextMev = performance.now() + (/[?&]mev=1/.test(location.search) ? 2000 : 25000 + Math.random() * 20000), lastMev = '';
   const tmp = new THREE.Color();
   let lastRgb = '', siteVis = 0, siteHold = 0;
@@ -408,7 +411,9 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
         }
       }
     }
-    const eyeA = Math.max(angerVis, mevA);   // для вигляду самого робота (сайт дивиться лише на angerVis)
+    const fl = now < flashUntil ? 1 : 0;
+    if (fl) flashFade = now + 1800;
+    const eyeA = Math.max(angerVis, mevA, fl * 0.95);   // для вигляду самого робота (сайт дивиться лише на angerVis)
     let nearContact = false;
     if (contact) { const r = contact.getBoundingClientRect(); nearContact = r.top < vh * 0.6 && r.bottom > vh * 0.3; }
     // у польоті дивиться туди, куди летить
@@ -468,13 +473,15 @@ html.bot-gl main img,html.bot-gl main video{opacity:.3}`;
     // коли щось згорнули — палітра кілька разів коротко блимає червоним
     const flick = sulk > 0 ? (Math.floor(sulkP * 7) % 2 === 0 ? 0.85 * sulk + 0.15 : 0) : 0;
     if (flick > 0) { irisMat.color.copy(C.calm).lerp(C.angry, flick); eyeLight.color.copy(irisMat.color); }
-    const rageTarget = Math.max(THREE.MathUtils.smoothstep(angerVis, 0.45, 0.85), flick);
+    const rageTarget = Math.max(THREE.MathUtils.smoothstep(angerVis, 0.45, 0.85), flick, fl);
     // плавно: червоніє ~за 1.5 с, повертається до зеленого ~за 6 с
     // на піку бордовий ще ~1.5 с тримається, потім повільно відходить
     if (rageTarget > 0.5 && rageTarget >= siteVis - 0.05) siteHold = now + 1500;
-    if (rageTarget > siteVis || now > siteHold) siteVis += (rageTarget - siteVis) * Math.min(1, dt * (rageTarget > siteVis ? 1.4 : 0.5));
+    if (fl) siteVis += (1 - siteVis) * Math.min(1, dt * 9);
+    else if (now < flashFade && rageTarget < siteVis) siteVis += (rageTarget - siteVis) * Math.min(1, dt * 2.2);
+    else if (rageTarget > siteVis || now > siteHold) siteVis += (rageTarget - siteVis) * Math.min(1, dt * (rageTarget > siteVis ? 1.4 : 0.5));
     const siteRage = siteVis < 0.004 ? 0 : siteVis;
-    glitch(THREE.MathUtils.smoothstep(angerVis, 0.45, 0.85), now);
+    glitch(Math.max(THREE.MathUtils.smoothstep(angerVis, 0.45, 0.85), fl * 0.75), now);
     // зелений → бордовий (у тон рамки Direct)
     const rgb = [Math.round(57 + (200 - 57) * siteRage), Math.round(255 + (30 - 255) * siteRage), Math.round(122 + (60 - 122) * siteRage)].join(',');
     if (rgb !== lastRgb) {

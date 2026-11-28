@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Олексій — сайти, AI-аватари та відео</title>
 <meta name="description" content="Дизайн сайтів під ключ, AI-аватари та відео для бізнесу. Портфоліо Олексія.">
+<link rel="alternate" hreflang="uk" href="https://oleksiid9-hue.github.io/">
+<link rel="alternate" hreflang="en" href="https://oleksiid9-hue.github.io/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,6 +40,10 @@ nav{display:flex;gap:28px}
 nav a{color:var(--mute);transition:color .2s;position:relative}
 nav a:hover,nav a.on{color:var(--green)}
 nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--green);box-shadow:0 0 8px var(--green)}
+.lang{display:inline-flex;align-items:center;gap:6px;flex:none;padding:8px 12px;border:1px solid var(--line);color:var(--mute);font-size:12px;transition:.2s}
+.lang .cur{color:var(--green);font-weight:600}
+.lang:hover{border-color:var(--green);color:var(--ink)}
+@media (max-width:900px){.lang{margin-left:auto;height:46px;padding:0 12px}}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--green);font:700 20px/1 "JetBrains Mono",monospace;cursor:pointer}
 /* плаваюча кнопка «Обговорити проєкт» */
 .fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--green);color:#03140a;
@@ -144,6 +150,12 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .svc details[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .svc summary:hover{color:var(--green)}
 .svc details p{color:var(--mute);font-size:15px;line-height:1.55;padding:0 0 12px;animation:tipIn .25s ease}
+.svc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.svc-fold{display:none;align-items:center;gap:6px;flex:none;margin-top:2px;padding:6px 10px;border:1px solid var(--green);background:rgba(var(--g-rgb),.08);color:var(--green);
+  font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s;animation:tipIn .25s ease}
+.svc-fold::before{content:"";width:18px;height:13px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5A11 7 0 1 0 13 3'/%3E%3Cpath d='M2.5 2l2 4.5 4.8-1.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5A11 7 0 1 0 13 3'/%3E%3Cpath d='M2.5 2l2 4.5 4.8-1.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.svc-fold:hover{background:var(--green);color:#03140a}
+.svc .card.has-open .svc-fold{display:inline-flex}
 .svc .note{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);color:var(--mute);font-size:14px}
 .svc .note b{color:var(--green);font-weight:600}
 
@@ -195,6 +207,14 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .cf-sites .cf-stage{height:clamp(300px,34vw,440px)}
 .cf-sites .cf-item{width:clamp(280px,44vw,620px);aspect-ratio:16/10;margin-left:calc(clamp(280px,44vw,620px)/-2)}
 .cf-sites .cf-item img{object-position:50% 0}
+/* сайти лежать у зелених папках, як на комп'ютері */
+.cf-sites .cf-item{overflow:visible;border:0;box-shadow:none;background:linear-gradient(180deg,rgba(23,168,74,.2),rgba(14,110,48,.2)) 0 13px/100% calc(100% - 13px) no-repeat;padding:18px 5px 5px;border-radius:0 5px 5px 5px}
+.cf-sites .cf-item::before{content:"";position:absolute;left:0;top:0;width:30%;height:15px;background:rgba(23,168,74,.2);border-radius:6px 6px 0 0;clip-path:polygon(0 0,82% 0,100% 100%,0 100%)}
+.cf-sites .cf-item::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-1px;height:9%;border-radius:3px 3px 5px 5px;
+  background:linear-gradient(180deg,rgba(var(--g-rgb),.2),rgba(23,168,74,.2) 60%,rgba(14,110,48,.2));clip-path:polygon(2% 0,98% 0,100% 100%,0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);pointer-events:none}
+.cf-sites .cf-item img{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.45)}
+.cf-sites .cf-item.on{border:0;box-shadow:none;filter:drop-shadow(0 0 22px rgba(var(--g-rgb),.35))}
 .cf-link{text-align:center;margin-top:10px}
 .cf-sub{text-align:center;margin:6px auto 0;max-width:46ch;padding:0 16px;color:var(--mute);font-size:15px;min-height:1.5em}
 .cf-sub:empty{display:none}
@@ -322,6 +342,7 @@ html.tw .tw-on{visibility:visible!important}
     <a href="#about">Про мене</a>
     <a href="#faq">Питання</a>
   </nav>
+  <a class="lang mono" href="en/" hreflang="en" lang="en" aria-label="English version"><span class="cur">UA</span>/<span>EN</span></a>
   <button class="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
 
@@ -330,7 +351,7 @@ html.tw .tw-on{visibility:visible!important}
     <div>
       <div class="status mono"><i></i>Відкритий до нових проєктів</div>
       <h1>Сайти, <em>AI-аватари</em> і відео для твого бізнесу</h1>
-      <p class="lead">Я Олексій. Роблю лендинги під ключ, генерую фото й відео з AI-аватаром і монтую рілси, щоб тебе помітили й тобі написали.</p>
+      <p class="lead">Я Олексій — дизайнер і розробник. Роблю сайти, які не лише гарні, а й приводять клієнтів: людина заходить, розуміє, що ти пропонуєш, і одразу тобі пише. Також роблю фото й відео з AI-аватаром і рілси, щоб тебе помітили.</p>
       <div class="cta">
         <a class="btn btn-g" href="#portfolio">Дивитися портфоліо</a>
         <a class="btn btn-o" href="#contact">Обговорити проєкт</a>
@@ -352,17 +373,6 @@ html.tw .tw-on{visibility:visible!important}
     <span class="kick mono">› Портфоліо</span>
     <h2 class="t">Сайти, які я зробив</h2>
     <p class="sub">Кожен сайт зроблено під конкретну нішу і її клієнтів.</p>
-    <div class="arc" aria-roledescription="carousel" aria-label="Сайти, які я зробив — гортаються самі">
-      <div class="arc-stage">
-        <div class="arc-card" data-name="VÉLA — магазин лаків і помад" data-href="https://oleksiid9-hue.github.io/vela/"><img src="img/arc-vela.jpg" alt="Сайт VÉLA"></div>
-        <div class="arc-card" data-name="AURELIAN — чоловічий одяг на замовлення" data-href="https://oleksiid9-hue.github.io/aurelian/"><img src="img/arc-aurelian.jpg" alt="Сайт AURELIAN"></div>
-        <div class="arc-card" data-name="СУЗІР'Я — сайт астрологині" data-href="https://oleksiid9-hue.github.io/suzirya/"><img src="img/arc-suzirya.jpg" alt="Сайт СУЗІР'Я"></div>
-        <div class="arc-card" data-name="VÉLA — магазин лаків і помад" data-href="https://oleksiid9-hue.github.io/vela/"><img src="img/arc-vela.jpg" alt="" loading="lazy"></div>
-        <div class="arc-card" data-name="AURELIAN — чоловічий одяг на замовлення" data-href="https://oleksiid9-hue.github.io/aurelian/"><img src="img/arc-aurelian.jpg" alt="" loading="lazy"></div>
-        <div class="arc-card" data-name="СУЗІР'Я — сайт астрологині" data-href="https://oleksiid9-hue.github.io/suzirya/"><img src="img/arc-suzirya.jpg" alt="" loading="lazy"></div>
-      </div>
-      <div class="arc-cap"><span class="arc-name" aria-live="polite"></span><a class="cf-go mono arc-go" href="#" target="_blank" rel="noopener">Відкрити сайт →</a></div>
-    </div>
     <button class="pf-toggle" aria-expanded="false" aria-controls="sitesWheel"><span class="case">💼</span><span class="lbl">Мої роботи — натисни, щоб відкрити</span><span class="hand">👇</span></button>
     <div class="works-wrap">
     <div class="cf cf-sites" id="sitesWheel" aria-roledescription="carousel" aria-label="Сайти, які я зробив">
@@ -422,8 +432,8 @@ html.tw .tw-on{visibility:visible!important}
     <h3 class="cf-title">AI-фотографії</h3>
     <div class="cf" aria-roledescription="carousel" aria-label="AI-фотографії">
       <div class="cf-stage">
-        <div class="cf-item" data-name="Герой відкритого світу" data-sub="Ігрова ілюстрація для аватарки, стрімів і соцмереж"><img src="img/hero-illustr.jpg" alt="AI-аватар в ілюстрованому ігровому стилі"></div>
-        <div class="cf-item" data-name="Old Money" data-sub="Діловий образ преміум-класу для сайту й реклами"><img src="img/av-white.jpg" alt="AI-аватар у білому костюмі"></div>
+        <div class="cf-item" data-name="Welcome to the Sunshine State" data-sub="Пальми, захід сонця й ігровий стиль відкритого світу — для аватарки, стрімів і соцмереж"><img src="img/hero-illustr.jpg" alt="AI-аватар в ілюстрованому ігровому стилі"></div>
+        <div class="cf-item" data-name="Класика в смужку" data-sub="Стриманий діловий образ для сайту, LinkedIn і реклами"><img src="img/av-pinstripe.jpg" alt="AI-аватар у білому костюмі в смужку" loading="lazy"></div>
         <div class="cf-item" data-name="Король свого бізнесу" data-sub="Образ лідера, який запам'ятовують з першого погляду"><img src="img/av-tron.jpg" alt="AI-аватар на троні"></div>
         <div class="cf-item" data-name="Золота година у фортеці" data-sub="Будь-яка локація світу — без квитків і знімального дня"><img src="img/av-kamianets.jpg" alt="AI-аватар у Кам'янці-Подільському"></div>
       </div>
@@ -435,10 +445,10 @@ html.tw .tw-on{visibility:visible!important}
     <h3 class="cf-title">AI-відео з одного фото</h3>
     <div class="cf" aria-roledescription="carousel" aria-label="AI-відео з одного фото">
       <div class="cf-stage">
+        <div class="cf-item" data-name="Sunshine State оживає" data-sub="Ігрова ілюстрація в русі — для стрімів, аватарки й рілсів"><video src="video/v-sunshine.mp4" poster="video/v-sunshine.jpg" muted loop playsinline preload="metadata"></video></div>
         <div class="cf-item" data-name="Сцена лідера" data-sub="Живий кадр з одного фото — для реклами й обкладинок"><video src="video/v-tron.mp4?v=3" poster="video/v-tron.jpg" muted loop playsinline preload="metadata"></video></div>
-        <div class="cf-item" data-name="Old Money в русі" data-sub="Живий кадр для першого екрана сайту"><video src="video/v-white.mp4" poster="video/v-white.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="cf-item" data-name="Класика в смужку в русі" data-sub="Спокійний погляд убік — живий кадр для сайту й сторіс"><video src="video/v-pinstripe.mp4" poster="video/v-pinstripe.jpg" muted loop playsinline preload="metadata"></video></div>
         <div class="cf-item" data-name="Прогулянка фортецею" data-sub="Кінематографічний кадр для рілсів і сторіс"><video src="video/v-kamianets.mp4" poster="video/v-kamianets.jpg" muted loop playsinline preload="metadata"></video></div>
-        <div class="cf-item" data-name="Вечірнє місто" data-sub="Легка хода — готовий початок для рілса"><video src="video/v-street.mp4" poster="video/v-street.jpg" muted loop playsinline preload="metadata"></video></div>
         <div class="cf-item" data-name="Riviera Mood" data-sub="Літній образ, що дихає світлом"><video src="video/v-linen.mp4" poster="video/v-linen.jpg" muted loop playsinline preload="metadata"></video></div>
       </div>
       <div class="cf-ctrl"><button class="cf-prev" aria-label="Попередній">←</button><button class="cf-next" aria-label="Наступний">→</button></div>
@@ -538,6 +548,15 @@ html.tw .tw-on{visibility:visible!important}
 function fixTips(){document.querySelectorAll('.about p .term').forEach(t=>{const b=t.getBoundingClientRect(),w=Math.min(300,innerWidth-48);t.style.setProperty('--tx',Math.round(Math.min(0,innerWidth-16-w-b.left))+'px')});document.querySelectorAll('.skills span[data-tip]').forEach(s=>{s.classList.remove('r');const b=s.getBoundingClientRect();if(b.left+300>innerWidth&&b.right>innerWidth/2)s.classList.add('r')})}
 addEventListener('load',fixTips);addEventListener('resize',fixTips);
 
+// послуги: кнопка «Згорнути все» з'являється, коли в картці щось розгорнуто
+document.querySelectorAll('.svc .card').forEach(card=>{const h=card.querySelector('h3'),ds=[...card.querySelectorAll('details')];if(!h||!ds.length)return;
+  const en=document.documentElement.lang==='en',head=document.createElement('div'),b=document.createElement('button');
+  head.className='svc-head';b.type='button';b.className='svc-fold';b.textContent=en?'Collapse all':'Згорнути все';b.title=en?'Collapse all open items':'Згорнути всі відкриті пункти';
+  h.before(head);head.append(h,b);
+  const upd=()=>card.classList.toggle('has-open',ds.some(d=>d.open));
+  ds.forEach(d=>d.addEventListener('toggle',upd));
+  b.addEventListener('click',()=>{ds.forEach(d=>d.open=false);upd()});});
+
 // меню: зменшується при прокрутці, на телефоні відкривається кнопкою, підсвічує поточний розділ
 const hd=document.querySelector('header'), bg=hd.querySelector('.burger');
 addEventListener('scroll',()=>hd.classList.toggle('small',scrollY>40),{passive:true});
@@ -635,6 +654,23 @@ if(location.hash==='#portfolio')setBox(pf,true);
 const links=[...hd.querySelectorAll('nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+
+// перемикання мови: короткий «червоний» ефект робота і продовження з того самого місця
+(()=>{const KEY='langPos',secs=()=>[...document.querySelectorAll('main > section')],hh=()=>hd.offsetHeight,top=el=>el.getBoundingClientRect().top+scrollY;
+  const lk=document.querySelector('.lang');
+  if(lk)lk.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+    const y=scrollY+hh()+1,ss=secs();let i=ss.findIndex(s=>y>=top(s)&&y<top(s)+s.offsetHeight);if(i<0)i=0;
+    const s=ss[i],f=(y-top(s))/Math.max(1,s.offsetHeight);
+    try{sessionStorage.setItem(KEY,JSON.stringify({i,f,start:scrollY<5,pf:pf.classList.contains('open'),t:Date.now()}))}catch(_){}
+    const go=()=>{location.href=lk.href};
+    if(window.botFlash){window.botFlash(700);setTimeout(go,650)}else go()});
+  let st=null;try{st=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch(_){}
+  if(!st||Date.now()-st.t>15000)return;
+  window.__langIn=true;
+  if(st.pf)setBox(pf,true);
+  const restore=()=>{if(st.start)return;const s=secs()[st.i];if(!s)return;scrollTo({top:Math.max(0,top(s)+st.f*s.offsetHeight-hh()-1),behavior:'instant'})};
+  restore();[150,650].forEach(ms=>setTimeout(restore,ms));addEventListener('load',()=>{restore();setTimeout(restore,300)});
+})();
 
 /* друк тексту: перший екран по черзі, заголовки — коли до них доходиш */
 (()=>{

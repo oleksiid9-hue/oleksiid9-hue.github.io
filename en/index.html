@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oleksii — websites, AI avatars and video</title>
+<meta name="description" content="Turnkey website design, AI avatars and video for business. Oleksii's portfolio.">
+<link rel="alternate" hreflang="uk" href="https://oleksiid9-hue.github.io/">
+<link rel="alternate" hreflang="en" href="https://oleksiid9-hue.github.io/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050806; --bg2:#0b110d; --ink:#f2f5f2; --mute:#9aa79e;
+  --g-rgb:57,255,122; --green:#39ff7a; --green-d:#1fc85a; --red:#ff3b4a; --line:rgba(var(--g-rgb),.22);
+  --edge:max(20px,(100vw - 1240px)/2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+
+/* фон: тонка сітка + свічення */
+html body{color:var(--ink)!important;font:400 16px/1.6 Manrope,system-ui,sans-serif!important}
+body{min-height:100svh;background:
+  radial-gradient(60% 50% at 75% 40%,rgba(var(--g-rgb),.10),transparent 70%),
+  linear-gradient(rgba(var(--g-rgb),.05) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(var(--g-rgb),.05) 1px,transparent 1px) 0 0/48px 48px,
+  var(--bg)}
+
+/* шапка */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--edge);border-bottom:1px solid var(--line);background:rgba(5,8,6,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:padding .25s}
+header.small{padding-top:12px;padding-bottom:12px}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:84px}
+.logo{font:800 18px/1 Unbounded,sans-serif;letter-spacing:.04em;color:#fff}
+.logo b{color:var(--green)}
+nav{display:flex;gap:28px}
+nav a{color:var(--mute);transition:color .2s;position:relative}
+nav a:hover,nav a.on{color:var(--green)}
+nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--green);box-shadow:0 0 8px var(--green)}
+.lang{display:inline-flex;align-items:center;gap:6px;flex:none;padding:8px 12px;border:1px solid var(--line);color:var(--mute);font-size:12px;transition:.2s}
+.lang .cur{color:var(--green);font-weight:600}
+.lang:hover{border-color:var(--green);color:var(--ink)}
+@media (max-width:900px){.lang{margin-left:auto;height:46px;padding:0 12px}}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--green);font:700 20px/1 "JetBrains Mono",monospace;cursor:pointer}
+/* плаваюча кнопка «Обговорити проєкт» */
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--green);color:#03140a;
+  font:700 13px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(var(--g-rgb),.4),0 10px 30px rgba(0,0,0,.55),0 0 24px rgba(var(--g-rgb),.35);
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:transform .25s,opacity .3s}
+.fab:hover{transform:translateY(-3px)}
+.fab svg{width:18px;height:18px;flex:none}
+.fab.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+@media (max-width:600px){.fab{right:14px;bottom:14px;padding:12px 14px;font-size:11px;gap:8px}}
+
+/* перший екран */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding:56px var(--edge) 64px}
+.status{display:inline-flex;align-items:center;gap:10px;color:var(--green);margin-bottom:24px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font:800 clamp(34px,4.4vw,60px)/1.05 Unbounded,sans-serif;letter-spacing:-.01em}
+h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24px rgba(var(--g-rgb),.35)}
+.lead{color:var(--mute);font-size:18px;max-width:46ch;margin:22px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;font:700 14px/1 Unbounded,sans-serif;letter-spacing:.03em;border-radius:2px;transition:.2s;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn-g{background:var(--green);color:#03140a}
+.btn-g:hover{background:#7dffa8;box-shadow:0 0 28px rgba(var(--g-rgb),.5)}
+.btn-o{position:relative;isolation:isolate;background:rgba(255,255,255,.25);color:var(--ink)}
+.btn-o::before{content:"";position:absolute;inset:1px;z-index:-1;background:#111512;transition:.2s;
+  clip-path:polygon(0 0,calc(100% - 13.6px) 0,100% 13.6px,100% 100%,13.6px 100%,0 calc(100% - 13.6px))}
+.btn-o:hover{background:var(--green);color:var(--green)}
+.offer{display:flex;align-items:center;gap:12px;margin-top:28px;padding:14px 16px;border:1px solid rgba(255,59,74,.4);background:rgba(255,59,74,.07);max-width:480px}
+.offer .tag{background:var(--red);color:#fff;padding:4px 8px;font-weight:600;white-space:nowrap}
+.offer p{font-size:14px;line-height:1.45}
+
+/* рамка з фото, як ігровий HUD */
+.shot{position:relative;padding:14px}
+.shot::before,.shot::after,.shot .c1,.shot .c2{content:"";position:absolute;width:34px;height:34px;border:2px solid var(--green)}
+.shot::before{top:0;left:0;border-right:0;border-bottom:0}
+.shot::after{top:0;right:0;border-left:0;border-bottom:0}
+.shot .c1{bottom:0;left:0;border-right:0;border-top:0}
+.shot .c2{bottom:0;right:0;border-left:0;border-top:0}
+.shot figure{position:relative;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);background:var(--bg2)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:52% 30%;display:block;transition:transform 1.4s ease}
+.shot:hover img{transform:scale(1.04)}
+.shot figure::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);pointer-events:none}
+.hud{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:var(--mute)}
+.hud span b{color:var(--green);font-weight:600}
+
+/* швидкі посилання на портфоліо */
+.quests{padding:0 var(--edge) 56px}
+.qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.q{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);background:rgba(11,17,13,.8);transition:.2s}
+.q:hover{border-color:var(--green);transform:translateY(-2px)}
+.q .qimg{display:block;margin:-16px -18px 8px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line)}
+.q .qimg img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform 1.2s ease}
+.q:hover .qimg img{transform:scale(1.06)}
+.q strong{font:700 16px/1.2 Unbounded,sans-serif}
+.q small{color:var(--mute);font-size:13px}
+.q .go{color:var(--green);font-size:12px}
+
+/* телефон: фото зверху, текст під ним — нічого не налазить */
+@media (max-width:900px){
+  header{gap:12px}
+  .burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none;width:46px;height:46px;border-color:var(--green);background:rgba(var(--g-rgb),.06)}
+  .burger i{display:block;width:24px;height:3px;background:var(--green);box-shadow:0 0 8px rgba(var(--g-rgb),.6);transition:transform .3s,opacity .2s,width .3s}
+  .burger i:nth-child(2){width:16px;align-self:flex-end;margin-right:11px}
+  header.open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  header.open .burger i:nth-child(2){opacity:0}
+  header.open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  nav{display:none;position:absolute;top:calc(100% + 6px);right:var(--edge);width:200px;flex-direction:column;gap:0;
+    background:rgba(8,14,10,.97);border:1px solid var(--green);box-shadow:0 14px 34px rgba(0,0,0,.7);animation:dd .18s ease}
+  @keyframes dd{from{opacity:0;transform:translateY(-6px)}}
+  header.open nav{display:flex}
+  nav a{padding:11px 14px;font-size:12px}
+  nav a+a{border-top:1px solid var(--line)}
+  nav a:hover{background:rgba(var(--g-rgb),.08)}
+  nav a.on::after{left:0;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .hero{grid-template-columns:1fr;gap:28px;padding:24px var(--edge) 40px}
+  .shot{order:-1;padding:10px}
+  .shot::before,.shot::after,.shot .c1,.shot .c2{width:24px;height:24px}
+  .shot figure{aspect-ratio:4/3}
+  .lead{font-size:16px;margin:16px 0 24px}
+  .btn{width:100%}
+  .qrow{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){.hud{flex-direction:column;gap:4px}}
+/* ===== секції нижче першого екрана ===== */
+.sec{padding:88px var(--edge);border-top:1px solid var(--line)}
+.kick{color:var(--green);margin-bottom:12px;display:block}
+.sec h2.t{font:800 clamp(28px,3.4vw,44px)/1.1 Unbounded,sans-serif;margin-bottom:16px}
+.sec .sub{color:var(--mute);max-width:60ch;margin-bottom:40px}
+.card{border:1px solid var(--line);background:rgba(11,17,13,.85);transition:.25s}
+.card:hover{border-color:var(--green)}
+
+/* послуги */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc .card{padding:28px;display:flex;flex-direction:column;gap:14px}
+.svc h3{font:700 20px/1.2 Unbounded,sans-serif;color:var(--green)}
+.svc ul{list-style:none;color:var(--mute);display:grid;gap:8px}
+.svc li::before{content:"› ";color:var(--green)}
+/* пункти послуг розгортаються стрілочкою */
+.svc .more{display:grid;gap:6px}
+.svc details{border-bottom:1px dashed var(--line)}
+.svc details:last-child{border-bottom:0}
+.svc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;color:#fff}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:translateY(-3px) rotate(45deg);transition:transform .3s;flex:none;margin-right:4px}
+.svc details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.svc summary:hover{color:var(--green)}
+.svc details p{color:var(--mute);font-size:15px;line-height:1.55;padding:0 0 12px;animation:tipIn .25s ease}
+.svc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.svc-fold{display:none;align-items:center;gap:6px;flex:none;margin-top:2px;padding:6px 10px;border:1px solid var(--green);background:rgba(var(--g-rgb),.08);color:var(--green);
+  font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s;animation:tipIn .25s ease}
+.svc-fold::before{content:"";width:18px;height:13px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5A11 7 0 1 0 13 3'/%3E%3Cpath d='M2.5 2l2 4.5 4.8-1.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5A11 7 0 1 0 13 3'/%3E%3Cpath d='M2.5 2l2 4.5 4.8-1.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.svc-fold:hover{background:var(--green);color:#03140a}
+.svc .card.has-open .svc-fold{display:inline-flex}
+.svc .note{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);color:var(--mute);font-size:14px}
+.svc .note b{color:var(--green);font-weight:600}
+
+/* портфоліо */
+.works{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* портфоліо, що розгортається */
+.pf-toggle{display:flex;align-items:center;justify-content:center;gap:14px;width:fit-content;max-width:100%;padding:18px 30px;margin:0 auto 20px;cursor:pointer;
+  background:rgba(var(--g-rgb),.06);border:1px dashed var(--green);color:var(--green);font:700 16px/1.2 Unbounded,sans-serif;transition:.2s}
+.pf-toggle:hover{background:rgba(var(--g-rgb),.14);box-shadow:0 0 24px rgba(var(--g-rgb),.25)}
+.pf-toggle .case{font-size:30px}
+.pf-toggle .hand{font-size:28px;animation:poke 1.2s ease-in-out infinite}
+@keyframes poke{50%{transform:translateY(6px)}}
+.pf-toggle[aria-expanded="true"] .hand{animation:none;transform:rotate(180deg)}
+.works-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.works-wrap>*{overflow:hidden;min-height:0;margin-top:0}
+#work.open .works-wrap,#portfolio.open .works-wrap{grid-template-rows:1fr}
+#portfolio .works-wrap>.qrow{padding-top:2px}
+.work{display:flex;flex-direction:column}
+.work figure{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+.work img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform 1.4s ease}
+.work:hover img{transform:scale(1.05)}
+.work .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.work h3{font:800 26px/1.1 Unbounded,sans-serif;align-self:flex-start;background:var(--green);color:#03140a;padding:6px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.work p{color:var(--mute);font-size:15px}
+.work .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.work .meta span{color:var(--mute)}
+.work .meta a{color:var(--green)}
+
+/* AI-аватар */
+/* колесо (3D-карусель) фото й відео */
+.cf{position:relative;margin-top:8px}
+.cf-title{margin:40px 0 4px;font:800 22px/1.2 Unbounded,sans-serif;color:var(--green);text-align:center}
+.cf-title::before{content:"› ";color:var(--mute)}
+.cf+.cf-title{margin-top:64px}
+.cf-stage{position:relative;height:clamp(400px,46vw,560px);perspective:1400px;touch-action:pan-y;user-select:none;overflow:hidden}
+.cf-item{position:absolute;left:50%;top:10px;width:clamp(230px,26vw,360px);aspect-ratio:3/4;margin-left:calc(clamp(230px,26vw,360px)/-2);
+  transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .9s,filter .9s;cursor:pointer;border:1px solid var(--line);overflow:hidden;background:#050806;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.cf-item.on{border-color:var(--green);box-shadow:0 0 34px rgba(var(--g-rgb),.28),0 30px 60px rgba(0,0,0,.6)}
+.cf-item img,.cf-item video{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;pointer-events:none}
+.cf-item .vid{position:absolute;top:10px;left:10px;padding:3px 8px;background:var(--red);color:#fff;font:700 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.1em}
+.cf-ctrl{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none;z-index:20}
+.cf-ctrl button{pointer-events:auto;width:52px;height:52px;border:1px solid var(--green);background:rgba(5,8,6,.7);color:var(--green);font:700 20px/1 "JetBrains Mono",monospace;cursor:pointer;transition:.2s}
+.cf-ctrl button:hover{background:var(--green);color:#03140a}
+.cf-name{text-align:center;margin-top:14px;color:var(--ink);font:700 16px/1.3 Unbounded,sans-serif;min-height:1.3em}
+.cf-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.cf-dots button{width:8px;height:8px;border:0;padding:0;background:rgba(var(--g-rgb),.3);cursor:pointer;transition:.4s}
+.cf-dots button.on{background:var(--green);width:28px}
+/* галерея сайтів: широкі кадри */
+.cf-sites .cf-stage{height:clamp(300px,34vw,440px)}
+.cf-sites .cf-item{width:clamp(280px,44vw,620px);aspect-ratio:16/10;margin-left:calc(clamp(280px,44vw,620px)/-2)}
+.cf-sites .cf-item img{object-position:50% 0}
+/* сайти лежать у зелених папках, як на комп'ютері */
+.cf-sites .cf-item{overflow:visible;border:0;box-shadow:none;background:linear-gradient(180deg,rgba(23,168,74,.2),rgba(14,110,48,.2)) 0 13px/100% calc(100% - 13px) no-repeat;padding:18px 5px 5px;border-radius:0 5px 5px 5px}
+.cf-sites .cf-item::before{content:"";position:absolute;left:0;top:0;width:30%;height:15px;background:rgba(23,168,74,.2);border-radius:6px 6px 0 0;clip-path:polygon(0 0,82% 0,100% 100%,0 100%)}
+.cf-sites .cf-item::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-1px;height:9%;border-radius:3px 3px 5px 5px;
+  background:linear-gradient(180deg,rgba(var(--g-rgb),.2),rgba(23,168,74,.2) 60%,rgba(14,110,48,.2));clip-path:polygon(2% 0,98% 0,100% 100%,0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);pointer-events:none}
+.cf-sites .cf-item img{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.45)}
+.cf-sites .cf-item.on{border:0;box-shadow:none;filter:drop-shadow(0 0 22px rgba(var(--g-rgb),.35))}
+.cf-link{text-align:center;margin-top:10px}
+.cf-sub{text-align:center;margin:6px auto 0;max-width:46ch;padding:0 16px;color:var(--mute);font-size:15px;min-height:1.5em}
+.cf-sub:empty{display:none}
+.cf-name{color:var(--green)}
+.cf-go{display:inline-block;padding:10px 18px;border:1px solid var(--green);color:var(--green);font-size:13px;letter-spacing:.08em;transition:.2s}
+.cf-go:hover{background:var(--green);color:#03140a}
+@media (max-width:700px){.cf-sites .cf-stage{height:230px}.cf-sites .cf-item{width:300px;margin-left:-150px}}
+@media (max-width:700px){.cf-stage{height:340px}.cf-item{width:220px;margin-left:-110px}.cf-ctrl button{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.cf-item{transition:none}}
+/* галерея-дуга: картки сайтів пливуть вигнутою дугою, у центральній сайт гортається */
+.arc{position:relative;margin:4px 0 26px}
+.arc-stage{position:relative;height:clamp(460px,52vw,640px);overflow:hidden;touch-action:pan-y;user-select:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.arc-card{position:absolute;left:50%;top:50%;width:clamp(280px,40vw,560px);aspect-ratio:16/10;margin:calc(clamp(280px,40vw,560px)*-.3125) 0 0 calc(clamp(280px,40vw,560px)/-2);
+  overflow:hidden;background:#050806;border:1px solid var(--line);box-shadow:0 26px 50px rgba(0,0,0,.65);cursor:pointer;will-change:transform}
+.arc-card.on{border-color:var(--green);box-shadow:0 0 34px rgba(var(--g-rgb),.3),0 26px 50px rgba(0,0,0,.65)}
+.arc-card img{display:block;width:100%;height:auto;pointer-events:none;will-change:transform}
+.arc-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:8px;text-align:center}
+.arc-name{color:var(--green);font:700 16px/1.3 Unbounded,sans-serif}
+@media (max-width:700px){.arc-stage{height:440px}.arc-card{width:82vw;margin:-25.6vw 0 0 -41vw}.arc-name{width:100%;min-height:2.6em;display:flex;align-items:center;justify-content:center}}
+
+/* про мене */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.about figure{border:1px solid var(--line);overflow:hidden;aspect-ratio:4/5}
+.about img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.about p{color:var(--mute);margin-bottom:14px;max-width:58ch}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.skills span{border:1px solid var(--line);padding:6px 10px;color:var(--ink)}
+/* підказки до навичок */
+.skills span[data-tip]{position:relative;cursor:help;transition:.2s}
+.skills span[data-tip]:hover,.skills span[data-tip]:focus{border-color:var(--green);color:var(--green);outline:none}
+.skills span[data-tip]::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(300px,calc(100vw - 48px));
+  padding:12px 14px;background:#0d1a11;border:1px solid var(--green);color:var(--ink);
+  font:500 14px/1.5 Manrope,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;
+  box-shadow:0 10px 30px rgba(0,0,0,.6);display:none;z-index:20;pointer-events:none;animation:tipIn .2s ease}
+@keyframes tipIn{from{opacity:0;transform:translateY(6px)}}
+.skills span[data-tip].r::after{left:auto;right:0}
+.skills span[data-tip]:hover::after,.skills span[data-tip]:focus::after{display:block}
+/* зелені слова з поясненням у «Про мене» */
+.about p .term{position:relative;color:var(--green);text-decoration:underline dotted;text-underline-offset:4px;cursor:help;outline:none;white-space:nowrap}
+.about p .term:hover,.about p .term:focus{text-decoration-style:solid;z-index:40}
+.about p .term::after{content:attr(data-tip);position:absolute;left:var(--tx,0);bottom:calc(100% + 10px);width:max-content;max-width:min(300px,calc(100vw - 48px));
+  padding:12px 14px;background:#0d1a11;border:1px solid var(--green);color:var(--ink);
+  font:500 14px/1.5 Manrope,sans-serif;white-space:normal;text-decoration:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.6);display:none;z-index:20;pointer-events:none;animation:tipIn .2s ease}
+.about p .term:hover::after,.about p .term:focus::after{display:block}
+.skills-hint{color:var(--mute);margin-top:12px;font-size:11px}
+.skills .soon{font-style:normal;margin-left:8px;padding:1px 6px;background:var(--red);color:#fff;font-size:10px;letter-spacing:.08em;vertical-align:1px}
+
+/* етапи */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps .card{padding:24px}
+.steps h3{font:700 17px/1.25 Unbounded,sans-serif;margin:10px 0 8px}
+.steps p{color:var(--mute);font-size:15px}
+
+/* етапи: список-лінія, пункти напливають справа при прокрутці */
+#steps{overflow-x:clip}
+.tl{list-style:none;position:relative;max-width:820px;padding-left:44px;display:grid;gap:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:var(--endgap,6px);width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:11px;top:6px;width:2px;height:var(--fill,0%);max-height:calc(100% - 6px - var(--endgap,6px));background:var(--green);box-shadow:0 0 12px rgba(var(--g-rgb),.6);transition:height .6s ease}
+.tl li{position:relative;opacity:0;transform:translateX(80px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+.tl li.in{opacity:1;transform:none}
+.tl-dot{position:absolute;left:-44px;top:2px;width:24px;height:24px;border:2px solid var(--green);background:var(--bg,#050806);transform:rotate(45deg);z-index:1}
+.tl li.in .tl-dot{background:var(--green);box-shadow:0 0 16px rgba(var(--g-rgb),.7);transition:background .4s .3s,box-shadow .4s .3s}
+.tl-tag{display:inline-block;color:var(--green);font-size:12px;letter-spacing:.12em;padding:3px 8px;border:1px solid rgba(var(--g-rgb),.4)}
+.tl h3{font:700 22px/1.2 Unbounded,sans-serif;margin:10px 0 6px}
+.tl p{color:var(--mute);font-size:16px;max-width:52ch}
+.tl li.fin .tl-dot{transform:none;border-radius:50%;width:34px;height:34px;left:-49px;top:-3px;display:grid;place-items:center}
+
+.tl li.fin .tl-dot::after{content:"";width:10px;height:17px;border:solid var(--bg,#050806);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg);opacity:0;transition:opacity .4s .5s}
+.tl li.fin.in .tl-dot::after{opacity:1}
+.tl li.fin.in .tl-dot{animation:finPulse 2s ease-out .8s infinite}
+@keyframes finPulse{0%{box-shadow:0 0 16px rgba(var(--g-rgb),.7),0 0 0 0 rgba(var(--g-rgb),.55)}100%{box-shadow:0 0 16px rgba(var(--g-rgb),.7),0 0 0 18px rgba(var(--g-rgb),0)}}
+@media (prefers-reduced-motion:reduce){.tl li{opacity:1;transform:none;transition:none}.tl li.fin.in .tl-dot{animation:none}}
+
+/* FAQ */
+.faq{max-width:860px;display:grid;gap:10px}
+.faq details{border:1px solid var(--line);background:rgba(11,17,13,.85)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--green);font:700 20px/1 Unbounded,sans-serif}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 22px 20px;color:var(--mute)}
+
+/* контакти */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+.links a b{font:700 18px/1 Unbounded,sans-serif}
+.links a span{color:var(--green)}
+@media (max-width:600px){
+  .links a{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 18px}
+  .links a b{font-size:16px}
+  .links a span{font-size:12px;word-break:break-all}
+}
+footer{padding:28px var(--edge);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--mute)}
+
+@media (max-width:900px){
+  .sec{padding:56px var(--edge)}
+  .svc,.works,.steps,.about,.contact{grid-template-columns:1fr}
+  .about figure{aspect-ratio:4/3}
+  footer{flex-direction:column}
+}
+/* друк тексту, як у терміналі */
+.tw-ghost{visibility:hidden}
+.tw-caret{display:inline-block;width:.5em;height:.95em;margin-left:2px;background:var(--green);vertical-align:-.1em;box-shadow:0 0 10px rgba(var(--g-rgb),.7);animation:twBlink .9s steps(1) infinite}
+@keyframes twBlink{50%{opacity:0}}
+html.tw .hero .status,html.tw .hero h1,html.tw .hero .lead,html.tw .hero .offer p{visibility:hidden}
+html.tw .tw-on{visibility:visible!important}
+/* робот-супутник */
+.bot{position:fixed;top:0;left:0;width:clamp(84px,11vw,170px);aspect-ratio:1;z-index:45;pointer-events:none;
+  filter:drop-shadow(0 0 16px var(--glow,rgba(var(--g-rgb),.35)));will-change:transform}
+.bot canvas{display:block;width:100%;height:100%;pointer-events:auto;cursor:pointer;border-radius:50%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('tw')</script>
+</head>
+<body id="top">
+
+<header>
+  <a class="logo" href="#top" title="Back to top">OLEKSII<b>.</b>DEV</a>
+  <nav class="mono">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#steps">Process</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="lang mono" href="../" hreflang="uk" lang="uk" aria-label="Українська версія"><span>UA</span>/<span class="cur">EN</span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="status mono"><i></i>Open to new projects</div>
+      <h1>Websites, <em>AI avatars</em> and video for your business</h1>
+      <p class="lead">I'm Oleksii — a designer and developer. I build websites that don't just look good but bring you clients: people land on the page, understand what you offer and message you right away. I also create photos and videos with your AI avatar and edit reels to get you noticed.</p>
+      <div class="cta">
+        <a class="btn btn-g" href="#portfolio">View portfolio</a>
+        <a class="btn btn-o" href="#contact">Discuss a project</a>
+      </div>
+      <div class="offer">
+        <span class="tag mono">Direct</span>
+        <p>The price depends on complexity. <a href="https://ig.me/m/Oleksii_diakun99" target="_blank" rel="noopener" style="color:var(--green)">Message me on Instagram</a> and we'll talk about your project.</p>
+      </div>
+    </div>
+
+    <div class="shot">
+      <i class="c1"></i><i class="c2"></i>
+      <figure><img src="../img/hero-studio.jpg" alt="Oleksii working with holographic screens showing website mockups" fetchpriority="high"></figure>
+      <div class="hud mono"><span>Player: <b>Oleksii</b></span><span>Class: <b>Digital Architect · Full-stack Creative Dev</b></span></div>
+    </div>
+  </section>
+
+  <section class="sec quests" id="portfolio">
+    <span class="kick mono">› Portfolio</span>
+    <h2 class="t">Websites I've built</h2>
+    <p class="sub">Each site is built for a specific niche and its customers.</p>
+    <button class="pf-toggle" aria-expanded="false" aria-controls="sitesWheel"><span class="case">💼</span><span class="lbl">My work — tap to open</span><span class="hand">👇</span></button>
+    <div class="works-wrap">
+    <div class="cf cf-sites" id="sitesWheel" aria-roledescription="carousel" aria-label="Websites I've built">
+      <div class="cf-stage">
+        <div class="cf-item" data-name="VÉLA — nail polish &amp; lipstick store" data-href="https://oleksiid9-hue.github.io/vela/" data-go="Open website →"><img src="../img/pf-vela.jpg" alt="VÉLA website"></div>
+        <div class="cf-item" data-name="AURELIAN — made-to-measure menswear" data-href="https://oleksiid9-hue.github.io/aurelian/" data-go="Open website →"><img src="../img/pf-aurelian.jpg" alt="AURELIAN website" style="object-position:50% 0"></div>
+        <div class="cf-item" data-name="SUZIRIA — an astrologer's website" data-href="https://oleksiid9-hue.github.io/suzirya/" data-go="Open website →"><img src="../img/pf-oksana.jpg" alt="SUZIRIA website" style="object-position:50% 78%"></div>
+      </div>
+      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
+      <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
+      <div class="cf-link"><a class="cf-go mono" href="#" target="_blank" rel="noopener"></a></div>
+      <div class="cf-dots"></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <span class="kick mono">› What I do</span>
+    <h2 class="t">Three services that bring you clients</h2>
+    <p class="sub">Pick one or combine them: a website, photos and videos of you, and reels for ads. The price depends on complexity, so we discuss it personally in Direct.</p>
+    <div class="svc">
+      <article class="card">
+        <h3>Turnkey landing page</h3>
+        <div class="more">
+          <details><summary>Research on competitors and your clients</summary><p>I look at how competitors' sites work, who your clients are and what they're looking for. I build the structure on that, so the site answers their questions and leads to an enquiry.</p></details>
+          <details><summary>Design for phone and desktop</summary><p>First I show you the first screen, then the whole page. I offer a few style options, you choose, and we refine the design together. The site works just as well on a phone as on a computer.</p></details>
+          <details><summary>Photos, copy and a “Message” button</summary><p>I find or create photos, write clear copy and add buttons that let clients message you straight away on Telegram or Instagram.</p></details>
+          <details><summary>Going live</summary><p>I put the site online, check that everything loads fast and without errors, and hand you the finished link.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>AI avatar: photos and video</h3>
+        <div class="more">
+          <details><summary>Your face in any look</summary><p>From a few of your photos I create an AI avatar — a digital copy of your face. Then we make any look you like: a business suit, an evening out, travel, a gaming style. We choose the look to match your wishes.</p></details>
+          <details><summary>Photos for your site, profile and ads</summary><p>I make several versions of each shot so you can pick the best: a photo for your site's first screen, a profile picture for social media, images for ads.</p></details>
+          <details><summary>Short videos of you</summary><p>I bring finished photos to life: a slight movement, a glance, a smile, a step. The result is short videos for stories, reels and your site.</p></details>
+          <details><summary>No studio, no shooting day</summary><p>No need to rent a studio, find a photographer or spend a whole day. A few of your photos are enough — I do the rest.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Reels editing</h3>
+        <div class="more">
+          <details><summary>I cut pauses and bad takes</summary><p>I trim everything unnecessary so the video feels dynamic and people watch it to the end.</p></details>
+          <details><summary>On-screen subtitles</summary><p>I add subtitles so the video makes sense even with the sound off.</p></details>
+          <details><summary>Vertical 9:16 format</summary><p>I make videos for the phone screen, with no black bars or cropped faces.</p></details>
+          <details><summary>Ready for Instagram and TikTok</summary><p>You get a file you can post right away.</p></details>
+        </div>
+        <p class="note"><b>A direction I'm growing in.</b> I already have my first projects and keep levelling up.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="avatar">
+    <span class="kick mono">› AI avatar</span>
+    <h2 class="t">One photo set, any look</h2>
+    <p class="sub">These shots were made from my photos with AI. I can do the same for you: for your site, ads or social media.</p>
+    <h3 class="cf-title">AI photos</h3>
+    <div class="cf" aria-roledescription="carousel" aria-label="AI photos">
+      <div class="cf-stage">
+        <div class="cf-item" data-name="Welcome to the Sunshine State" data-sub="Palm trees, sunset and an open-world game style — for profile pictures, streams and social media"><img src="../img/hero-illustr.jpg" alt="AI avatar in an illustrated game style"></div>
+        <div class="cf-item" data-name="Pinstripe classic" data-sub="A restrained business look for your site, LinkedIn and ads"><img src="../img/av-pinstripe.jpg" alt="AI avatar in a white pinstripe suit" loading="lazy"></div>
+        <div class="cf-item" data-name="King of your business" data-sub="A leader's look people remember at first sight"><img src="../img/av-tron.jpg" alt="AI avatar on a throne"></div>
+        <div class="cf-item" data-name="Golden hour at the fortress" data-sub="Any location in the world — no tickets, no shooting day"><img src="../img/av-kamianets.jpg" alt="AI avatar in Kamianets-Podilskyi"></div>
+      </div>
+      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
+      <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
+      <div class="cf-dots"></div>
+    </div>
+
+    <h3 class="cf-title">AI video from a single photo</h3>
+    <div class="cf" aria-roledescription="carousel" aria-label="AI video from a single photo">
+      <div class="cf-stage">
+        <div class="cf-item" data-name="Sunshine State comes alive" data-sub="A game-style illustration in motion — for streams, profile pictures and reels"><video src="../video/v-sunshine.mp4" poster="../video/v-sunshine.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="cf-item" data-name="Leader scene" data-sub="A living shot from one photo — for ads and covers"><video src="../video/v-tron.mp4?v=3" poster="../video/v-tron.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="cf-item" data-name="Pinstripe classic in motion" data-sub="A calm glance aside — a living shot for your site and stories"><video src="../video/v-pinstripe.mp4" poster="../video/v-pinstripe.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="cf-item" data-name="A walk through the fortress" data-sub="A cinematic shot for reels and stories"><video src="../video/v-kamianets.mp4" poster="../video/v-kamianets.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="cf-item" data-name="Riviera Mood" data-sub="A summer look full of light"><video src="../video/v-linen.mp4" poster="../video/v-linen.jpg" muted loop playsinline preload="metadata"></video></div>
+      </div>
+      <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous">←</button><button class="cf-next" aria-label="Next">→</button></div>
+      <div class="cf-name" aria-live="polite"></div><div class="cf-sub"></div>
+      <div class="cf-dots"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="about">
+      <figure><img src="../img/about-hacker.jpg" alt="Oleksii in a hoodie working on a laptop" style="object-position:66% 50%"></figure>
+      <div>
+        <span class="kick mono">› About me</span>
+        <h2 class="t">Hi, I'm Oleksii</h2>
+        <p>I build websites that don't just look good but are well thought out on the inside. I have a background in backend development and a degree in mathematics, so I see the whole site: from the first screen to how every enquiry is handled.</p>
+        <p>I studied <span class="term" tabindex="0" data-tip="Applied Mathematics (major 113) — maths used for real-world tasks: software, calculations, data analysis. It teaches you to think logically and solve hard problems.">Applied Mathematics</span> at <span class="term" tabindex="0" data-tip="Igor Sikorsky Kyiv Polytechnic Institute (KPI) — one of the strongest technical universities in Ukraine. It's hard to get in and demanding to study there, which makes it a good school for an engineer.">KPI</span>. There we studied <span class="term" tabindex="0" data-tip="Python — one of the most popular programming languages in the world. It's used for websites, automation and artificial intelligence. For you it means I can not only design a site but also make it work.">Python</span>, <span class="term" tabindex="0" data-tip="Algorithms — step-by-step ways to solve problems. They make a program run fast and without errors.">algorithms</span>, <span class="term" tabindex="0" data-tip="Artificial intelligence — programs that learn from data and find solutions on their own. I understand how it works inside, so I use it wisely in your project.">artificial intelligence</span>, <span class="term" tabindex="0" data-tip="Data Science — the science of data: drawing conclusions from numbers and tables, finding patterns and making the right decisions. It helps you understand clients and measure what really works.">Data Science</span> and models, and also built our first simple web pages. So even before all the buzz around AI, I had mastered the basics of the profession and trained my brain on complex logic.</p>
+        <p>Now I'm discovering a new direction — web design. But my foundation is still <span class="term" tabindex="0" data-tip="Backend — the invisible engine of a site: forms, enquiries, payments, the client database. A typical designer only does the look, while I can also make all of this work.">backend</span> and <span class="term" tabindex="0" data-tip="Maths teaches structured thinking. For you that means well-planned site logic, accurate calculations (calculators, prices, discounts) and decisions based on numbers, not guesses.">mathematics</span>.</p>
+        <p>I show you the <span class="term" tabindex="0" data-tip="The first screen is what people see as soon as they open a site, before scrolling. In a few seconds it decides whether a client stays, so I show it to you first.">first screen</span> right at the start, and then we refine the site together until you love it.</p>
+        <p>I'm also a developer: I write <span class="term" tabindex="0" data-tip="Python — the language behind Instagram, Netflix and most AI solutions. If your site needs logic (enquiries, calculations, integrations), you don't need to look for a separate programmer.">Python</span>, build web apps with <span class="term" tabindex="0" data-tip="Flask — a Python tool for the server side of a site: handling enquiries, user accounts, connecting to a database. That's developer level, not just designer level.">Flask</span> and <span class="term" tabindex="0" data-tip="Svelte — a modern tool for fast, interactive websites and apps. Pages built with it are light and load quickly even on a phone.">Svelte</span>, and set up <span class="term" tabindex="0" data-tip="Automation — when a program does the routine work instead of a person: enquiries land in a spreadsheet, clients get a reply on Telegram, reports are compiled automatically. It saves you time and money.">automations</span> and <span class="term" tabindex="0" data-tip="AI in business: a chatbot that answers clients, generated photos and copy, enquiry analysis. I understand how it works, so I pick what is genuinely useful for you.">AI solutions</span>. I've worked with <span class="term" tabindex="0" data-tip="A database is an organised store of information: clients, orders, products. I've worked with large databases and brought order to them, so your data stays structured and the site runs fast even with thousands of records.">large databases</span> and structured them. A separate passion of mine is <span class="term" tabindex="0" data-tip="Data Science — the science of drawing conclusions from numbers. For a business it means knowing who your clients are, what they buy and which ads actually pay off.">Data Science</span>.</p>
+        <div class="skills mono">
+          <span tabindex="0" data-tip="Started learning it recently to level up my design skills. Before that I was a backend developer.">Figma</span>
+          <span tabindex="0" data-tip="Started learning it recently to build sites quickly without code.">Tilda</span>
+          <span tabindex="0" data-tip="Interested since 6th grade — over 15 years now. I learned it gradually for myself, so layout is nothing new to me.">HTML / CSS</span>
+          <span tabindex="0" data-tip="Ad creatives for social media and websites. They turn out well for me. Coming soon as a separate service.">Ad creatives<em class="soon">soon</em></span>
+          <span tabindex="0" data-tip="I already have finished work and I'm levelling up now.">Video editing</span>
+          <span tabindex="0" data-tip="I generate AI avatars, photos and videos for websites and ads.">ImagineArt</span>
+          <span tabindex="0" data-tip="Backend developer. I've been writing Python since my first year of university, around 2016.">Python</span>
+          <span tabindex="0" data-tip="Started working with it at my first job as a backend developer.">Flask</span>
+          <span tabindex="0" data-tip="A Python framework for backends and web apps. I have experience with it.">Django</span>
+          <span tabindex="0" data-tip="I have experience with it: I build backend APIs with it.">FastAPI</span>
+          <span tabindex="0" data-tip="A framework for web app interfaces.">Svelte</span>
+          <span tabindex="0" data-tip="I work with databases, including large ones.">SQL</span>
+          <span tabindex="0" data-tip="I have experience with it: I package apps in containers so they run the same on any server.">Docker</span>
+          <span tabindex="0" data-tip="Processing large datasets, both for Data Science and for work tasks.">Pandas</span>
+          <span tabindex="0" data-tip="Studied it at KPI from my second year: different models and how to apply them.">Artificial intelligence</span>
+          <span tabindex="0" data-tip="A separate area of interest. Started at KPI in my second year: models and data analysis. Coming soon as a separate service.">Data Science<em class="soon">soon</em></span>
+          <span tabindex="0" data-tip="I set things up so routine tasks run on their own. Coming soon as a separate service.">Automation<em class="soon">soon</em></span>
+          <span tabindex="0" data-tip="Started learning it recently and progressing fast: I use it for websites, copy and automation.">Claude</span>
+        </div>
+        <p class="skills-hint mono">Hover or tap a skill to learn more</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="steps">
+    <span class="kick mono">› How we work</span>
+    <h2 class="t">From idea to website</h2>
+    <p class="sub">You always see what's happening and approve every step.</p>
+    <ol class="tl">
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Start</span><h3>A short chat</h3><p>You tell me about your business and clients and send photos and contacts.</p></li>
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Style</span><h3>First screen</h3><p>I show you 2–3 style options and you pick one.</p></li>
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Call</span><h3>We discuss the first screen</h3><p>We have a call and you tell me what you like and what to change.</p></li>
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Build</span><h3>The whole site</h3><p>I put all the sections together and test them on phone and desktop.</p></li>
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Review</span><h3>We review the site together</h3><p>I show you the finished site, we gather all edits in one list and agree on them.</p></li>
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Final</span><h3>Final version</h3><p>I make the edits and check every section once more.</p></li>
+      <li class="fin"><span class="tl-dot"></span><span class="tl-tag mono">Launch</span><h3>Site online</h3><p>I put the site online and send you the link.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="faq">
+    <span class="kick mono">› FAQ</span>
+    <h2 class="t">Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>How long does a website take?</summary><p>I show you the first screen in 1–2 days; a full landing page usually takes up to a week. The timing depends on how quickly you send copy and photos.</p></details>
+      <details><summary>What do you need from me?</summary><p>Your name, what you offer, prices, 6–10 photos of your work and contacts. If you don't have photos, I can find or generate them.</p></details>
+      <details><summary>Can I ask for changes?</summary><p>Yes. We gather edits in one list, and I make them precisely, without redoing the whole site.</p></details>
+      <details><summary>Will the site look good on a phone?</summary><p>Yes, I check every section separately on a phone: text doesn't overlap photos and buttons are easy to tap.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on complexity and scope. Message me in Instagram Direct — we'll discuss your project and I'll give you a price.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="contact">
+      <div>
+        <span class="kick mono">› Contact</span>
+        <h2 class="t">Ready to start your mission?</h2>
+        <p class="sub">Tell me what you do and I'll suggest where to start. I reply within a day.</p>
+        <a class="btn btn-g" href="https://t.me/Oleksii_1999" target="_blank" rel="noopener">Message on Telegram</a>
+      </div>
+      <div class="links">
+        <a class="card" href="https://t.me/Oleksii_1999" target="_blank" rel="noopener"><b>Telegram</b><span class="mono">@Oleksii_1999 →</span></a>
+        <a class="card" href="https://instagram.com/Oleksii_diakun99" target="_blank" rel="noopener"><b>Instagram</b><span class="mono">@Oleksii_diakun99 →</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span>OLEKSII.DEV</span>
+  <span>© 2026 · Websites, AI avatars, video</span>
+</footer>
+
+<a class="fab" href="#contact" aria-label="Discuss a project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Discuss a project</a>
+
+<script>
+// підказка біля правого краю екрана відкривається вліво, щоб не вилазила за екран
+function fixTips(){document.querySelectorAll('.about p .term').forEach(t=>{const b=t.getBoundingClientRect(),w=Math.min(300,innerWidth-48);t.style.setProperty('--tx',Math.round(Math.min(0,innerWidth-16-w-b.left))+'px')});document.querySelectorAll('.skills span[data-tip]').forEach(s=>{s.classList.remove('r');const b=s.getBoundingClientRect();if(b.left+300>innerWidth&&b.right>innerWidth/2)s.classList.add('r')})}
+addEventListener('load',fixTips);addEventListener('resize',fixTips);
+
+// послуги: кнопка «Згорнути все» з'являється, коли в картці щось розгорнуто
+document.querySelectorAll('.svc .card').forEach(card=>{const h=card.querySelector('h3'),ds=[...card.querySelectorAll('details')];if(!h||!ds.length)return;
+  const en=document.documentElement.lang==='en',head=document.createElement('div'),b=document.createElement('button');
+  head.className='svc-head';b.type='button';b.className='svc-fold';b.textContent=en?'Collapse all':'Згорнути все';b.title=en?'Collapse all open items':'Згорнути всі відкриті пункти';
+  h.before(head);head.append(h,b);
+  const upd=()=>card.classList.toggle('has-open',ds.some(d=>d.open));
+  ds.forEach(d=>d.addEventListener('toggle',upd));
+  b.addEventListener('click',()=>{ds.forEach(d=>d.open=false);upd()});});
+
+// меню: зменшується при прокрутці, на телефоні відкривається кнопкою, підсвічує поточний розділ
+const hd=document.querySelector('header'), bg=hd.querySelector('.burger');
+addEventListener('scroll',()=>hd.classList.toggle('small',scrollY>40),{passive:true});
+bg.addEventListener('click',()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+function closeMenu(){hd.classList.remove('open');bg.setAttribute('aria-expanded',false)}
+hd.querySelectorAll('nav a, .hbtn, .logo').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('click',e=>{if(!hd.contains(e.target))closeMenu()});
+
+// плаваюча кнопка ховається, коли видно блок контактів
+(()=>{const f=document.querySelector('.fab'),c=document.querySelector('#contact'),h=document.querySelector('.hero .cta');if(!f||!c)return;
+  const vis=new Map();const upd=()=>f.classList.toggle('hide',[...vis.values()].some(Boolean));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));upd()},{threshold:.15});
+  io.observe(c);if(h)io.observe(h);})();
+
+// етапи: кожен пункт напливає справа, лінія заповнюється зеленим
+(()=>{const tl=document.querySelector('.tl');if(!tl)return;const li=[...tl.children];const gap=()=>tl.style.setProperty('--endgap',(li[li.length-1].offsetHeight-16)+'px');gap();addEventListener('resize',gap);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+    const n=li.filter(x=>x.classList.contains('in')).length;tl.style.setProperty('--fill',(n/li.length*100)+'%')}}),{threshold:.35,rootMargin:'0px 0px -10% 0px'});
+  li.forEach(x=>io.observe(x));})();
+
+// колесо AI-аватарів: фото й відео, відео грає лише в центрі
+document.querySelectorAll('.cf').forEach(sec=>{
+  const items=[...sec.querySelectorAll('.cf-item')],N=items.length;
+  const dots=sec.querySelector('.cf-dots'),nm=sec.querySelector('.cf-name');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let cur=0,timer,seen=false;
+  items.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+  function render(){
+    const w=items[0].offsetWidth,mob=innerWidth<700;
+    items.forEach((it,i)=>{
+      let o=i-cur; if(o>N/2)o-=N; if(o<-N/2)o+=N;
+      const a=Math.abs(o);
+      it.style.transform=`translateX(${o*w*(mob?.55:.68)}px) translateZ(${-a*170}px) rotateY(${-Math.sign(o)*Math.min(a,2)*24}deg)`;
+      it.style.opacity=a>3?0:a>2?.35:1;
+      it.style.filter=a?`brightness(${1-a*.25}) saturate(${1-a*.2})`:'none';
+      it.style.zIndex=10-a; it.classList.toggle('on',a===0);
+      const v=it.querySelector('video'); if(v){ if(a===0&&seen){v.play().catch(()=>{})} else v.pause(); }
+    });
+    nm.textContent=items[cur].dataset.name;
+    const sb=sec.querySelector('.cf-sub'); if(sb)sb.textContent=items[cur].dataset.sub||'';
+    const go=sec.querySelector('.cf-go'); if(go){const d=items[cur].dataset;go.href=d.href;go.textContent=d.go;if(d.href.startsWith('#'))go.removeAttribute('target');else go.target='_blank'}
+    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  }
+  function go(i){cur=(i+N)%N;render();restart()}
+  function restart(){clearInterval(timer);if(!reduce&&seen)timer=setInterval(()=>go(cur+1),4500)}
+  sec.querySelector('.cf-prev').onclick=()=>go(cur-1);
+  sec.querySelector('.cf-next').onclick=()=>go(cur+1);
+  items.forEach((it,i)=>it.addEventListener('click',()=>{if(i!==cur)go(i);else if(it.dataset.href){const h=it.dataset.href;h.startsWith('#')?location.hash=h:open(h,'_blank','noopener')}}));
+  sec.addEventListener('mouseenter',()=>clearInterval(timer));sec.addEventListener('mouseleave',restart);
+  let x0=null;const st=sec.querySelector('.cf-stage');
+  st.addEventListener('pointerdown',e=>{x0=e.clientX});
+  addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
+  sec.tabIndex=0;sec.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+  addEventListener('resize',render);
+  new IntersectionObserver(es=>{seen=es[0].isIntersecting;render();restart()},{threshold:.3}).observe(sec);
+  render();
+});
+
+// галерея-дуга: картки пливуть по дузі, центральна вирівнюється, і в ній сайт гортається вниз
+(()=>{const sec=document.querySelector('.arc');if(!sec)return;
+  const cards=[...sec.querySelectorAll('.arc-card')],N=cards.length,nm=sec.querySelector('.arc-name'),lk=sec.querySelector('.arc-go');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,HOLD=5200,MOVE=1200;
+  const sc=new Array(N).fill(0),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let pos=0,from=0,to=0,t0=0,held=0,mode='hold',seen=false,paused=false,raf=0,last=0,cur=-1;
+  const wrap=o=>{o=((o%N)+N)%N;return o>N/2?o-N:o};
+  function draw(){
+    const h=cards[0].offsetHeight,R=h*4.6,a0=h*1.06/R;
+    cards.forEach((c,i)=>{const o=wrap(i-pos),a=o*a0,ab=Math.abs(o);
+      c.style.transform=`translate(${R*(1-Math.cos(a))}px,${R*Math.sin(a)}px) rotate(${-a}rad) scale(${1-Math.min(ab,3)*.09})`;
+      c.style.zIndex=10-Math.round(ab);c.style.opacity=ab>2.6?0:1;
+      c.style.filter=ab<.05?'none':`brightness(${1-Math.min(ab,2)*.22})`;
+      if(ab>2.4)sc[i]=0;
+      const im=c.firstElementChild;im.style.transform=`translateY(${-sc[i]}px)`;
+    });
+    const k=((Math.round(pos)%N)+N)%N;cards.forEach((c,i)=>c.classList.toggle('on',i===k));
+    if(k!==cur){cur=k;nm.textContent=cards[k].dataset.name;lk.href=cards[k].dataset.href}
+  }
+  function tick(now){raf=0;if(!seen)return;const dt=Math.min(now-(last||now),50);last=now;
+    if(mode==='move'){const p=Math.min((now-t0)/MOVE,1);pos=from+(to-from)*ease(p);if(p>=1){pos=to;mode='hold';held=0}}
+    else if(!paused&&!reduce){const k=((Math.round(pos)%N)+N)%N,c=cards[k],max=Math.max(0,Math.min(c.firstElementChild.offsetHeight-c.offsetHeight,c.offsetHeight*3.6));
+      held+=dt;sc[k]=Math.min(max,sc[k]+max*dt/HOLD);if(held>HOLD+700)go(Math.round(pos)+1)}
+    draw();if(mode==='move'||!reduce)raf=requestAnimationFrame(tick)}
+  function go(target){from=pos;to=target;t0=performance.now();mode='move';if(!raf&&seen)raf=requestAnimationFrame(tick)}
+  cards.forEach((c,i)=>c.addEventListener('click',()=>{const o=wrap(i-pos);if(Math.abs(o)<.5)open(c.dataset.href,'_blank','noopener');else go(Math.round(pos+o))}));
+  addEventListener('resize',draw);
+  new IntersectionObserver(es=>{seen=es[0].isIntersecting;last=0;if(seen&&!raf)raf=requestAnimationFrame(tick)},{threshold:.2}).observe(sec);
+  draw();})();
+
+// портфоліо: розгортається кнопкою; посилання на роботи відкривають його самі
+function setBox(box,o){const t=box.querySelector('.pf-toggle');box.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.querySelector('.lbl').textContent=o?'My work — tap to close':'My work — tap to open';if(o)setTimeout(()=>dispatchEvent(new Event('resize')),50)}
+const pf=document.querySelector('#portfolio');
+pf.querySelector('.pf-toggle').addEventListener('click',()=>setBox(pf,!pf.classList.contains('open')));
+document.querySelectorAll('a[href="#portfolio"]').forEach(a=>a.addEventListener('click',()=>setBox(pf,true)));
+if(location.hash==='#portfolio')setBox(pf,true);
+const links=[...hd.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
+
+// перемикання мови: короткий «червоний» ефект робота і продовження з того самого місця
+(()=>{const KEY='langPos',secs=()=>[...document.querySelectorAll('main > section')],hh=()=>hd.offsetHeight,top=el=>el.getBoundingClientRect().top+scrollY;
+  const lk=document.querySelector('.lang');
+  if(lk)lk.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+    const y=scrollY+hh()+1,ss=secs();let i=ss.findIndex(s=>y>=top(s)&&y<top(s)+s.offsetHeight);if(i<0)i=0;
+    const s=ss[i],f=(y-top(s))/Math.max(1,s.offsetHeight);
+    try{sessionStorage.setItem(KEY,JSON.stringify({i,f,start:scrollY<5,pf:pf.classList.contains('open'),t:Date.now()}))}catch(_){}
+    const go=()=>{location.href=lk.href};
+    if(window.botFlash){window.botFlash(700);setTimeout(go,650)}else go()});
+  let st=null;try{st=JSON.parse(sessionStorage.getItem(KEY));sessionStorage.removeItem(KEY)}catch(_){}
+  if(!st||Date.now()-st.t>15000)return;
+  window.__langIn=true;
+  if(st.pf)setBox(pf,true);
+  const restore=()=>{if(st.start)return;const s=secs()[st.i];if(!s)return;scrollTo({top:Math.max(0,top(s)+st.f*s.offsetHeight-hh()-1),behavior:'instant'})};
+  restore();[150,650].forEach(ms=>setTimeout(restore,ms));addEventListener('load',()=>{restore();setTimeout(restore,300)});
+})();
+
+/* друк тексту: перший екран по черзі, заголовки — коли до них доходиш */
+(()=>{
+  if(!document.documentElement.classList.contains('tw'))return;
+  const prep=el=>{const parts=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;const ns=[];
+    while(n=w.nextNode())if(n.nodeValue.trim())ns.push(n);
+    ns.forEach(t=>{const shown=document.createTextNode(''),g=document.createElement('span');g.className='tw-ghost';g.textContent=t.nodeValue;
+      t.replaceWith(shown,g);parts.push({shown,g})});
+    el.classList.add('tw-on');return parts};
+  const type=(el,ms)=>new Promise(done=>{const parts=prep(el),c=document.createElement('span');c.className='tw-caret';let i=0;
+    const step=()=>{while(i<parts.length&&!parts[i].g.textContent)i++;
+      if(i>=parts.length){setTimeout(()=>c.remove(),700);done();return}
+      const p=parts[i];p.g.before(c);p.shown.nodeValue+=p.g.textContent[0];p.g.textContent=p.g.textContent.slice(1);
+      setTimeout(step,ms*(.6+Math.random()*.8))};
+    step()});
+  const h=document.querySelector('.hero');
+  (async()=>{for(const [s,ms] of [['.status',32],['h1',48],['.lead',17],['.offer p',15]]){const el=h.querySelector(s);if(el)await type(el,ms)}})();
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);
+    const k=e.target.querySelector('.kick'),t=e.target.querySelector('h2.t');
+    (async()=>{if(k)await type(k,30);if(t)await type(t,40)})()}),{rootMargin:'0px 0px -20% 0px'});
+  document.querySelectorAll('.sec').forEach(s=>{s.querySelectorAll('.kick,h2.t').forEach(el=>{el.style.visibility='hidden'});io2.observe(s)});
+})();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script defer src="../robot.js"></script>
+
+</body>
+</html>
