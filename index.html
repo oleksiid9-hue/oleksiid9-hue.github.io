@@ -207,7 +207,7 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .cf-item.on{border-color:var(--green);box-shadow:0 0 34px rgba(var(--g-rgb),.28),0 30px 60px rgba(0,0,0,.6)}
 .cf-item img,.cf-item video{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;pointer-events:none}
 /* AI-фото оживають при наведенні */
-.cf-item.live video{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+.cf-item.live video{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
 .cf-item.live.play video{opacity:1}
 /* робот злиться, коли фото оживає: фон під фото червоніє з поміхами, саме фото лишається чистим */
 .cf-live .cf-stage{isolation:isolate}
@@ -227,7 +227,7 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 /* живі фото (hero і «про мене»): наведи/натисни — робот лазером оживляє фото */
 .livefig{position:relative;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .livefig img,.cf-item img,.cf-item video{-webkit-touch-callout:none}.cf-item{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.livefig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .45s ease,transform 1.4s ease;pointer-events:none}
+.livefig video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease,transform 1.4s ease;pointer-events:none}
 .livefig.play video{opacity:1}
 .shot:hover .livefig video{transform:scale(1.04)}
 .livefig.on-rage{box-shadow:0 0 0 1px #c81e3c,0 0 40px rgba(200,30,60,.45)}
@@ -681,9 +681,9 @@ document.querySelectorAll('.cf-item.live').forEach(it=>{const v=it.querySelector
   const go=()=>{if(it._z)it.classList.add('play')};
   const on=()=>{if(!it.classList.contains('on')||it._z)return;if(v.preload==='none')v.preload='auto';it._z=1;w.classList.add('rage');window.botTease&&window.botTease(true);
     try{v.currentTime=0}catch(_){}v.play().catch(()=>{});
-    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(it,go);setTimeout(go,1400)}else go();if(!hov())w.dispatchEvent(new Event('mouseenter'))};
+    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(it,()=>{})}v.addEventListener('timeupdate',go,{once:true});setTimeout(go,800);if(!hov())w.dispatchEvent(new Event('mouseenter'))};
   const off=()=>{if(!it._z)return;it._z=0;window.botZap&&window.botZap(null);it.classList.remove('play');w.classList.remove('rage');window.botTease&&window.botTease(false);v.pause();if(!hov())w.dispatchEvent(new Event('mouseleave'))};
-  it._off=off;
+  it._off=off;it._on=on;
   it.addEventListener('mouseenter',()=>{if(hov())on()});
   it.addEventListener('mouseleave',()=>{if(hov())off()});
   it.addEventListener('click',()=>{if(hov()){if(it.matches(':hover'))on();return}if(Date.now()-(it._sup||0)<600)return;it._z?off():on()});
@@ -696,13 +696,23 @@ document.querySelectorAll('figure[data-live]').forEach(fig=>{const img=fig.query
   const hov=()=>matchMedia('(hover:hover)').matches,go=()=>{if(fig._z)fig.classList.add('play')};
   const on=()=>{if(fig._z)return;fig._z=1;if(v.preload==='none')v.preload='auto';fig.classList.add('on-rage');window.botTease&&window.botTease(true);
     try{v.currentTime=0}catch(_){}v.play().catch(()=>{});
-    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(fig,go);setTimeout(go,1400)}else go()};
+    if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(fig,()=>{})}v.addEventListener('timeupdate',go,{once:true});setTimeout(go,800)};
   const off=()=>{if(!fig._z)return;fig._z=0;window.botZap&&window.botZap(null);fig.classList.remove('play','on-rage');window.botTease&&window.botTease(false);v.pause()};
   fig.addEventListener('mouseenter',()=>{if(hov())on()});fig.addEventListener('mouseleave',()=>{if(hov())off()});
   fig.addEventListener('click',()=>{if(hov())return;if(Date.now()-(fig._sup||0)<600)return;fig._z?off():on()});
-  holdToLive(fig,on,()=>!!fig._z);
+  fig._on=on;fig._off=off;holdToLive(fig,on,()=>!!fig._z);
   // на телефоні: коли фото пішло з екрана — зупинити
   new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)off()})).observe(fig);});
+
+// якщо людина довго стоїть на одному місці — робот сам пускає лазер і оживляє фото на екрані
+(()=>{let last=Date.now(),autoY=-1e6;const bump=()=>{last=Date.now()};
+  ['scroll','pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,bump,{passive:true}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.target._off)e.target._off()}));
+  document.querySelectorAll('.cf-live .cf-item.live').forEach(el=>io.observe(el));
+  setInterval(()=>{if(document.hidden||Date.now()-last<4000||Math.abs(scrollY-autoY)<5)return;
+    if(document.querySelector('.cf-item.live.play,.livefig.play'))return;
+    const c=[...document.querySelectorAll('.cf-live .cf-item.live.on,figure.livefig')].find(el=>{const r=el.getBoundingClientRect();return r.height>0&&r.top>30&&r.bottom<innerHeight-10});
+    if(c&&c._on){autoY=scrollY;c._on()}},1000)})();
 
 // швидке завантаження: спершу перший екран, а коли він готовий — тихо підвантажуємо решту фото й відео
 (()=>{const c=navigator.connection||{},slow=c.saveData||/2g/.test(c.effectiveType||'');
