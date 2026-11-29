@@ -27,9 +27,6 @@ a{color:inherit;text-decoration:none}
 /* фон: тонка сітка + свічення */
 html body{color:var(--ink)!important;font:400 16px/1.6 Manrope,system-ui,sans-serif!important}
 body{min-height:100svh;background:
-  radial-gradient(60% 50% at 75% 40%,rgba(var(--g-rgb),.10),transparent 70%),
-  linear-gradient(rgba(var(--g-rgb),.05) 1px,transparent 1px) 0 0/48px 48px,
-  linear-gradient(90deg,rgba(var(--g-rgb),.05) 1px,transparent 1px) 0 0/48px 48px,
   var(--bg)}
 
 /* шапка */
@@ -37,9 +34,12 @@ header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-
 header.small{padding-top:12px;padding-bottom:12px}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:84px}
-.logo{font:800 18px/1 Unbounded,sans-serif;letter-spacing:.04em;color:#fff}
+.logo{font:800 26px/1 Unbounded,sans-serif;letter-spacing:.04em;color:#fff}
 .logo b{color:var(--green)}
-nav{display:flex;gap:28px}
+nav{display:flex;align-items:center;gap:28px}
+.nav-label{display:inline-flex;align-items:center;gap:8px;color:var(--green);text-shadow:0 0 8px rgba(var(--g-rgb),.45);margin-right:-6px}
+.nav-label svg{filter:drop-shadow(0 0 4px rgba(var(--g-rgb),.5))}
+@media (max-width:900px){.nav-label{display:none!important}}
 nav a{color:var(--mute);transition:color .2s;position:relative}
 nav a:hover,nav a.on{color:var(--green)}
 nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--green);box-shadow:0 0 8px var(--green)}
@@ -47,6 +47,7 @@ nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2
 .lang .cur{color:var(--green);font-weight:600}
 .lang:hover{border-color:var(--green);color:var(--ink)}
 @media (max-width:900px){.lang{margin-left:auto;height:46px;padding:0 12px}}
+.nav-hint{display:none}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--green);font:700 20px/1 "JetBrains Mono",monospace;cursor:pointer}
 /* плаваюча кнопка «Обговорити проєкт» */
 .fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--green);color:#03140a;
@@ -107,6 +108,17 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 @media (max-width:900px){
   header{gap:12px}
   .burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none;width:46px;height:46px;border-color:var(--green);background:rgba(var(--g-rgb),.06)}
+  .nav-hint{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;text-shadow:0 0 8px rgba(var(--g-rgb),.45)}
+  .nav-hint b{font-weight:500}
+  .nav-hint svg{flex:none;filter:drop-shadow(0 0 4px rgba(var(--g-rgb),.5))}
+  .burger.nb{position:relative;width:auto;min-width:46px;padding:0 7px;gap:4px}
+  .burger.nb svg{display:block;flex:none;filter:drop-shadow(0 0 4px rgba(var(--g-rgb),.5))}
+  .burger.nb b{font:500 8.5px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 8px rgba(var(--g-rgb),.45)}
+  .burger.nb i{display:none;position:absolute;left:50%;top:50%;width:22px!important;margin:-1.5px 0 0 -11px!important}
+  header.open .burger.nb svg,header.open .burger.nb b{visibility:hidden}
+  header.open .burger.nb i:nth-child(3){display:block;transform:rotate(45deg)}
+  header.open .burger.nb i:nth-child(5){display:block;transform:rotate(-45deg)}
+  @media (max-width:370px){.burger.nb b{display:none}}
   .burger i{display:block;width:24px;height:3px;background:var(--green);box-shadow:0 0 8px rgba(var(--g-rgb),.6);transition:transform .3s,opacity .2s,width .3s}
   .burger i:nth-child(2){width:16px;align-self:flex-end;margin-right:11px}
   header.open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
@@ -138,7 +150,7 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
 .card:hover{border-color:var(--green)}
 
 /* послуги */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .svc .card{padding:28px;display:flex;flex-direction:column;gap:14px}
 .svc h3{font:700 20px/1.2 Unbounded,sans-serif;color:var(--green)}
 .svc ul{list-style:none;color:var(--mute);display:grid;gap:8px}
@@ -298,6 +310,10 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--green);text-shadow:0 0 24
   font:500 14px/1.5 Manrope,sans-serif;white-space:normal;text-decoration:none;
   box-shadow:0 10px 30px rgba(0,0,0,.6);display:none;z-index:20;pointer-events:none;animation:tipIn .2s ease}
 .about p .term:hover::after,.about p .term:focus::after{display:block}
+.skill-groups{display:grid;gap:16px;margin-top:22px}.skill-groups .skills{margin-top:8px}.sg-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0}
+.about-more{display:none}.about-more.open{display:block;animation:tipIn .3s ease}
+.about-toggle{background:none;border:0;padding:0;margin:2px 0 6px;color:var(--green);font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.about-toggle:hover{text-decoration:underline;text-underline-offset:4px}
 .skills-hint{color:var(--mute);margin-top:12px;font-size:11px}
 .skills .soon{font-style:normal;margin-left:8px;padding:1px 6px;background:var(--red);color:#fff;font-size:10px;letter-spacing:.08em;vertical-align:1px}
 
@@ -355,14 +371,74 @@ footer{padding:28px var(--edge);border-top:1px solid var(--line);display:flex;ju
   .about figure{aspect-ratio:4/3}
   footer{flex-direction:column}
 }
+/* перший екран у стилі слайда: вирізане фото без рамки */
+.hero .status.kick-h{letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.hero-list{list-style:none;padding:0;margin:-8px 0 32px;display:flex;flex-direction:column;gap:10px}
+.hero-list li{display:flex;gap:12px;align-items:baseline;font-size:18px;color:var(--ink)}
+.hero-list li::before{content:"›";color:var(--green);font:600 16px "JetBrains Mono",monospace}
+.hero .cut{align-self:center;position:relative}
+.hero .cut img{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.hero .cut img{display:block;width:100%;height:auto}
+@media (min-width:901px){
+  header{padding-left:max(32px,calc(var(--edge) - 90px))}
+  .logo{font-size:34px}
+  .hero{grid-template-columns:minmax(0,540px) 1fr;column-gap:96px;align-items:stretch;row-gap:28px;padding-top:110px;padding-bottom:110px;padding-left:max(32px,calc(var(--edge) - 90px));padding-right:24px}
+  .hero h1{font-size:clamp(34px,3.5vw,52px)}
+  .hero .lead{font-size:17px;margin:18px 0 24px}
+  .hero-list li{font-size:17px}
+  .hero .cut{align-self:stretch;min-height:420px}
+  .hero .cut img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 0}
+  .hero .offer{grid-column:1/-1;margin-top:0}
+}
+@media (min-width:901px) and (max-width:1180px){
+  header{padding-left:32px}
+  .logo{font-size:30px}
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(28px,3.5vw,56px);padding-left:32px;padding-right:20px}
+  .hero .cta{gap:10px}.hero .btn{padding:0 18px;font-size:13px}
+  .hero h1{font-size:clamp(30px,3.4vw,40px)}
+}
+@media (max-width:900px){.hero .cut{order:-1;margin-bottom:0;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}.hero-list li{font-size:16px}}
+.hero .lead.who{color:var(--ink);font-size:20px}
+.hero .cut img{filter:drop-shadow(0 0 36px rgba(var(--g-rgb),.09))}
+.hero .lead.who b{color:var(--green);font-weight:600}
+@media (max-width:600px){.logo{font-size:21px}.hero .lead.who{font-size:18px}}
+/* «Про мене» у стилі першого екрана: вирізане фото без рамки */
+.about figure.cut-fig{border:0;overflow:visible;aspect-ratio:auto}
+.about figure.cut-fig img{height:auto;object-fit:contain;-webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent)}
+@media (max-width:900px){.about figure.cut-fig{aspect-ratio:auto}}
+/* «Про мене»: фото менше, гармонійніше з текстом */
+.about figure.cut-fig{max-width:380px;width:100%;justify-self:center}
+.about figure.cut-fig img{filter:brightness(.78) contrast(1.12) saturate(.85)}
+@media (max-width:900px){.about figure.cut-fig{max-width:280px;margin:0 auto}}
+/* термінал з демо-сайтами */
+.term{border:1px solid var(--green);background:#040705;box-shadow:0 0 40px rgba(var(--g-rgb),.12);font:14px/1.7 "JetBrains Mono",monospace;color:#c9f5d9}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2c4a3a}.term-bar i:first-child{background:var(--red)}.term-bar i:nth-child(2){background:#f5c77a}.term-bar i:nth-child(3){background:var(--green)}
+.term-bar span{margin-left:8px}
+.term-body{height:clamp(360px,46vw,520px);overflow-y:auto;padding:16px 18px;scrollbar-width:thin;scrollbar-color:#2c4a3a transparent}
+.term-ln{white-space:pre-wrap;word-break:break-word}.term .p{color:var(--green)}.term .mu{color:#6f8a7a}.term .hi{color:#f5c77a}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:10px 0 16px}
+.term-w{border:1px solid #2c4a3a;overflow:hidden;background:#0b110d;cursor:zoom-in;animation:termPop .35s ease-out both;transition:border-color .2s}
+.term-w:hover{border-color:var(--green)}
+.term-w b{display:block;padding:5px 10px;font-weight:400;font-size:12px;color:#8fb09c;border-bottom:1px solid #2c4a3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-w img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@keyframes termPop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.term-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.term-chips button{font:13px "JetBrains Mono",monospace;background:transparent;color:#c9f5d9;border:1px solid #2c4a3a;padding:7px 12px;cursor:pointer;transition:.2s}
+.term-chips button:hover{background:var(--green);color:#03140a;border-color:var(--green)}
+.term-in{display:flex;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.term-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#eafff1;font:inherit;caret-color:var(--green)}
+.term-box{border:1px solid var(--green);padding:0;background:#000;max-width:min(1100px,94vw)}.term-box::backdrop{background:rgba(0,0,0,.85)}
+.term-box img{display:block;width:100%}
+@media (max-width:600px){.term{font-size:12.5px}.term-in .p{display:none}.term-grid{grid-template-columns:1fr 1fr;gap:8px}.term-w b{font-size:10.5px;padding:4px 7px}}
 /* друк тексту, як у терміналі */
 .tw-ghost{visibility:hidden}
 .tw-caret{display:inline-block;width:.5em;height:.95em;margin-left:2px;background:var(--green);vertical-align:-.1em;box-shadow:0 0 10px rgba(var(--g-rgb),.7);animation:twBlink .9s steps(1) infinite}
 @keyframes twBlink{50%{opacity:0}}
-html.tw .hero .status,html.tw .hero h1,html.tw .hero .lead,html.tw .hero .offer p{visibility:hidden}
+html.tw .hero .status,html.tw .hero h1,html.tw .hero .lead,html.tw .hero .hero-list li,html.tw .hero .offer p{visibility:hidden}
 html.tw .tw-on{visibility:visible!important}
 /* робот-супутник */
-.bot{position:fixed;top:0;left:0;width:clamp(84px,11vw,170px);aspect-ratio:1;z-index:45;pointer-events:none;
+.bot{position:fixed;top:0;left:0;width:clamp(56px,7vw,110px);aspect-ratio:1;z-index:45;pointer-events:none;
   filter:drop-shadow(0 0 16px var(--glow,rgba(var(--g-rgb),.35)));will-change:transform}
 .bot canvas{display:block;width:100%;height:100%;pointer-events:auto;cursor:pointer;border-radius:50%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -385,6 +461,7 @@ html.tw .tw-on{visibility:visible!important}
 <header>
   <a class="logo" href="#top" title="Back to top">OLEKSII<b>.</b>DEV</a>
   <nav class="mono">
+    <span class="nav-label" aria-hidden="true"><svg viewBox="0 0 24 20" width="20" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 3.5 8 1.5l8 2 6.5-2v15l-6.5 2-8-2-6.5 2z"/><path d="M8 1.5v15M16 3.5v15" opacity=".45"/><path d="M4 13.5c2-1 3.5-3 6-3.5s4 .5 5.5-1.5" stroke-dasharray="1.6 2"/><path d="m17.5 5.5 2.5 2.5m0-2.5-2.5 2.5"/></svg>Navigation:</span>
     <a href="#portfolio">Portfolio</a>
     <a href="#services">Services</a>
     <a href="#steps">Process</a>
@@ -392,37 +469,29 @@ html.tw .tw-on{visibility:visible!important}
     <a href="#faq">FAQ</a>
   </nav>
   <a class="lang mono" href="../" hreflang="uk" lang="uk" aria-label="Українська версія"><span>UA</span>/<span class="cur">EN</span></a>
-  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <button class="burger nb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 20" width="20" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 3.5 8 1.5l8 2 6.5-2v15l-6.5 2-8-2-6.5 2z"/><path d="M8 1.5v15M16 3.5v15" opacity=".45"/><path d="M4 13.5c2-1 3.5-3 6-3.5s4 .5 5.5-1.5" stroke-dasharray="1.6 2"/><path d="m17.5 5.5 2.5 2.5m0-2.5-2.5 2.5"/></svg><b>Navigation</b><i></i><i></i><i></i></button>
 </header>
 
 <main>
   <section class="hero">
     <div>
-      <div class="status mono"><i></i>Open to new projects</div>
       <h1>Websites, <em>AI avatars</em> and video for your business</h1>
-      <p class="lead">I'm Oleksii — a designer and developer. I build websites that don't just look good but bring you clients: people land on the page, understand what you offer and message you right away. I also create photos and videos with your AI avatar and edit reels to get you noticed.</p>
+      <p class="lead who"><b>Oleksii</b> — designer &amp; <span style="white-space:nowrap">Python developer</span></p>
+      <ul class="hero-list"><li>Turnkey website</li><li>AI avatar: photos &amp; video</li><li>Reels editing</li><li>Python code: backend &amp; automation</li></ul>
       <div class="cta">
         <a class="btn btn-g" href="#portfolio">View portfolio</a>
         <a class="btn btn-o" href="#contact">Discuss a project</a>
       </div>
-      <div class="offer">
-        <span class="tag mono">Telegram</span>
-        <p>The price depends on complexity. <a href="https://t.me/Oleksii_1999" target="_blank" rel="noopener" style="color:var(--green)">Message me on Telegram</a> and we'll talk about your project.</p>
-      </div>
     </div>
 
-    <div class="shot">
-      <i class="c1"></i><i class="c2"></i>
-      <figure data-live="../video/v-hero-holo.mp4"><img src="../img/hero-studio.jpg" alt="Oleksii working with holographic screens showing website mockups" fetchpriority="high"></figure>
-      <div class="hud mono"><span>Player: <b>Oleksii</b></span><span>Class: <b>Digital Architect · Full-stack Creative Dev</b></span></div>
-    </div>
+    <div class="cut"><img src="../img/hero-cutout.png" alt="Oleksii touching a holographic screen with a website mockup" fetchpriority="high"></div>
   </section>
 
   <section class="sec quests" id="portfolio">
     <span class="kick mono">› Portfolio</span>
     <h2 class="t">Websites I've built</h2>
     <p class="sub">Each site is built for a specific niche and its customers.</p>
-    <button class="pf-toggle" aria-expanded="false" aria-controls="sitesWheel"><span class="case">💼</span><span class="lbl">My work — tap to open</span><span class="hand">👇</span></button>
+    <button class="pf-toggle" aria-expanded="false" aria-controls="sitesWheel"><span class="lbl">My work — tap to open</span></button>
     <div class="works-wrap">
     <div class="cf cf-sites" id="sitesWheel" aria-roledescription="carousel" aria-label="Websites I've built">
       <div class="cf-stage">
@@ -438,13 +507,26 @@ html.tw .tw-on{visibility:visible!important}
     </div>
   </section>
 
+  <section class="sec" id="lab">
+    <span class="kick mono">› Lab</span>
+    <h2 class="t">Sites I am working on right now</h2>
+    <p class="sub">Demo sites for different niches: cars, massage, real estate, dental, café, renovation. Press a button or type a command and the terminal will show the first screens.</p>
+    <div class="term" id="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>oleksii@portfolio: ~/demo</span></div>
+      <div class="term-body" id="termBody"></div>
+      <div class="term-chips" id="termChips"></div>
+      <label class="term-in"><span class="p">oleksii@portfolio:~$</span><input id="termIn" autocomplete="off" spellcheck="false" placeholder="type a command or press a button" aria-label="type a command or press a button"></label>
+    </div>
+    <dialog class="term-box" id="termBox"><img alt=""></dialog>
+  </section>
+
   <section class="sec" id="services">
     <span class="kick mono">› What I do</span>
-    <h2 class="t">Three services that bring you clients</h2>
+    <h2 class="t">Four services that bring you clients</h2>
     <p class="sub">Pick one or combine them: a website, photos and videos of you, and reels for ads. The price depends on complexity, so we discuss it personally on Telegram.</p>
     <div class="svc">
       <article class="card">
-        <h3>Turnkey landing page</h3>
+        <h3>Turnkey website</h3>
         <div class="more">
           <details><summary>Research on competitors and your clients</summary><p>I look at how competitors' sites work, who your clients are and what they're looking for. I build the structure on that, so the site answers their questions and leads to an enquiry.</p></details>
           <details><summary>Design for phone and desktop</summary><p>First I show you the first screen, then the whole page. I offer a few style options, you choose, and we refine the design together. The site works just as well on a phone as on a computer.</p></details>
@@ -469,7 +551,15 @@ html.tw .tw-on{visibility:visible!important}
           <details><summary>Vertical 9:16 format</summary><p>I make videos for the phone screen, with no black bars or cropped faces.</p></details>
           <details><summary>Ready for Instagram and TikTok</summary><p>You get a file you can post right away.</p></details>
         </div>
-        <p class="note"><b class="dev">A direction I'm growing in.</b> I already have my first projects and keep levelling up.</p>
+      </article>
+      <article class="card">
+        <h3>Python, Data Science &amp; math for business</h3>
+        <div class="more">
+          <details><summary>Smart calculator &amp; product finder</summary><p>I turn your prices and terms into precise formulas. A client enters their details, instantly sees the cost or the right option, and leaves a request.</p></details>
+          <details><summary>Data Science &amp; data analytics</summary><p>I gather data on sales, leads and ads and show what really makes money. Using Data Science methods, I build a forecast for the coming months so you can plan purchases and budget on numbers, not guesswork.</p></details>
+          <details><summary>Optimization: schedules, prices, routes</summary><p>I calculate the best option where it's easy to slip up by hand: staff schedules, prices, budget allocation, delivery. These are applied-math problems, and I solve them with code.</p></details>
+          <details><summary>AI bot &amp; software for your idea</summary><p>I build a bot that answers only from your data and doesn't make things up, or software for your project: from logic and algorithms to a working version.</p></details>
+        </div>
       </article>
     </div>
   </section>
@@ -484,8 +574,8 @@ html.tw .tw-on{visibility:visible!important}
       <div class="cf-stage">
         <div class="cf-item live" data-name="Sunny vibe" data-sub="Palm trees, sunset and an open-world game style — for profile pictures, streams and social media"><img loading="lazy" decoding="async" src="../img/hero-illustr.jpg" alt="AI avatar in an illustrated game style"><video src="../video/v-sunshine.mp4" muted loop playsinline preload="none"></video></div>
         <div class="cf-item live" data-name="Business look" data-sub="A restrained business look for your site, LinkedIn and ads"><img loading="lazy" decoding="async" src="../img/av-pinstripe.jpg" alt="AI avatar in a white pinstripe suit"><video src="../video/v-pinstripe.mp4" muted loop playsinline preload="none"></video></div>
-        <div class="cf-item live" data-name="Royal look 👑" data-sub="A leader's look people remember at first sight"><img loading="lazy" decoding="async" src="../img/av-tron.jpg" alt="AI avatar on a throne"><video src="../video/v-tron.mp4?v=3" muted loop playsinline preload="none"></video></div>
-        <div class="cf-item live" data-name="Any location" data-sub="Any location in the world — no tickets, no shooting day"><img loading="lazy" decoding="async" src="../img/av-kamianets.jpg" alt="AI avatar in Kamianets-Podilskyi"><video src="../video/v-kamianets.mp4" muted loop playsinline preload="none"></video></div>
+        <div class="cf-item live" data-name="Royal look 👑" data-sub="A leader's look people remember at first sight"><img loading="lazy" decoding="async" src="../img/av-tron.jpg?v=2" alt="AI avatar on a throne"><video src="../video/v-tron.mp4?v=3" muted loop playsinline preload="none"></video></div>
+        <div class="cf-item" data-name="Any location" data-sub="Any location in the world — no tickets, no shooting day"><img loading="lazy" decoding="async" src="../img/av-kamianets.jpg" alt="AI avatar in Kamianets-Podilskyi"></div>
         <div class="cf-item live" data-name="Summer look" data-sub="A summer look full of light"><img loading="lazy" decoding="async" src="../img/av-riviera.jpg" alt="AI avatar in a beige linen suit"><video src="../video/v-linen.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M16 1 2 10l14 9z" fill="currentColor"/></svg></button><button class="cf-next" aria-label="Next"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1l14 9-14 9z" fill="currentColor"/></svg></button></div>
@@ -497,34 +587,37 @@ html.tw .tw-on{visibility:visible!important}
 
   <section class="sec" id="about">
     <div class="about">
-      <figure data-live="../video/v-about-code.mp4"><img loading="lazy" decoding="async" src="../img/about-hacker.jpg" alt="Oleksii in a hoodie working on a laptop" style="object-position:66% 50%"></figure>
+      <figure class="cut-fig"><img loading="lazy" decoding="async" src="../img/about-cut.png" alt="Oleksii in a hoodie working on a laptop"></figure>
       <div>
         <span class="kick mono">› About me</span>
         <h2 class="t">Hi, I'm Oleksii</h2>
-        <p>I build websites that don't just look good but are well thought out on the inside. I have a background in backend development and a degree in mathematics, so I see the whole site: from the first screen to how every enquiry is handled.</p>
-        <p>I studied <span class="term" tabindex="0" data-tip="Applied Mathematics (major 113) — maths used for real-world tasks: software, calculations, data analysis. It teaches you to think logically and solve hard problems.">Applied Mathematics</span> at <span class="term" tabindex="0" data-tip="Igor Sikorsky Kyiv Polytechnic Institute (KPI) — one of the strongest technical universities in Ukraine. It's hard to get in and demanding to study there, which makes it a good school for an engineer.">KPI</span>. There we studied <span class="term" tabindex="0" data-tip="Python — one of the most popular programming languages in the world. It's used for websites, automation and artificial intelligence. For you it means I can not only design a site but also make it work.">Python</span>, <span class="term" tabindex="0" data-tip="Algorithms — step-by-step ways to solve problems. They make a program run fast and without errors.">algorithms</span>, <span class="term" tabindex="0" data-tip="Artificial intelligence — programs that learn from data and find solutions on their own. I understand how it works inside, so I use it wisely in your project.">artificial intelligence</span>, <span class="term" tabindex="0" data-tip="Data Science — the science of data: drawing conclusions from numbers and tables, finding patterns and making the right decisions. It helps you understand clients and measure what really works.">Data Science</span> and models, and also built our first simple web pages. So even before all the buzz around AI, I had mastered the basics of the profession and trained my brain on complex logic.</p>
-        <p>Now I'm discovering a new direction — web design. But my foundation is still <span class="term" tabindex="0" data-tip="Backend — the invisible engine of a site: forms, enquiries, payments, the client database. A typical designer only does the look, while I can also make all of this work.">backend</span> and <span class="term" tabindex="0" data-tip="Maths teaches structured thinking. For you that means well-planned site logic, accurate calculations (calculators, prices, discounts) and decisions based on numbers, not guesses.">mathematics</span>.</p>
-        <p>I show you the <span class="term" tabindex="0" data-tip="The first screen is what people see as soon as they open a site, before scrolling. In a few seconds it decides whether a client stays, so I show it to you first.">first screen</span> right at the start, and then we refine the site together until you love it.</p>
-        <p>I'm also a developer: I write <span class="term" tabindex="0" data-tip="Python — the language behind Instagram, Netflix and most AI solutions. If your site needs logic (enquiries, calculations, integrations), you don't need to look for a separate programmer.">Python</span>, build web apps with <span class="term" tabindex="0" data-tip="Flask — a Python tool for the server side of a site: handling enquiries, user accounts, connecting to a database. That's developer level, not just designer level.">Flask</span> and <span class="term" tabindex="0" data-tip="Svelte — a modern tool for fast, interactive websites and apps. Pages built with it are light and load quickly even on a phone.">Svelte</span>, and set up <span class="term" tabindex="0" data-tip="Automation — when a program does the routine work instead of a person: enquiries land in a spreadsheet, clients get a reply on Telegram, reports are compiled automatically. It saves you time and money.">automations</span> and <span class="term" tabindex="0" data-tip="AI in business: a chatbot that answers clients, generated photos and copy, enquiry analysis. I understand how it works, so I pick what is genuinely useful for you.">AI solutions</span>. I've worked with <span class="term" tabindex="0" data-tip="A database is an organised store of information: clients, orders, products. I've worked with large databases and brought order to them, so your data stays structured and the site runs fast even with thousands of records.">large databases</span> and structured them. A separate passion of mine is <span class="term" tabindex="0" data-tip="Data Science — the science of drawing conclusions from numbers. For a business it means knowing who your clients are, what they buy and which ads actually pay off.">Data Science</span>.</p>
+        <p>I build websites that don't just look good but work the right way. I have a background in <span class="term" tabindex="0" data-tip="Backend — the invisible engine of a site: forms, enquiries, payments, the client database. A typical designer only does the look, while I can also make all of this work.">backend development</span> and a degree in <span class="term" tabindex="0" data-tip="Applied Mathematics (major 113) — maths used for real-world tasks: software, calculations, data analysis. It teaches you to think logically and solve hard problems.">Applied Mathematics</span> from <span class="term" tabindex="0" data-tip="Igor Sikorsky Kyiv Polytechnic Institute (KPI) — one of the strongest technical universities in Ukraine. It's hard to get in and demanding to study there, which makes it a good school for an engineer.">KPI</span>, so I understand site logic and structure at a deep level and build it the best way possible: services and catalogue, enquiry handling, client database, payments and user accounts, Telegram and CRM integrations, and automation of routine tasks.</p>
+        <div class="about-more" id="aboutMore">
+          <p>I studied <span class="term" tabindex="0" data-tip="Applied Mathematics (major 113) — maths used for real-world tasks: software, calculations, data analysis. It teaches you to think logically and solve hard problems.">Applied Mathematics</span> at <span class="term" tabindex="0" data-tip="Igor Sikorsky Kyiv Polytechnic Institute (KPI) — one of the strongest technical universities in Ukraine. It's hard to get in and demanding to study there, which makes it a good school for an engineer.">KPI</span>. There we studied <span class="term" tabindex="0" data-tip="Python — one of the most popular programming languages in the world. It's used for websites, automation and artificial intelligence. For you it means I can not only design a site but also make it work.">Python</span>, <span class="term" tabindex="0" data-tip="Algorithms — step-by-step ways to solve problems. They make a program run fast and without errors.">algorithms</span>, <span class="term" tabindex="0" data-tip="Artificial intelligence — programs that learn from data and find solutions on their own. I understand how it works inside, so I use it wisely in your project.">artificial intelligence</span>, <span class="term" tabindex="0" data-tip="Data Science — the science of data: drawing conclusions from numbers and tables, finding patterns and making the right decisions. It helps you understand clients and measure what really works.">Data Science</span> and models, and also built our first simple web pages. So even before all the buzz around AI, I had mastered the basics of the profession and trained my brain on complex logic.</p>
+          <p>Now I'm discovering a new direction — web design. But my foundation is still <span class="term" tabindex="0" data-tip="Backend — the invisible engine of a site: forms, enquiries, payments, the client database. A typical designer only does the look, while I can also make all of this work.">backend</span> and <span class="term" tabindex="0" data-tip="Maths teaches structured thinking. For you that means well-planned site logic, accurate calculations (calculators, prices, discounts) and decisions based on numbers, not guesses.">mathematics</span>.</p>
+          <p>I show you the <span class="term" tabindex="0" data-tip="The first screen is what people see as soon as they open a site, before scrolling. In a few seconds it decides whether a client stays, so I show it to you first.">first screen</span> right at the start, and then we refine the site together until you love it.</p>
+          <p>I'm also a developer: I write <span class="term" tabindex="0" data-tip="Python — the language behind Instagram, Netflix and most AI solutions. If your site needs logic (enquiries, calculations, integrations), you don't need to look for a separate programmer.">Python</span>, build web apps with <span class="term" tabindex="0" data-tip="Flask — a Python tool for the server side of a site: handling enquiries, user accounts, connecting to a database. That's developer level, not just designer level.">Flask</span> and <span class="term" tabindex="0" data-tip="Svelte — a modern tool for fast, interactive websites and apps. Pages built with it are light and load quickly even on a phone.">Svelte</span>, and set up <span class="term" tabindex="0" data-tip="Automation — when a program does the routine work instead of a person: enquiries land in a spreadsheet, clients get a reply on Telegram, reports are compiled automatically. It saves you time and money.">automations</span> and <span class="term" tabindex="0" data-tip="AI in business: a chatbot that answers clients, generated photos and copy, enquiry analysis. I understand how it works, so I pick what is genuinely useful for you.">AI solutions</span>. I've worked with <span class="term" tabindex="0" data-tip="A database is an organised store of information: clients, orders, products. I've worked with large databases and brought order to them, so your data stays structured and the site runs fast even with thousands of records.">large databases</span> and structured them. A separate passion of mine is <span class="term" tabindex="0" data-tip="Data Science — the science of drawing conclusions from numbers. For a business it means knowing who your clients are, what they buy and which ads actually pay off.">Data Science</span>.</p>
+        </div>
+        <button class="about-toggle mono" type="button" aria-expanded="false" aria-controls="aboutMore" data-more="Show more ↓" data-less="Show less ↑">Show more ↓</button>
         <div class="skills mono">
-          <span tabindex="0" data-tip="Started learning it recently to level up my design skills. Before that I was a backend developer.">Figma</span>
-          <span tabindex="0" data-tip="Started learning it recently to build sites quickly without code.">Tilda</span>
+          <span tabindex="0" data-tip="Where I design websites: the first screen, style options and layouts for phone and desktop.">Figma</span>
+          <span tabindex="0" data-tip="I build sites quickly without code when that suits the client better.">Tilda</span>
           <span tabindex="0" data-tip="Interested since 6th grade — over 15 years now. I learned it gradually for myself, so layout is nothing new to me.">HTML / CSS</span>
-          <span tabindex="0" data-tip="Ad creatives for social media and websites. They turn out well for me. Coming soon as a separate service.">Ad creatives<em class="soon">soon</em></span>
+          <span tabindex="0" data-tip="A framework for web app interfaces.">Svelte</span>
+          <span tabindex="0" data-tip="Ad creatives for social media and websites. I make them for a specific ad and audience.">Ad creatives</span>
           <span tabindex="0" data-tip="I already have finished work and I'm levelling up now.">Video editing</span>
           <span tabindex="0" data-tip="I generate AI avatars, photos and videos for websites and ads.">ImagineArt</span>
           <span tabindex="0" data-tip="Backend developer. I've been writing Python since my first year of university, around 2016.">Python</span>
           <span tabindex="0" data-tip="Started working with it at my first job as a backend developer.">Flask</span>
           <span tabindex="0" data-tip="A Python framework for backends and web apps. I have experience with it.">Django</span>
           <span tabindex="0" data-tip="I have experience with it: I build backend APIs with it.">FastAPI</span>
-          <span tabindex="0" data-tip="A framework for web app interfaces.">Svelte</span>
-          <span tabindex="0" data-tip="I work with databases, including large ones.">SQL</span>
           <span tabindex="0" data-tip="I have experience with it: I package apps in containers so they run the same on any server.">Docker</span>
-          <span tabindex="0" data-tip="Processing large datasets, both for Data Science and for work tasks.">Pandas</span>
           <span tabindex="0" data-tip="Studied it at KPI from my second year: different models and how to apply them.">Artificial intelligence</span>
-          <span tabindex="0" data-tip="A separate area of interest. Started at KPI in my second year: models and data analysis. Coming soon as a separate service.">Data Science<em class="soon">soon</em></span>
-          <span tabindex="0" data-tip="I set things up so routine tasks run on their own. Coming soon as a separate service.">Automation<em class="soon">soon</em></span>
-          <span tabindex="0" data-tip="Started learning it recently and progressing fast: I use it for websites, copy and automation.">Claude</span>
+          <span tabindex="0" data-tip="I set things up so routine tasks run on their own.">Automation</span>
+          <span tabindex="0" data-tip="I work with it every day: it helps me build websites, copy and automation faster and more precisely.">Claude</span>
+          <span tabindex="0" data-tip="A separate area of interest. Started at KPI in my second year: models and data analysis.">Data Science</span>
+          <span tabindex="0" data-tip="Processing large datasets, both for Data Science and for work tasks.">Pandas</span>
+          <span tabindex="0" data-tip="I work with databases, including large ones.">SQL</span>
         </div>
         <p class="skills-hint mono">Hover or tap a skill to learn more</p>
       </div>
@@ -537,11 +630,8 @@ html.tw .tw-on{visibility:visible!important}
     <p class="sub">You always see what's happening and approve every step.</p>
     <ol class="tl">
       <li><span class="tl-dot"></span><span class="tl-tag mono">Start</span><h3>A short chat</h3><p>You tell me about your business and clients and send photos and contacts.</p></li>
-      <li><span class="tl-dot"></span><span class="tl-tag mono">Style</span><h3>First screen</h3><p>I show you 2–3 style options and you pick one.</p></li>
-      <li><span class="tl-dot"></span><span class="tl-tag mono">Call</span><h3>We discuss the first screen</h3><p>We have a call and you tell me what you like and what to change.</p></li>
-      <li><span class="tl-dot"></span><span class="tl-tag mono">Build</span><h3>The whole site</h3><p>I put all the sections together and test them on phone and desktop.</p></li>
-      <li><span class="tl-dot"></span><span class="tl-tag mono">Review</span><h3>We review the site together</h3><p>I show you the finished site, we gather all edits in one list and agree on them.</p></li>
-      <li><span class="tl-dot"></span><span class="tl-tag mono">Final</span><h3>Final version</h3><p>I make the edits and check every section once more.</p></li>
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Style</span><h3>First screen</h3><p>I show you 2–3 style options, we pick one and discuss it together.</p></li>
+      <li><span class="tl-dot"></span><span class="tl-tag mono">Build</span><h3>The whole site</h3><p>I put all the sections together, we gather edits in one list and I make them.</p></li>
       <li class="fin"><span class="tl-dot"></span><span class="tl-tag mono">Launch</span><h3>Site online</h3><p>I put the site online and send you the link.</p></li>
     </ol>
   </section>
@@ -550,7 +640,7 @@ html.tw .tw-on{visibility:visible!important}
     <span class="kick mono">› FAQ</span>
     <h2 class="t">Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>How long does a website take?</summary><p>I show you the first screen in 1–2 days; a full landing page usually takes up to a week. The timing depends on how quickly you send copy and photos.</p></details>
+      <details><summary>How long does a website take?</summary><p>A simple landing page takes 1 to 3 days, usually 2. A more complex website takes one to two weeks. The timing depends on how complex the work is, how quickly you send copy and photos, whether images need to be found or created separately, and whether I need to write the copy myself.</p></details>
       <details><summary>What do you need from me?</summary><p>Your name, what you offer, prices, 6–10 photos of your work and contacts. If you don't have photos, I can find or generate them.</p></details>
       <details><summary>Can I ask for changes?</summary><p>Yes. We gather edits in one list, and I make them precisely, without redoing the whole site.</p></details>
       <details><summary>Will the site look good on a phone?</summary><p>Yes, I check every section separately on a phone: text doesn't overlap photos and buttons are easy to tap.</p></details>
@@ -595,6 +685,7 @@ document.querySelectorAll('.svc .card').forEach(card=>{const h=card.querySelecto
 const hd=document.querySelector('header'), bg=hd.querySelector('.burger');
 addEventListener('scroll',()=>hd.classList.toggle('small',scrollY>40),{passive:true});
 bg.addEventListener('click',()=>{const o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+
 function closeMenu(){hd.classList.remove('open');bg.setAttribute('aria-expanded',false)}
 hd.querySelectorAll('nav a, .hbtn, .logo').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('click',e=>{if(!hd.contains(e.target))closeMenu()});
@@ -794,15 +885,45 @@ links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io
   const opSeen=()=>{if(!op)return false;const r=op.getBoundingClientRect();return r.top<innerHeight*.92&&r.bottom>0};
   const onScr=()=>{if(scrollY>30&&opSeen()){goOffer();removeEventListener('scroll',onScr)}};
   addEventListener('scroll',onScr,{passive:true});
-  (async()=>{for(const [s,ms] of [['.status',32],['h1',48],['.lead',17]]){const el=h.querySelector(s);if(el)await type(el,ms)}heroDone=true;goOffer()})();
-  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);
-    const k=e.target.querySelector('.kick'),t=e.target.querySelector('h2.t');
-    (async()=>{if(k)await type(k,30);if(t)await type(t,40)})()}),{rootMargin:'0px 0px -20% 0px'});
-  document.querySelectorAll('.sec').forEach(s=>{s.querySelectorAll('.kick,h2.t').forEach(el=>{el.style.visibility='hidden'});io2.observe(s)});
+  (async()=>{for(const [s,ms] of [['.status',32],['h1',48],['.lead',17]]){const el=h.querySelector(s);if(el)await type(el,ms)}for(const li of h.querySelectorAll('.hero-list li'))await type(li,22);heroDone=true;goOffer()})();
+  // друкується лише перший екран; в інших заголовках — лише курсор у кінці, ніби текст уже надруковано
+  document.querySelectorAll('.sec h2.t').forEach(t=>{const c=document.createElement('span');c.className='tw-caret';t.append(c)});
 })();
+document.querySelectorAll('.about-toggle').forEach(b=>b.addEventListener('click',()=>{const m=b.previousElementSibling,o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?b.dataset.less:b.dataset.more;if(!o)b.closest('.about').scrollIntoView({block:'nearest',behavior:'smooth'});if(typeof fixTips==='function')fixTips()}));
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script defer src="../robot.js"></script>
 
+<script>
+(function(){
+const C={"help": "help", "sites": "sites", "clear": "clear", "intro": "Hi. I am Oleksii — I build websites with code.", "intro2": "One developer, many styles. What should I show?", "found": "found {n} first screens in {k} niches:", "styles": "pcs", "open": "opening {c}…", "cmds": "commands: {list}, <span class=\"hi\">sites</span>, <span class=\"hi\">clear</span>", "nf": "command “{c}” not found. try <span class=\"hi\">help</span>", "zoom": "click a site to enlarge it", "data": {"cars": [["kupe-profil", "PROFILE", "coupés · dark neon"], ["kupe-serpantyn", "SERPENTINE", "coupés · cinematic"], ["kupe-atlas", "ATLAS", "coupés · light studio"], ["prem-shliakh", "WAY", "car import from Europe"], ["prem-doba", "DAY", "premium car rental"], ["prem-vidblysk", "GLEAM", "detailing studio"], ["vant-tiaha", "TRACTION", "tractor units from Europe"], ["vant-zmina", "SHIFT", "dump truck rental"], ["vant-marshrut", "ROUTE", "freight transport"], ["vant-opora", "PILLAR", "truck service"]], "massage": [["masazh-temnyi", "HUSH", "massage · dark"], ["masazh-makro", "HUSH", "massage · macro"], ["masazh-kremovyi", "HUSH", "massage · cream"]], "real-estate": [["neruhomist-svitlyi", "HAVEN", "real estate · light"], ["neruhomist-kino", "HAVEN", "real estate · cinematic"], ["neruhomist-temnyi", "HAVEN", "real estate · dark"]], "dental": [["stom-strah", "CLEAR", "dental · no fear"], ["stom-zapys", "CLEAR", "dental · booking"], ["stom-poshepky", "CLEAR", "dental · whispered questions"]], "cafe": [["kava-teplyi", "PAUSE", "café · warm"], ["kava-muzeinyi", "PAUSE", "café · museum"], ["kava-temnyi", "PAUSE", "café · dark"]], "renovation": [["remont-monolit", "FOUNDATION", "renovation · monolith"], ["remont-teplo", "FOUNDATION", "renovation · cosy home"], ["remont-dopislya", "FOUNDATION", "renovation · before / after"], ["remont-kreslennya", "FOUNDATION", "renovation · blueprint"], ["remont-kviz", "FOUNDATION", "renovation · quiz"]]}, "pre": "../img/"};
+const B=document.getElementById('termBody'),CH=document.getElementById('termChips'),IN=document.getElementById('termIn'),BOX=document.getElementById('termBox');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const out=(h,c='term-ln')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;B.append(d);B.scrollTop=B.scrollHeight;return d};
+async function type(el,s,sp){for(const ch of s){el.textContent+=ch;B.scrollTop=B.scrollHeight;if(sp)await sleep(sp)}}
+const keys=Object.keys(C.data);
+function grid(list){const g=out('','term-grid');list.forEach(([id,n,l],k)=>{const w=document.createElement('div');w.className='term-w';w.style.animationDelay=k*60+'ms';
+  w.innerHTML='<b>'+n+' — '+l+'</b><img loading="lazy" src="'+C.pre+'demo-en/'+id+'.jpg" alt="'+n+'">';
+  w.onclick=()=>{BOX.querySelector('img').src=C.pre+'demo-en/'+id+'.jpg';BOX.showModal()};g.append(w)});
+  g.querySelector('img').addEventListener('load',()=>{B.scrollTop=g.offsetTop-40},{once:true});}
+let busy=false;
+async function run(cmd,typed){cmd=(cmd||'').trim().toLowerCase().replace(/[’`]/g,"'");if(!cmd||busy)return;busy=true;
+  const l=out('<span class="p">oleksii@portfolio:~$</span> ');if(typed)await type(l,cmd,40);else l.append(cmd);
+  if(cmd===C.help)out(C.cmds.replace('{list}',keys.map(k=>'<span class="hi">'+k+'</span>').join(', ')));
+  else if(cmd===C.sites){const n=keys.reduce((a,k)=>a+C.data[k].length,0);out(C.found.replace('{n}',n).replace('{k}',keys.length));
+    keys.forEach(k=>out('  '+k.padEnd(14)+' '+C.data[k].length+' '+C.styles,'term-ln mu'));out(C.zoom,'term-ln mu');}
+  else if(C.data[cmd]){out(C.open.replace('{c}',cmd),'term-ln mu');await sleep(250);grid(C.data[cmd]);}
+  else if(cmd===C.clear){B.innerHTML='';}
+  else out(C.nf.replace('{c}',cmd.replace(/</g,'&lt;')));
+  busy=false;}
+[C.sites,...keys].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>run(c);CH.append(b)});
+IN.addEventListener('keydown',e=>{if(e.key==='Enter'){run(IN.value);IN.value=''}});
+BOX.onclick=()=>BOX.close();
+let started=false;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();(async()=>{
+  const h=out('','term-ln');h.style.cssText='font:700 clamp(18px,2.2vw,26px)/1.3 Unbounded,sans-serif;color:#eafff1;margin-bottom:6px';await type(h,C.intro,30);
+  await type(out('','term-ln mu'),C.intro2,14);await sleep(300);await run(C.sites,true);await sleep(500);await run(keys[0],true);})()}},{threshold:.3}).observe(document.getElementById('term'));
+})();
+</script>
 </body>
 </html>
