@@ -462,7 +462,7 @@ html.tw .tw-on{visibility:visible!important}
 }
 
 /* стек: колонки з логотипами */
-.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:center}
+.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start}@media (min-width:901px){.stack>div:first-child{padding-top:24px}}
 .st-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:-16px}.st-tags span{border:1px solid var(--line);padding:5px 10px;color:var(--mute);font-size:11px}
 .st-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:560px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .st-run{display:flex;flex-direction:column;gap:14px;animation:stDown var(--d) linear infinite}
