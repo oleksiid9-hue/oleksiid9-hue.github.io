@@ -6,7 +6,7 @@
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oleksii — websites, AI avatars and video</title>
+<title>[experiment] Oleksii — websites, AI avatars and video</title>
 <meta name="description" content="Turnkey website design, AI avatars and video for business. Oleksii's portfolio.">
 <link rel="alternate" hreflang="uk" href="https://oleksiid9-hue.github.io/">
 <link rel="alternate" hreflang="en" href="https://oleksiid9-hue.github.io/en/">
@@ -476,8 +476,326 @@ html.tw .tw-on{visibility:visible!important}
  .st-tile{border-radius:18px;gap:7px}.st-tile b{font-size:12px}.st-tile i{display:none}}
 .st-wall.w3{display:none}@media (max-width:900px){.st-wall.w3{display:grid}}
 @media (prefers-reduced-motion:reduce){.st-run{animation:none}}
+
+/* ===== експеримент: структура як у prokhorenko.dev ===== */
+/* шапка-панель, що «пливе», з крапкою активного розділу і кнопкою */
+header{top:12px;margin:12px max(12px,calc(var(--edge) - 40px)) 0;border:1px solid var(--line);border-radius:16px;padding:14px 22px;background:rgba(5,8,6,.72)}
+header.small{padding-top:10px;padding-bottom:10px}
+@media (min-width:901px){header{padding-left:22px}}
+section[id]{scroll-margin-top:100px}
+.hbtn{display:none}
+@media (min-width:901px){
+  nav{gap:26px}
+  nav a{padding-left:0;transition:color .2s,padding .25s}
+  nav a.on{padding-left:14px}
+  nav a.on::after{left:0;right:auto;top:50%;bottom:auto;width:6px;height:6px;border-radius:50%;transform:translateY(-50%)}
+  .hbtn{display:inline-flex;align-items:center;height:42px;padding:0 18px;font:700 12px/1 Unbounded,sans-serif;letter-spacing:.03em;background:var(--green);color:#03140a;border-radius:10px;transition:.2s;flex:none}
+  .hbtn:hover{background:#7dffa8;box-shadow:0 0 24px rgba(var(--g-rgb),.45)}
+  .fab{display:none}
+}
+@media (max-width:900px){header{margin:8px 10px 0;top:8px;padding:10px 12px;border-radius:14px}}
+
+/* перший екран: рядок-мітка над заголовком і тонка лінія */
+.eyebrow{display:block;color:var(--green);font-size:12px;letter-spacing:.16em;margin-bottom:22px}
+.hero h1{text-transform:uppercase;letter-spacing:-.005em}
+.hero h1::after{content:"";display:block;height:1px;margin-top:28px;background:linear-gradient(90deg,var(--line),rgba(255,255,255,.18) 40%,transparent)}
+.hero .lead.who{margin-top:22px}
+
+/* заголовки секцій: великі, капсом, з номером розділу */
+main{counter-reset:secn}
+.sec .kick{counter-increment:secn;display:flex;align-items:center;gap:10px}
+.sec .kick::before{content:counter(secn,decimal-leading-zero);color:var(--mute);font-weight:600}
+.sec h2.t{text-transform:uppercase;font-size:clamp(28px,4vw,56px);line-height:1.04;letter-spacing:-.01em;max-width:18ch}
+.sec .sub{font-size:17px}
+
+/* послуги: сітка з тонких ліній і номери 01–04 */
+.svc{counter-reset:svc;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc .card{counter-increment:svc;position:relative;background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 30px 34px}
+.svc .card::before{content:counter(svc,decimal-leading-zero);font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--mute)}
+.svc .card::after{content:"";position:absolute;left:-1px;top:-1px;width:0;height:2px;background:var(--green);box-shadow:0 0 12px rgba(var(--g-rgb),.6);transition:width .5s ease}
+.svc .card:hover::after{width:calc(100% + 1px)}
+.svc h3{color:var(--ink);font-size:clamp(19px,1.8vw,24px)}
+.svc .card:hover h3{color:var(--green)}
+.svc summary{color:var(--mute)}
+.svc summary:hover{color:var(--ink)}
+
+/* стек: кругляші-«монети» ліворуч, текст праворуч */
+@media (min-width:901px){
+  .stack{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:center}
+  .stack>div:first-child{order:2;padding-top:0}
+  .stack .st-wall{order:1}
+}
+.st-tile{border-radius:50%;border-color:rgba(255,255,255,.1);background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.05),rgba(0,0,0,.4) 70%)}
+.st-tile i{top:auto;bottom:16%;right:auto;left:50%;transform:translateX(-50%);display:none}
+.st-tile img{width:38%}
+.st-tile b{font-size:12px}
+.st-tile:hover{border-color:var(--c)}
+@media (max-width:900px){.st-tile b{font-size:10.5px}.st-tile{gap:5px}}
+
+/* «Як ми працюємо»: текст ліворуч, 4 етапи 2×2 праворуч */
+.appr-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.appr-wrap .btn{margin-top:4px}
+.appr{list-style:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.appr li{position:relative;padding:28px 26px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.75,.2,1),background .3s}
+.appr li.in{opacity:1;transform:none}
+.appr li:nth-child(2){transition-delay:.1s}.appr li:nth-child(3){transition-delay:.2s}.appr li:nth-child(4){transition-delay:.3s}
+.appr li:hover{background:rgba(var(--g-rgb),.04)}
+.ap-n{display:block;color:var(--mute);font-weight:600;margin-bottom:18px}
+.appr .tl-tag{display:inline-block;color:var(--green);font-size:11px;letter-spacing:.12em;padding:3px 8px;border:1px solid rgba(var(--g-rgb),.4)}
+.appr h3{font:700 clamp(18px,1.7vw,22px)/1.2 Unbounded,sans-serif;margin:14px 0 8px}
+.appr p{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){.appr li{opacity:1;transform:none}}
+
+/* питання: заголовок ліворуч, список з номерами праворуч */
+.faq-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.faq-wrap .sub{margin-bottom:0}
+.faq-wrap .sub a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.faq{max-width:none;gap:0;counter-reset:fq;border-top:1px solid var(--line)}
+.faq details{counter-increment:fq;border:0;border-bottom:1px solid var(--line);background:none}
+.faq summary{padding:22px 4px;font:600 clamp(16px,1.4vw,18px)/1.35 Manrope,sans-serif;align-items:center;justify-content:flex-start}
+.faq summary::before{content:counter(fq,decimal-leading-zero);flex:none;width:40px;color:var(--mute);font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em}
+.faq summary::after{margin-left:auto}
+.faq summary:hover{color:var(--green)}
+.faq details p{padding:0 4px 22px 44px}
+
+/* контакти: текст і переваги ліворуч, бриф з номерами праворуч */
+.contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.perks{list-style:none;display:grid;gap:12px;margin-top:4px}
+.perks li{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.perks li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:none}
+.brief{border-top:1px solid var(--line)}
+.bf{display:grid;grid-template-columns:44px 1fr;gap:4px 0;padding:24px 0;border-bottom:1px solid var(--line)}
+.bf>.mono{color:var(--mute);font-weight:600;padding-top:4px}
+.bf h3{font:700 18px/1.3 Unbounded,sans-serif}
+.bf small{grid-column:2;color:var(--mute);font-size:14px}
+.chips{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:500 14px/1 Manrope,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);padding:11px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--green)}
+.chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#03140a}
+.bf .btn{grid-column:2;margin-top:16px;justify-self:start}
+.bf-ok{grid-column:2;color:var(--green);font-size:13px;min-height:1.4em;margin-top:8px}
+
+@media (max-width:900px){
+  .appr-wrap,.faq-wrap,.contact{grid-template-columns:1fr;gap:28px}
+  .sec h2.t{font-size:clamp(26px,8vw,40px)}
+  .svc .card{padding:24px 20px 28px}
+}
+@media (max-width:600px){
+  .appr{grid-template-columns:1fr}
+  .appr li{padding:22px 18px 26px}
+  .bf{grid-template-columns:34px 1fr}
+  .bf .btn{justify-self:stretch}
+}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('tw')</script>
+<style>
+/* стек: без зупинки, менші значки, більше видно одразу */
+.st-col{cursor:default;touch-action:auto}
+.st-wall{grid-template-columns:repeat(4,minmax(0,92px));justify-content:center;gap:12px}
+.st-run{gap:12px}
+.st-tile{gap:6px}
+.st-tile img{width:40%}
+.st-tile b{font-size:11px}
+.st-tile i{display:none}
+@media (max-width:900px){
+ .st-wall.w4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;height:440px}
+ .st-wall.w3{display:none!important}
+ .st-run{gap:9px}
+ .st-tile b{font-size:9.5px}
+ .st-tile{gap:4px}
+}
+</style>
+<style>
+/* послуги: сітка 01–08 у зеленій рамці */
+.svc{grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc .card{grid-column:span 3;border:0;background:#0a100c;padding:26px 24px}
+.svc .card.w6{grid-column:span 6}
+.svc .card:hover{box-shadow:inset 0 0 0 1px var(--green)}
+.svc-n{color:var(--green);font-size:11px;opacity:.75}
+.svc .card:not(.w6) h3{font-size:17px}
+.svc .card.svc-cta{justify-content:center;gap:12px;background:rgba(var(--g-rgb),.05)}
+.svc-cta h3{color:#fff}
+.svc-cta p{color:var(--mute);max-width:44ch}
+.svc-cta .btn{align-self:flex-start;margin-top:6px}
+@media (max-width:1100px){.svc .card,.svc .card.w6{grid-column:span 6}}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.svc .card,.svc .card.w6{grid-column:auto}.svc .card:not(.w6) h3{font-size:20px}}
+
+/* телефон у шапці */
+@property --ph-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.phone{display:inline-flex;align-items:center;gap:10px;flex:none;margin-left:auto;padding:9px 18px 9px 14px;border-radius:999px;border:1.5px solid transparent;color:#fff;font:700 14px/1 Manrope,sans-serif;letter-spacing:.02em;white-space:nowrap;
+ background:linear-gradient(#070b08,#070b08) padding-box,conic-gradient(from var(--ph-a),rgba(var(--g-rgb),.15) 0 62%,var(--green) 80%,rgba(var(--g-rgb),.15) 92%) border-box;animation:phSpin 5s linear infinite;transition:box-shadow .25s}
+.phone svg{color:var(--green);flex:none}
+.phone:hover{box-shadow:0 0 22px -6px var(--green)}
+.phone .ph-s{display:none}
+header .phone + .lang{margin-left:0}
+@keyframes phSpin{to{--ph-a:360deg}}
+@media (prefers-reduced-motion:reduce){.phone{animation:none}}
+@media (max-width:370px){.logo{font-size:15px!important}.phone{font-size:10.5px;padding:0 8px 0 7px}}
+@media (max-width:900px){header .lang{margin-left:0}}
+@media (max-width:600px){
+ header{gap:6px}
+ .phone{padding:0 10px 0 8px;height:36px;gap:5px;font-size:11.5px}
+ .phone svg{width:14px;height:14px}
+ .phone .ph-f{display:none}.phone .ph-s{display:inline}
+ header .lang{height:36px;padding:0 9px;font-size:0;gap:0}header .lang .cur{display:none}header .lang span:not(.cur){font-size:11px;color:var(--green)}
+ .logo{font-size:16.5px!important}
+ .burger.nb{height:36px;min-width:36px;padding:0 5px}
+ .burger.nb b{display:none}
+}
+
+/* під структуру prokhorenko: номер уже стоїть у .svc-n */
+.svc{counter-reset:none}.svc .card::before{content:none}
+</style>
+<style>
+/* шапка з телефоном: усе в один рядок на ноутбуці */
+@media (min-width:901px) and (max-width:1500px){
+ header .nav-label{display:none!important}
+ nav{gap:18px}nav a{white-space:nowrap}
+ .logo{font-size:28px!important}
+ .phone{padding:9px 14px 9px 12px;font-size:13px}
+ .phone .ph-f{display:none}.phone .ph-s{display:inline}
+}
+</style>
+<style>
+/* без ліній між розділами, без підписів-номерів над заголовками і без номерів у послугах */
+.sec{border-top:0}
+.sec .kick{display:none}
+.svc-n{display:none}
+@media (min-width:901px) and (max-width:1500px){nav{gap:16px}}
+</style>
+<style>
+/* роботи видно одразу: без кнопки згортання, без стрілок і без кнопки «Відкрити сайт» (сайт відкривається кліком по центральній картці) */
+#portfolio .pf-toggle,#portfolio .cf-ctrl,#portfolio .cf-link{display:none}
+#portfolio .cf-name{margin-top:18px}
+</style>
+<style>
+/* лабораторія: фільтри замість команд, рамка терміналу лишається */
+#term .term-chips{border-top:0;border-bottom:1px solid var(--line)}
+#term .term-chips button{border-radius:999px;padding:8px 14px}
+#term .term-chips button small{opacity:.6;font-size:11px;margin-left:2px}
+#term .term-chips button[aria-pressed="true"]{background:var(--green);color:#03140a;border-color:var(--green)}
+#term .term-chips button[aria-pressed="true"] small{opacity:.8}
+#term .term-grid{margin:10px 0 0}
+#term .term-chips button:not([aria-pressed="true"]):hover{background:rgba(var(--g-rgb),.12);color:var(--ink)}
+</style>
+<style>
+/* послуги: невеликий відступ між блоками, кожен блок окремо */
+.svc{gap:14px;background:none;border:0}
+.svc .card{border:1px solid var(--line)}
+</style>
+<style>
+/* послуги: блоки різної ширини (комп'ютер) */
+@media (min-width:1101px){
+.svc>.card:nth-child(1){grid-column:span 7}.svc>.card:nth-child(2){grid-column:span 5}.svc>.card:nth-child(3){grid-column:span 3}.svc>.card:nth-child(4){grid-column:span 5}.svc>.card:nth-child(5){grid-column:span 4}.svc>.card:nth-child(6){grid-column:span 4}.svc>.card:nth-child(7){grid-column:span 8}.svc>.card:nth-child(8){grid-column:span 5}.svc>.card:nth-child(9){grid-column:span 7}.svc>.card:nth-child(10){grid-column:span 3}.svc>.card:nth-child(11){grid-column:span 5}.svc>.card:nth-child(12){grid-column:span 4}.svc>.card:nth-child(13){grid-column:span 5}.svc>.card:nth-child(14){grid-column:span 7}
+.svc>.card:is(:nth-child(1),:nth-child(7),:nth-child(9),:nth-child(14)) h3{font-size:24px}
+.svc>.card:is(:nth-child(1),:nth-child(7),:nth-child(9)){padding:32px 34px}
+.svc>.card:is(:nth-child(3),:nth-child(10)) h3{font-size:16px}
+}
+</style>
+<style>
+/* форма: без номерів 01/02 */
+.bf{grid-template-columns:1fr}.bf>.mono{display:none}.bf>*{grid-column:1!important}
+/* FAQ: більші зелені номери, відповідь під текстом питання */
+.faq summary::before{width:52px;color:var(--green);font-size:16px}
+.faq details p{padding-left:72px}
+@media (max-width:600px){.faq summary::before{width:40px;font-size:14px}.faq details p{padding-left:60px}}
+</style>
+<style>
+/* карусель аватара: без кнопок і без опису під назвою */
+.cf-ctrl,.cf-sub{display:none!important}
+.cf-name{margin-top:18px}
+</style>
+<style>
+/* послуги: текст пояснення трохи праворуч */
+.svc details p{padding-left:16px}
+</style>
+<style>
+/* ключові слова в «Про мене»: без рамок терміналу */
+.about p .term{border:0;background:none;box-shadow:none;font:inherit;color:var(--green)}
+</style>
+<style>
+/* послуги: питання знову білі, як у 29.11; пояснення сірі */
+.svc summary{color:#fff}
+.svc summary:hover{color:var(--green)}
+</style>
+<style>
+/* етапи: картинка праворуч від тексту; зелене світло малює сайт (прибрати — .tl-img::before{display:none}) */
+.tl{max-width:1040px}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:40px;align-items:center}
+.tl li>.tl-tag{justify-self:start}
+.tl li>:not(.tl-dot):not(.tl-img){grid-column:1}
+.tl li{grid-template-rows:1fr auto auto auto 1fr}
+.tl li>.tl-tag{grid-row:2}.tl li>h3{grid-row:3}.tl li>p{grid-row:4}
+.tl-img{grid-column:2;grid-row:1/6;position:relative;margin:0}
+@media (min-width:761px){.tl li .tl-dot{top:calc(50% - 47px)}.tl li.fin .tl-dot{top:calc(50% - 52px)}}
+@media (max-width:760px){.tl li{grid-template-rows:none}.tl li>.tl-tag,.tl li>h3,.tl li>p{grid-row:auto}}
+.tl-img img{position:relative;display:block;width:100%;height:auto;z-index:1}
+.tl-img::before{content:none}
+@media (max-width:760px){.tl li{grid-template-columns:1fr}.tl-img{grid-column:1;grid-row:auto;max-width:300px;margin-top:14px}}
+</style>
+<style id="steps-bg">
+.tl::before,.tl::after{top:var(--startgap,6px)}
+.tl::after{max-height:calc(100% - var(--startgap,6px) - var(--endgap,6px))}
+.tl{max-width:980px}
+.tl li{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:270px;isolation:isolate}
+.tl li>:not(.tl-dot):not(.tl-img){position:relative;z-index:2}
+.tl li>p{max-width:46ch}
+.tl-img{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(58%,500px);margin:0;z-index:0;pointer-events:none;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.tl-img img{width:100%;height:auto;display:block}
+@media (max-width:760px){
+ .tl li{min-height:240px}
+ .tl-img{width:88%;right:-14px;opacity:.38;-webkit-mask-image:none;mask-image:none}
+ .tl li .tl-dot{top:calc(50% - 47px)}
+ .tl li.fin .tl-dot{top:calc(50% - 52px)}
+ .tl li.fin .tl-img{opacity:.24}
+}
+</style>
+<style id="menu-even">@media (max-width:900px){header nav{align-items:stretch}header nav a{display:block;text-align:center;width:auto}}</style>
+<style id="steps-pin">
+@media (min-width:761px){
+ .tl li>p{max-width:min(46ch,calc(100% - 340px))}
+ .tl-img{width:clamp(260px,calc(100% - 470px),500px);-webkit-mask-image:none;mask-image:none;opacity:1}
+}
+@media (max-width:760px){
+ .tl li{min-height:0;justify-content:flex-start}
+ .tl-img,.tl li.fin .tl-img{position:relative;top:auto;right:auto;transform:none;width:100%;max-width:340px;opacity:1;margin-top:14px}
+ .tl li .tl-dot{top:2px}
+ .tl li.fin .tl-dot{top:-3px}
+}
+</style>
+<style id="hdr-wide">
+@media (min-width:901px){
+ header{margin-left:12px;margin-right:12px;gap:18px}
+ header nav a{white-space:nowrap}
+ header .lang{height:40px;padding:0 14px;font-size:0;gap:0;border-radius:10px;border-color:rgba(var(--g-rgb),.45)}
+ header .lang .cur{display:none}
+ header .lang span:not(.cur){font-size:12px;color:var(--green);letter-spacing:.1em;font-weight:600}
+ header .lang:hover{border-color:var(--green);background:rgba(var(--g-rgb),.08)}
+}
+@media (min-width:901px){
+ @media (max-width:1200px){
+  header{gap:12px;padding-left:16px!important;padding-right:16px}
+  header nav{gap:12px}header nav a{font-size:11px;letter-spacing:.05em}
+  .logo{font-size:22px!important}
+  .hbtn{padding:10px 14px!important;font-size:12px!important}
+  .phone{font-size:12px;padding:8px 12px 8px 10px}
+ }
+ @media (max-width:1000px){header .hbtn{display:none}}
+}
+</style>
+<style id="steps-noimg">
+.tl li{min-height:0!important;justify-content:flex-start}
+.tl li>p{max-width:56ch!important}
+</style>
+<style id="brief-nolines">.brief,.brief .bf{border-top:0!important;border-bottom:0!important}</style>
+<style id="dna-css">
+#steps{position:relative}
+#steps .tl{position:relative;z-index:2}
+.dna{position:absolute;right:auto;top:0;width:340px;height:600px;z-index:1;pointer-events:none}
+@media (max-width:760px){.dna{left:auto!important;width:170px;right:-10px;opacity:.28}}
+</style>
+<style id="stack-title">@media (min-width:901px){#stack .t{font-size:clamp(26px,2.95vw,46px)}}</style>
 </head>
 <body id="top">
 
@@ -485,12 +803,14 @@ html.tw .tw-on{visibility:visible!important}
   <a class="logo" href="#top" title="Back to top">OLEKSII<b>.</b>DEV</a>
   <nav class="mono">
     <span class="nav-label" aria-hidden="true"><svg viewBox="0 0 24 20" width="20" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 3.5 8 1.5l8 2 6.5-2v15l-6.5 2-8-2-6.5 2z"/><path d="M8 1.5v15M16 3.5v15" opacity=".45"/><path d="M4 13.5c2-1 3.5-3 6-3.5s4 .5 5.5-1.5" stroke-dasharray="1.6 2"/><path d="m17.5 5.5 2.5 2.5m0-2.5-2.5 2.5"/></svg>Navigation:</span>
-    <a href="#portfolio">Portfolio</a>
     <a href="#services">Services</a>
-    <a href="#steps">Process</a>
+    <a href="#stack">Stack</a>
+    <a href="#portfolio">Portfolio</a>
     <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
+    <a href="#steps">Process</a>
   </nav>
+  <a class="phone" href="tel:+380955788725" aria-label="Call: +38 095 578 87 25"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="ph-f">+38 (095) 578 87 25</span><span class="ph-s">095 578 87 25</span></a>
+  <a class="hbtn" href="#contact">Discuss a project</a>
   <a class="lang mono" href="../" hreflang="uk" lang="uk" aria-label="Українська версія"><span>UA</span>/<span class="cur">EN</span></a>
   <button class="burger nb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 20" width="20" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 3.5 8 1.5l8 2 6.5-2v15l-6.5 2-8-2-6.5 2z"/><path d="M8 1.5v15M16 3.5v15" opacity=".45"/><path d="M4 13.5c2-1 3.5-3 6-3.5s4 .5 5.5-1.5" stroke-dasharray="1.6 2"/><path d="m17.5 5.5 2.5 2.5m0-2.5-2.5 2.5"/></svg><b>Navigation</b><i></i><i></i><i></i></button>
 </header>
@@ -498,6 +818,7 @@ html.tw .tw-on{visibility:visible!important}
 <main>
   <section class="hero">
     <div>
+      <span class="eyebrow mono">Websites • AI avatars • Video • Python</span>
       <h1>Websites, <em>AI avatars</em> and video for your business</h1>
       <p class="lead who"><b>Oleksii</b> — designer &amp; <span style="white-space:nowrap">Python developer</span></p>
       <ul class="hero-list"><li>Turnkey website</li><li>AI avatar: photos &amp; video</li><li>Reels editing</li><li>Python code: backend &amp; automation</li></ul>
@@ -510,7 +831,148 @@ html.tw .tw-on{visibility:visible!important}
     <div class="cut"><img src="../img/hero-cutout.png" alt="Oleksii touching a holographic screen with a website mockup" fetchpriority="high"></div>
   </section>
 
-  <section class="sec quests" id="portfolio">
+  <section class="sec" id="services">
+    <span class="kick mono">› What I do</span>
+    <h2 class="t">Services that bring you clients</h2>
+    <p class="sub">Pick one service or combine several into one project. The price depends on complexity, so we discuss it personally on Telegram.</p>
+    <div class="svc">
+      <article class="card">
+        <h3>Website, turnkey</h3>
+        <div class="more">
+          <details><summary>Competitor and audience research</summary><p>I study what competitors do and what your clients look for. The site speaks the buyer's language from day one.</p></details>
+          <details><summary>Design for phone and desktop</summary><p>I show 2–3 first-screen options, then the full page. It looks right on any screen.</p></details>
+          <details><summary>Copy, photos and a "Message me" button</summary><p>Clear copy and buttons placed where clients are ready to act. Fewer lost leads.</p></details>
+          <details><summary>Going live</summary><p>I host the site, connect the domain and check the speed. You get a link ready for ads.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Web services and stores</h3>
+        <div class="more">
+          <details><summary>Company website</summary><p>A few pages about your company, services and team. Clients find what they need and trust you.</p></details>
+          <details><summary>Online store</summary><p>Catalog, cart and payments. You take orders around the clock without a manager on the phone.</p></details>
+          <details><summary>Web app with accounts</summary><p>Personal accounts, bookings, calculators. Clients do on their own what used to take a call.</p></details>
+          <details><summary>Easy admin panel</summary><p>You change prices, photos and text yourself. No developer, no waiting.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Product design</h3>
+        <div class="more">
+          <details><summary>UX review and user flows</summary><p>I map how a visitor gets from landing to buying and remove the steps where they get lost.</p></details>
+          <details><summary>Prototype before development</summary><p>A clickable mockup you can test. Mistakes get fixed before anyone pays for them.</p></details>
+          <details><summary>Design system</summary><p>Shared colors, fonts and buttons. New pages come together faster and look consistent.</p></details>
+          <details><summary>Redesign</summary><p>I refresh an old site or service without breaking what clients are used to. The brand looks current.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Mobile apps</h3>
+        <div class="more">
+          <details><summary>iOS and Android</summary><p>An app that lives on your client's phone. Your brand is always within reach.</p></details>
+          <details><summary>One build for both platforms</summary><p>One codebase for iPhone and Android. Faster and cheaper than two separate apps.</p></details>
+          <details><summary>Integrations</summary><p>Payments, notifications, maps, your CRM. The app works with the tools you already use.</p></details>
+          <details><summary>Store publishing</summary><p>I prepare and publish the app on the App Store and Google Play. You don't need to learn their rules.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Desktop apps</h3>
+        <div class="more">
+          <details><summary>Windows and macOS</summary><p>A computer app built for a specific team task. It works even offline.</p></details>
+          <details><summary>Internal tools</summary><p>Accounting, reports, file processing. Routine work that took hours takes minutes.</p></details>
+          <details><summary>Document automation</summary><p>The app builds spreadsheets, invoices and reports on its own. Fewer manual errors.</p></details>
+          <details><summary>One codebase, every system</summary><p>One app runs on both Windows and macOS. You don't pay twice.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Telegram</h3>
+        <div class="more">
+          <details><summary>Bots for leads and bookings</summary><p>The bot takes requests, books time slots and answers common questions. Clients don't wait for a manager.</p></details>
+          <details><summary>Mini Apps</summary><p>A catalog, booking or account right inside Telegram. Nothing for the client to install.</p></details>
+          <details><summary>Automated messages</summary><p>Reminders, offers and order updates go out on their own. You don't write to everyone by hand.</p></details>
+          <details><summary>Connections to other services</summary><p>The bot sends data to spreadsheets, a CRM or payments. Everything in one place, no copy-paste.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Business systems</h3>
+        <div class="more">
+          <details><summary>CRM for clients</summary><p>All clients, requests and deals in one place. Nothing gets lost in messengers.</p></details>
+          <details><summary>LMS for training</summary><p>A platform with lessons, tests and access control. Train your team or clients without chaos.</p></details>
+          <details><summary>ERP and accounting</summary><p>Stock, orders and finances in one system. You see the real state of the business.</p></details>
+          <details><summary>Admin panels and dashboards</summary><p>Key numbers on one screen. You decide faster.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Python backend</h3>
+        <div class="more">
+          <details><summary>APIs with FastAPI</summary><p>A fast server side for a site, bot or app. Handles many users at once.</p></details>
+          <details><summary>Flask and Django</summary><p>Logic, user accounts and database work. Developer-level, not just design.</p></details>
+          <details><summary>Databases</summary><p>I structure clients, products and orders. The site stays fast even with thousands of records.</p></details>
+          <details><summary>Docker and servers</summary><p>I package the project so it runs reliably on a server. Fewer crashes after launch.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>AI and automation</h3>
+        <div class="more">
+          <details><summary>AI agents and assistants</summary><p>An assistant answers clients and handles simple tasks around the clock. Your team saves time.</p></details>
+          <details><summary>Workflow automation</summary><p>A request lands in a sheet, the client gets a reply, the report builds itself. Routine disappears.</p></details>
+          <details><summary>MCP servers and integrations</summary><p>I give AI access to your services and data. It doesn't just advise, it acts.</p></details>
+          <details><summary>AI that knows your documents</summary><p>Search and answers based on your guides and knowledge base (RAG). No made-up facts.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Data Science</h3>
+        <div class="more">
+          <details><summary>Clean data</summary><p>I clean and merge spreadsheets from different sources. You can trust the numbers.</p></details>
+          <details><summary>Sales and client analysis</summary><p>I show who buys what and when. You see where to invest.</p></details>
+          <details><summary>Forecasts</summary><p>Demand or lead forecasts based on history. Less overstock and downtime.</p></details>
+          <details><summary>Reports and charts</summary><p>Clear charts instead of raw tables. The result is visible at a glance.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>AI avatar: photos and video</h3>
+        <div class="more">
+          <details><summary>Your face in any look</summary><p>I create your digital double. New looks without a photographer or wardrobe.</p></details>
+          <details><summary>Photos for your site and ads</summary><p>Professional shots for your site, profile picture and ads. One style everywhere.</p></details>
+          <details><summary>Short videos with you</summary><p>I turn stills into videos for social media and ads. You're on camera even when you're busy.</p></details>
+          <details><summary>No shoot day</summary><p>No studio to rent and no crew to hire. You save time and budget.</p></details>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Reels editing and ad creatives</h3>
+        <div class="more">
+          <details><summary>Cutting pauses and bad takes</summary><p>Only the lively moments stay. People watch to the end.</p></details>
+          <details><summary>On-screen text</summary><p>Captions that read without sound, which is how most people watch.</p></details>
+          <details><summary>Ad creatives</summary><p>Banners and short clips for ads. Your ad gets noticed in the feed.</p></details>
+          <details><summary>Ready for Instagram and TikTok</summary><p>Vertical 9:16 at the right quality. Ready to post.</p></details>
+        </div>
+      </article>
+      <article class="card w6">
+        <h3>Growth and support</h3>
+        <div class="more">
+          <details><summary>New features</summary><p>I add sections, forms and features to a live site. It grows with your business.</p></details>
+          <details><summary>Technical support</summary><p>I keep everything running and fix issues fast. You don't lose clients.</p></details>
+          <details><summary>Audit and optimization</summary><p>I check speed, errors and usability. The site loads faster and sells better.</p></details>
+          <details><summary>Content updates</summary><p>I change text, prices and photos from your list. The site stays up to date.</p></details>
+        </div>
+      </article>
+      <article class="card w6 svc-cta">
+        <h3>Didn't find your task?</h3>
+        <p>Tell me what you need: I'll suggest a solution or combine several services into one project.</p>
+        <a class="btn btn-g" href="https://t.me/Oleksii_1999" target="_blank" rel="noopener">Message me on Telegram</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <div class="stack">
+      <div>
+        <span class="kick mono">› Stack</span>
+        <h2 class="t">Tools I work with</h2>
+        <p class="sub">Frontend, backend, data and AI — the modern stack today's websites and apps are built on.</p>
+      </div>
+      <div class="st-wall w4" aria-label="Tech stack"><div class="st-col" style="--d:38s"><div class="st-run"><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div></div></div><div class="st-col up" style="--d:42s"><div class="st-run"><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div></div></div><div class="st-col" style="--d:46s"><div class="st-run"><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div></div></div><div class="st-col up" style="--d:50s"><div class="st-run"><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div></div></div></div><div class="st-wall w3" aria-label="Tech stack"><div class="st-col" style="--d:38s"><div class="st-run"><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div></div></div><div class="st-col up" style="--d:42s"><div class="st-run"><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div></div></div><div class="st-col" style="--d:46s"><div class="st-run"><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec quests open" id="portfolio">
     <span class="kick mono">› Portfolio</span>
     <h2 class="t">Websites I've built</h2>
     <p class="sub">Each site is built for a specific niche and its customers.</p>
@@ -518,8 +980,8 @@ html.tw .tw-on{visibility:visible!important}
     <div class="works-wrap">
     <div class="cf cf-sites" id="sitesWheel" aria-roledescription="carousel" aria-label="Websites I've built">
       <div class="cf-stage">
-        <div class="cf-item" data-name="VÉLA — nail polish &amp; lipstick store" data-href="https://oleksiid9-hue.github.io/vela/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-vela.jpg" alt="VÉLA website"></div>
-        <div class="cf-item" data-name="AURELIAN — made-to-measure menswear" data-href="https://oleksiid9-hue.github.io/aurelian/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-aurelian.jpg" alt="AURELIAN website" style="object-position:50% 0"></div>
+        <div class="cf-item" data-name="VÉLA — nail polish &amp; lipstick store" data-href="https://oleksiid9-hue.github.io/vela/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-vela.jpg?v=1201" alt="VÉLA website"></div>
+        <div class="cf-item" data-name="AURELIAN — made-to-measure menswear" data-href="https://oleksiid9-hue.github.io/aurelian/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-aurelian-en.jpg?v=1202" alt="AURELIAN website" style="object-position:50% 0"></div>
         <div class="cf-item" data-name="SUZIRIA — an astrologer's website" data-href="https://oleksiid9-hue.github.io/suzirya/" data-go="Open website →"><img loading="lazy" decoding="async" src="../img/pf-oksana.jpg" alt="SUZIRIA website" style="object-position:50% 78%"></div>
       </div>
       <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M16 1 2 10l14 9z" fill="currentColor"/></svg></button><button class="cf-next" aria-label="Next"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1l14 9-14 9z" fill="currentColor"/></svg></button></div>
@@ -533,58 +995,13 @@ html.tw .tw-on{visibility:visible!important}
   <section class="sec" id="lab">
     <span class="kick mono">› Lab</span>
     <h2 class="t">Sites I am working on right now</h2>
-    <p class="sub">Demo sites for different niches: cars, massage, real estate, dental, café, renovation. Press a button or type a command and the terminal will show the first screens.</p>
+    <p class="sub">Demo sites for different niches: cars, massage, real estate, dental, café, renovation. Pick a niche in the filter to see the first screens. Click a screen to enlarge it.</p>
     <div class="term" id="term">
       <div class="term-bar"><i></i><i></i><i></i><span>oleksii@portfolio: ~/demo</span></div>
-      <div class="term-body" id="termBody"></div>
       <div class="term-chips" id="termChips"></div>
-      <label class="term-in"><span class="p">oleksii@portfolio:~$</span><input id="termIn" autocomplete="off" spellcheck="false" placeholder="type a command or press a button" aria-label="type a command or press a button"></label>
+      <div class="term-body" id="termBody"></div>
     </div>
     <dialog class="term-box" id="termBox"><img alt=""></dialog>
-  </section>
-
-  <section class="sec" id="services">
-    <span class="kick mono">› What I do</span>
-    <h2 class="t">Four services that bring you clients</h2>
-    <p class="sub">Pick one or combine them: a website, photos and videos of you, and reels for ads. The price depends on complexity, so we discuss it personally on Telegram.</p>
-    <div class="svc">
-      <article class="card">
-        <h3>Turnkey website</h3>
-        <div class="more">
-          <details><summary>Research on competitors and your clients</summary><p>I look at how competitors' sites work, who your clients are and what they're looking for. I build the structure on that, so the site answers their questions and leads to an enquiry.</p></details>
-          <details><summary>Design for phone and desktop</summary><p>First I show you the first screen, then the whole page. I offer a few style options, you choose, and we refine the design together. The site works just as well on a phone as on a computer.</p></details>
-          <details><summary>Photos, copy and a “Message” button</summary><p>I find or create photos, write clear copy and add buttons that let clients message you straight away on Telegram or Instagram.</p></details>
-          <details><summary>Going live</summary><p>I put the site online, check that everything loads fast and without errors, and hand you the finished link.</p></details>
-        </div>
-      </article>
-      <article class="card">
-        <h3>AI avatar: photos and video</h3>
-        <div class="more">
-          <details><summary>Your face in any look</summary><p>From a few of your photos I create an AI avatar — a digital copy of your face. Then we make any look you like: a business suit, an evening out, travel, a gaming style. We choose the look to match your wishes.</p></details>
-          <details><summary>Photos for your site, profile and ads</summary><p>I make several versions of each shot so you can pick the best: a photo for your site's first screen, a profile picture for social media, images for ads.</p></details>
-          <details><summary>Short videos of you</summary><p>I bring finished photos to life: a slight movement, a glance, a smile, a step. The result is short videos for stories, reels and your site.</p></details>
-          <details><summary>No studio, no shooting day</summary><p>No need to rent a studio, find a photographer or spend a whole day. A few of your photos are enough — I do the rest.</p></details>
-        </div>
-      </article>
-      <article class="card">
-        <h3>Reels editing</h3>
-        <div class="more">
-          <details><summary>I cut pauses and bad takes</summary><p>I trim everything unnecessary so the video feels dynamic and people watch it to the end.</p></details>
-          <details><summary>On-screen subtitles</summary><p>I add subtitles so the video makes sense even with the sound off.</p></details>
-          <details><summary>Vertical 9:16 format</summary><p>I make videos for the phone screen, with no black bars or cropped faces.</p></details>
-          <details><summary>Ready for Instagram and TikTok</summary><p>You get a file you can post right away.</p></details>
-        </div>
-      </article>
-      <article class="card">
-        <h3>Python, Data Science &amp; math for business</h3>
-        <div class="more">
-          <details><summary>Smart calculator &amp; product finder</summary><p>I turn your prices and terms into precise formulas. A client enters their details, instantly sees the cost or the right option, and leaves a request.</p></details>
-          <details><summary>Data Science &amp; data analytics</summary><p>I gather data on sales, leads and ads and show what really makes money. Using Data Science methods, I build a forecast for the coming months so you can plan purchases and budget on numbers, not guesswork.</p></details>
-          <details><summary>Optimization: schedules, prices, routes</summary><p>I calculate the best option where it's easy to slip up by hand: staff schedules, prices, budget allocation, delivery. These are applied-math problems, and I solve them with code.</p></details>
-          <details><summary>AI bot &amp; software for your idea</summary><p>I build a bot that answers only from your data and doesn't make things up, or software for your project: from logic and algorithms to a working version.</p></details>
-        </div>
-      </article>
-    </div>
   </section>
 
   <section class="sec" id="avatar">
@@ -598,6 +1015,7 @@ html.tw .tw-on{visibility:visible!important}
         <div class="cf-item live" data-name="Sunny vibe" data-sub="Palm trees, sunset and an open-world game style — for profile pictures, streams and social media"><img loading="lazy" decoding="async" src="../img/hero-illustr.jpg" alt="AI avatar in an illustrated game style"><video src="../video/v-sunshine.mp4" muted loop playsinline preload="none"></video></div>
         <div class="cf-item live" data-name="Business look" data-sub="A restrained business look for your site, LinkedIn and ads"><img loading="lazy" decoding="async" src="../img/av-pinstripe.jpg" alt="AI avatar in a white pinstripe suit"><video src="../video/v-pinstripe.mp4" muted loop playsinline preload="none"></video></div>
         <div class="cf-item live" data-name="Royal look 👑" data-sub="A leader's look people remember at first sight"><img loading="lazy" decoding="async" src="../img/av-tron.jpg?v=2" alt="AI avatar on a throne"><video src="../video/v-tron.mp4?v=3" muted loop playsinline preload="none"></video></div>
+        <div class="cf-item live" data-name="Parallel worlds" data-sub="Any world, any scene — no sets, no shooting day"><img loading="lazy" decoding="async" src="../img/av-worlds.jpg" style="object-position:50% 96%" alt="AI avatar among portals to parallel worlds"><video src="../video/v-worlds.mp4" style="object-position:50% 96%" muted loop playsinline preload="none"></video></div>
         <div class="cf-item live" data-name="Summer look" data-sub="A summer look full of light"><img loading="lazy" decoding="async" src="../img/av-riviera.jpg" alt="AI avatar in a beige linen suit"><video src="../video/v-linen.mp4" muted loop playsinline preload="none"></video></div>
       </div>
       <div class="cf-ctrl"><button class="cf-prev" aria-label="Previous"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M16 1 2 10l14 9z" fill="currentColor"/></svg></button><button class="cf-next" aria-label="Next"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1l14 9-14 9z" fill="currentColor"/></svg></button></div>
@@ -625,17 +1043,6 @@ html.tw .tw-on{visibility:visible!important}
     </div>
   </section>
 
-  <section class="sec" id="stack">
-    <div class="stack">
-      <div>
-        <span class="kick mono">› Stack</span>
-        <h2 class="t">Tools I work with</h2>
-        <p class="sub">Frontend, backend, data and AI — the modern stack today's websites and apps are built on. Drag a column up or down.</p>
-      </div>
-      <div class="st-wall w4" aria-label="Tech stack"><div class="st-col" style="--d:38s"><div class="st-run"><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div></div></div><div class="st-col up" style="--d:42s"><div class="st-run"><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div></div></div><div class="st-col" style="--d:46s"><div class="st-run"><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div></div></div><div class="st-col up" style="--d:50s"><div class="st-run"><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div></div></div></div><div class="st-wall w3" aria-label="Tech stack"><div class="st-col" style="--d:38s"><div class="st-run"><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#e34f26"><img src="../img/stack/html5-original.svg" alt="" loading="lazy"><b>HTML5</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#61dafb"><img src="../img/stack/react-original.svg" alt="" loading="lazy"><b>React</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#1572b6"><img src="../img/stack/css3-original.svg" alt="" loading="lazy"><b>CSS3</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4dabcf"><img src="../img/stack/numpy-original.svg" alt="" loading="lazy"><b>NumPy</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#9a6bff"><img src="../img/stack/vitejs-original.svg" alt="" loading="lazy"><b>Vite</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#f7df1e"><img src="../img/stack/javascript-original.svg" alt="" loading="lazy"><b>JavaScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#38bdf8"><img src="../img/stack/tailwindcss-original.svg" alt="" loading="lazy"><b>Tailwind CSS</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/nextjs-original.svg" alt="" loading="lazy" class=inv><b>Next.js</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-shadcnui.svg" alt="" loading="lazy"><b>shadcn/ui</b><i class="mono">Frontend</i></div></div></div><div class="st-col up" style="--d:42s"><div class="st-run"><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3776ab"><img src="../img/stack/python-original.svg" alt="" loading="lazy"><b>Python</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#049688"><img src="../img/stack/fastapi-original.svg" alt="" loading="lazy"><b>FastAPI</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#2496ed"><img src="../img/stack/docker-original.svg" alt="" loading="lazy"><b>Docker</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#3178c6"><img src="../img/stack/typescript-original.svg" alt="" loading="lazy"><b>TypeScript</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/flask-original.svg" alt="" loading="lazy" class=inv><b>Flask</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#44b78b"><img src="../img/stack/django-plain.svg" alt="" loading="lazy"><b>Django</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#f05032"><img src="../img/stack/git-original.svg" alt="" loading="lazy"><b>Git</b><i class="mono">DevOps</i></div><div class="st-tile" style="--c:#5fa04e"><img src="../img/stack/nodejs-original.svg" alt="" loading="lazy"><b>Node.js</b><i class="mono">Backend</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/github-original.svg" alt="" loading="lazy" class=inv><b>GitHub</b><i class="mono">DevOps</i></div></div></div><div class="st-col" style="--d:46s"><div class="st-run"><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div><div class="st-tile" style="--c:#e70488"><img src="../img/stack/pandas-original.svg" alt="" loading="lazy"><b>Pandas</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#d97757"><img src="../img/stack/si-claude.svg" alt="" loading="lazy"><b>Claude</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#ff3e00"><img src="../img/stack/svelte-original.svg" alt="" loading="lazy"><b>Svelte</b><i class="mono">Frontend</i></div><div class="st-tile" style="--c:#4169e1"><img src="../img/stack/postgresql-original.svg" alt="" loading="lazy"><b>PostgreSQL</b><i class="mono">SQL</i></div><div class="st-tile" style="--c:#ffffff"><img src="../img/stack/si-openai.svg" alt="" loading="lazy"><b>OpenAI</b><i class="mono">AI</i></div><div class="st-tile" style="--c:#f37626"><img src="../img/stack/jupyter-original.svg" alt="" loading="lazy"><b>Jupyter</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#f7931e"><img src="../img/stack/scikitlearn-original.svg" alt="" loading="lazy"><b>scikit-learn</b><i class="mono">Data</i></div><div class="st-tile" style="--c:#a259ff"><img src="../img/stack/figma-original.svg" alt="" loading="lazy"><b>Figma</b><i class="mono">Design</i></div></div></div></div>
-    </div>
-  </section>
-
   <section class="sec" id="steps">
     <span class="kick mono">› How we work</span>
     <h2 class="t">From idea to website</h2>
@@ -649,14 +1056,19 @@ html.tw .tw-on{visibility:visible!important}
   </section>
 
   <section class="sec" id="faq">
-    <span class="kick mono">› FAQ</span>
-    <h2 class="t">Frequently asked questions</h2>
-    <div class="faq">
-      <details><summary>How long does a website take?</summary><p>A simple landing page takes 1 to 3 days, usually 2. A more complex website takes one to two weeks. The timing depends on how complex the work is, how quickly you send copy and photos, whether images need to be found or created separately, and whether I need to write the copy myself.</p></details>
-      <details><summary>What do you need from me?</summary><p>Your name, what you offer, prices, 6–10 photos of your work and contacts. If you don't have photos, I can find or generate them.</p></details>
-      <details><summary>Can I ask for changes?</summary><p>Yes. We gather edits in one list, and I make them precisely, without redoing the whole site.</p></details>
-      <details><summary>Will the site look good on a phone?</summary><p>Yes, I check every section separately on a phone: text doesn't overlap photos and buttons are easy to tap.</p></details>
-      <details><summary>How much does it cost?</summary><p>It depends on complexity and scope. Message me on Telegram — we'll discuss your project and I'll give you a price.</p></details>
+    <div class="faq-wrap">
+      <div>
+      <span class="kick mono">› FAQ</span>
+      <h2 class="t">Frequently asked questions</h2>
+        <p class="sub">Didn't find an answer? Message me on <a href="https://t.me/Oleksii_1999" target="_blank" rel="noopener">Telegram</a>.</p>
+      </div>
+      <div class="faq">
+        <details><summary>How long does a website take?</summary><p>A simple landing page takes 1 to 3 days, usually 2. A more complex website takes one to two weeks. The timing depends on how complex the work is, how quickly you send copy and photos, whether images need to be found or created separately, and whether I need to write the copy myself.</p></details>
+        <details><summary>What do you need from me?</summary><p>Your name, what you offer, prices, 6–10 photos of your work and contacts. If you don't have photos, I can find or generate them.</p></details>
+        <details><summary>Can I ask for changes?</summary><p>Yes. We gather edits in one list, and I make them precisely, without redoing the whole site.</p></details>
+        <details><summary>Will the site look good on a phone?</summary><p>Yes, I check every section separately on a phone: text doesn't overlap photos and buttons are easy to tap.</p></details>
+        <details><summary>How much does it cost?</summary><p>It depends on complexity and scope. Message me on Telegram — we'll discuss your project and I'll give you a price.</p></details>
+      </div>
     </div>
   </section>
 
@@ -666,7 +1078,11 @@ html.tw .tw-on{visibility:visible!important}
         <span class="kick mono">› Contact</span>
         <h2 class="t">Ready to start your mission?</h2>
         <p class="sub">Tell me what you do and I'll suggest where to start. I reply within a day.</p>
-        <a class="btn btn-g" href="https://t.me/Oleksii_1999" target="_blank" rel="noopener">Message on Telegram</a>
+        <ul class="perks"><li>I reply within a day</li><li>You see the first screen right at the start</li><li>Edits are made precisely, without redoing the whole site</li></ul>
+      </div>
+      <div class="brief" data-msg="Hi! I'm interested in: " data-ok="Copied — paste it into the Telegram chat">
+        <div class="bf"><span class="mono">01</span><h3>What do you need?</h3><small>Pick one or several</small><div class="chips"><button type="button" aria-pressed="false">Turnkey website</button><button type="button" aria-pressed="false">AI avatar: photos & video</button><button type="button" aria-pressed="false">Reels editing</button><button type="button" aria-pressed="false">Python code</button><button type="button" aria-pressed="false">Business analytics</button><button type="button" aria-pressed="false">Relational database</button></div></div>
+        <div class="bf"><span class="mono">02</span><h3>Message me</h3><small>Your picks are copied — just paste them into the chat</small><a class="btn btn-g" href="https://t.me/Oleksii_1999" target="_blank" rel="noopener">Message on Telegram</a><p class="bf-ok" aria-live="polite"></p></div>
       </div>
     </div>
   </section>
@@ -709,7 +1125,7 @@ document.addEventListener('click',e=>{if(!hd.contains(e.target))closeMenu()});
   io.observe(c);if(h)io.observe(h);})();
 
 // етапи: кожен пункт напливає справа, лінія заповнюється зеленим
-(()=>{const tl=document.querySelector('.tl');if(!tl)return;const li=[...tl.children];const gap=()=>tl.style.setProperty('--endgap',(li[li.length-1].offsetHeight-16)+'px');gap();addEventListener('resize',gap);
+(()=>{const tl=document.querySelector('.tl');if(!tl)return;const li=[...tl.children];const gap=()=>{const d=li[li.length-1].querySelector('.tl-dot').getBoundingClientRect(),f=li[0].querySelector('.tl-dot').getBoundingClientRect(),t=tl.getBoundingClientRect();tl.style.setProperty('--endgap',Math.max(0,t.bottom-(d.top+d.height/2))+'px');tl.style.setProperty('--startgap',Math.max(0,f.top+f.height/2-t.top)+'px')};gap();addEventListener('resize',gap);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
     const n=li.filter(x=>x.classList.contains('in')).length;tl.style.setProperty('--fill',(n/li.length*100)+'%')}}),{threshold:.35,rootMargin:'0px 0px -10% 0px'});
   li.forEach(x=>io.observe(x));})();
@@ -737,8 +1153,9 @@ document.querySelectorAll('.cf').forEach(sec=>{
     const go=sec.querySelector('.cf-go'); if(go){const d=items[cur].dataset;go.href=d.href;go.textContent=d.go;if(d.href.startsWith('#'))go.removeAttribute('target');else go.target='_blank'}
     [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
   }
-  function go(i){cur=(i+N)%N;render();restart()}
-  function restart(){clearInterval(timer);if(!reduce&&seen)timer=setInterval(()=>go(cur+1),4500)}
+  function go(i){cur=(i+N)%N;sec._mv=Date.now();render();restart()}   // _mv: мить перемикання — фото ще їде, курсор «з'їжджає» з нього
+  function restart(){clearInterval(timer);if(!reduce&&seen){let due=Date.now()+4500;   // не гортаємо далі, поки відео фото не дограло до кінця
+    timer=setInterval(()=>{const p=sec.querySelector('.cf-item.live.play,.cf-item.live.on'),v=p&&p._z&&p.querySelector('video');if(v&&v.duration)due=Math.max(due,(p._ps||Date.now())+v.duration*1000+1200);if(Date.now()>=due)go(cur+1)},250)}}
   sec.querySelector('.cf-prev').onclick=()=>go(cur-1);
   sec.querySelector('.cf-next').onclick=()=>go(cur+1);
   items.forEach((it,i)=>it.addEventListener('click',()=>{if(i!==cur)go(i);else if(it.dataset.href){const h=it.dataset.href;h.startsWith('#')?location.hash=h:open(h,'_blank','noopener')}}));
@@ -771,13 +1188,13 @@ function holdToLive(el,on,isOn){let t=0,x=0,y=0,sy=0,held=false;addEventListener
 document.querySelectorAll('.cf-item.live').forEach(it=>{const v=it.querySelector('video'),w=it.closest('.cf'),hov=()=>matchMedia('(hover:hover)').matches;
   // відео запускаємо одразу в момент дотику (телефони дозволяють відтворення лише так), а показуємо після лазера
   const go=()=>{if(it._z)it.classList.add('play')};
-  const on=()=>{if(!it.classList.contains('on')||it._z)return;if(v.preload==='none')v.preload='auto';it._z=1;w.classList.add('rage');window.botTease&&window.botTease(true);
+  const on=()=>{if(!it.classList.contains('on')||it._z)return;if(v.preload==='none')v.preload='auto';it._z=1;it._ps=Date.now();w.classList.add('rage');window.botTease&&window.botTease(true);
     try{v.currentTime=0}catch(_){}v.play().catch(()=>{});
     if(window.botZap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.botZap(it,()=>{})}v.addEventListener('timeupdate',go,{once:true});setTimeout(go,800);if(!hov())w.dispatchEvent(new Event('mouseenter'))};
   const off=()=>{if(!it._z)return;it._z=0;window.botZap&&window.botZap(null);it.classList.remove('play');w.classList.remove('rage');window.botTease&&window.botTease(false);v.pause();if(!hov())w.dispatchEvent(new Event('mouseleave'))};
   it._off=off;it._on=on;
   it.addEventListener('mouseenter',()=>{if(hov())on()});
-  it.addEventListener('mouseleave',()=>{if(hov())off()});
+  it.addEventListener('mouseleave',()=>{if(Date.now()-(w._mv||0)<900)return;if(hov())off()});   // поки фото їде в центр — не гасимо лазер, інакше робот запускає його вдруге
   it.addEventListener('click',()=>{if(hov()){if(it.matches(':hover'))on();return}if(Date.now()-(it._sup||0)<600)return;it._z?off():on()});
   holdToLive(it,on,()=>!!it._z);});
 
@@ -909,32 +1326,26 @@ document.querySelectorAll('.about-toggle').forEach(b=>b.addEventListener('click'
 <script>
 (function(){
 const C={"help": "help", "sites": "sites", "clear": "clear", "intro": "Hi. I am Oleksii — I build websites with code.", "intro2": "One developer, many styles. What should I show?", "found": "found {n} first screens in {k} niches:", "styles": "pcs", "open": "opening {c}…", "cmds": "commands: {list}, <span class=\"hi\">sites</span>, <span class=\"hi\">clear</span>", "nf": "command “{c}” not found. try <span class=\"hi\">help</span>", "zoom": "click a site to enlarge it", "data": {"cars": [["kupe-profil", "PROFILE", "coupés · dark neon"], ["kupe-serpantyn", "SERPENTINE", "coupés · cinematic"], ["kupe-atlas", "ATLAS", "coupés · light studio"], ["prem-shliakh", "WAY", "car import from Europe"], ["prem-doba", "DAY", "premium car rental"], ["prem-vidblysk", "GLEAM", "detailing studio"], ["vant-tiaha", "TRACTION", "tractor units from Europe"], ["vant-zmina", "SHIFT", "dump truck rental"], ["vant-marshrut", "ROUTE", "freight transport"], ["vant-opora", "PILLAR", "truck service"]], "massage": [["masazh-temnyi", "HUSH", "massage · dark"], ["masazh-makro", "HUSH", "massage · macro"], ["masazh-kremovyi", "HUSH", "massage · cream"]], "real-estate": [["neruhomist-svitlyi", "HAVEN", "real estate · light"], ["neruhomist-kino", "HAVEN", "real estate · cinematic"], ["neruhomist-temnyi", "HAVEN", "real estate · dark"]], "dental": [["stom-strah", "CLEAR", "dental · no fear"], ["stom-zapys", "CLEAR", "dental · booking"], ["stom-poshepky", "CLEAR", "dental · whispered questions"]], "cafe": [["kava-teplyi", "PAUSE", "café · warm"], ["kava-muzeinyi", "PAUSE", "café · museum"], ["kava-temnyi", "PAUSE", "café · dark"]], "renovation": [["remont-monolit", "FOUNDATION", "renovation · monolith"], ["remont-teplo", "FOUNDATION", "renovation · cosy home"], ["remont-dopislya", "FOUNDATION", "renovation · before / after"], ["remont-kreslennya", "FOUNDATION", "renovation · blueprint"], ["remont-kviz", "FOUNDATION", "renovation · quiz"]]}, "pre": "../img/"};
-const B=document.getElementById('termBody'),CH=document.getElementById('termChips'),IN=document.getElementById('termIn'),BOX=document.getElementById('termBox');
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const out=(h,c='term-ln')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;B.append(d);B.scrollTop=B.scrollHeight;return d};
-async function type(el,s,sp){for(const ch of s){el.textContent+=ch;B.scrollTop=B.scrollHeight;if(sp)await sleep(sp)}}
-const keys=Object.keys(C.data);
-function grid(list){const g=out('','term-grid');list.forEach(([id,n,l],k)=>{const w=document.createElement('div');w.className='term-w';w.style.animationDelay=k*60+'ms';
-  w.innerHTML='<b>'+n+' — '+l+'</b><img loading="lazy" src="'+C.pre+'demo-en/'+id+'.jpg" alt="'+n+'">';
-  w.onclick=()=>{BOX.querySelector('img').src=C.pre+'demo-en/'+id+'.jpg';BOX.showModal()};g.append(w)});
-  g.querySelector('img').addEventListener('load',()=>{B.scrollTop=g.offsetTop-40},{once:true});}
-let busy=false;
-async function run(cmd,typed){cmd=(cmd||'').trim().toLowerCase().replace(/[’`]/g,"'");if(!cmd||busy)return;busy=true;
-  const l=out('<span class="p">oleksii@portfolio:~$</span> ');if(typed)await type(l,cmd,40);else l.append(cmd);
-  if(cmd===C.help)out(C.cmds.replace('{list}',keys.map(k=>'<span class="hi">'+k+'</span>').join(', ')));
-  else if(cmd===C.sites){const n=keys.reduce((a,k)=>a+C.data[k].length,0);out(C.found.replace('{n}',n).replace('{k}',keys.length));
-    keys.forEach(k=>out('  '+k.padEnd(14)+' '+C.data[k].length+' '+C.styles,'term-ln mu'));out(C.zoom,'term-ln mu');}
-  else if(C.data[cmd]){out(C.open.replace('{c}',cmd),'term-ln mu');await sleep(250);grid(C.data[cmd]);}
-  else if(cmd===C.clear){B.innerHTML='';}
-  else out(C.nf.replace('{c}',cmd.replace(/</g,'&lt;')));
-  busy=false;}
-[C.sites,...keys].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>run(c);CH.append(b)});
-IN.addEventListener('keydown',e=>{if(e.key==='Enter'){run(IN.value);IN.value=''}});
-BOX.onclick=()=>BOX.close();
-let started=false;
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();(async()=>{
-  const h=out('','term-ln');h.style.cssText='font:700 clamp(18px,2.2vw,26px)/1.3 Unbounded,sans-serif;color:#eafff1;margin-bottom:6px';await type(h,C.intro,30);
-  await type(out('','term-ln mu'),C.intro2,14);await sleep(300);await run(C.sites,true);await sleep(500);await run(keys[0],true);})()}},{threshold:.3}).observe(document.getElementById('term'));
+ const B=document.getElementById('termBody'),CH=document.getElementById('termChips'),BOX=document.getElementById('termBox');
+ const EN=document.documentElement.lang==='en',keys=Object.keys(C.data),ALL=EN?'all':'усі';
+ const total=keys.reduce((a,k)=>a+C.data[k].length,0);let seq=0;
+ function render(list){const g=document.createElement('div');g.className='term-grid';B.append(g);
+   list.forEach(([id,n,l],k)=>{const w=document.createElement('div');w.className='term-w';w.style.animationDelay=Math.min(k,12)*40+'ms';
+     w.innerHTML='<b>'+n+' — '+l+'</b><img loading="lazy" src="'+C.pre+'demo/'+id+'.jpg" alt="'+n+'">';
+     w.onclick=()=>{BOX.querySelector('img').src=C.pre+'demo/'+id+'.jpg';BOX.showModal()};g.append(w)})}
+ function show(f){const tok=++seq,list=f===ALL?keys.flatMap(k=>C.data[k]):C.data[f];B.innerHTML='';B.scrollTop=0;
+   CH.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+   const ln=document.createElement('div');ln.className='term-ln';ln.innerHTML='<span class="p">oleksii@portfolio:~$</span> ';
+   const cmd=document.createElement('span');ln.append(cmd);const cur=document.createElement('span');cur.className='tw-caret';ln.append(cur);B.append(ln);
+   const c=(EN?'search ':'пошук ')+(f===ALL?'--'+ALL:f);let i=0;
+   (function t(){if(tok!==seq)return;if(i<c.length){cmd.textContent+=c[i++];setTimeout(t,28);return}
+     cur.remove();const m=document.createElement('div');m.className='term-ln mu';m.textContent=(EN?'found: ':'знайдено: ')+list.length;B.append(m);render(list)})()}
+ [[ALL,total],...keys.map(k=>[k,C.data[k].length])].forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.f=k;
+   b.innerHTML=k+' <small>'+n+'</small>';b.onclick=()=>show(k);CH.append(b)});
+ BOX.onclick=()=>BOX.close();
+ CH.querySelector('button').setAttribute('aria-pressed','true');
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();show(ALL)}},{threshold:.25}).observe(document.getElementById('term'));
+
 })();
 </script>
 <script>
@@ -947,17 +1358,44 @@ document.querySelectorAll('.st-col').forEach(col=>{
  const half=()=>{const n=kids.length/2;return n&&kids[n]?kids[n].offsetTop-kids[0].offsetTop:0};
  const tick=t=>{const dt=Math.min(.05,(t-prev)/1000);prev=t;const h=half();
   if(h>0){if(y===null)y=-h/2;
-   if(!drag){const auto=(hover||rm)?0:dir*h/dur;y+=(auto+v)*dt;v*=Math.pow(.04,dt)}
+   if(!drag){const auto=rm?0:dir*h/dur;y+=(auto+v)*dt;v*=Math.pow(.04,dt)}
    y=((y%h)+h)%h-h;run.style.transform='translateY('+y+'px)'}
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick);
- col.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
- col.addEventListener('pointerleave',()=>{hover=false});
- col.addEventListener('pointerdown',e=>{drag=true;v=0;lastY=e.clientY;lastT=performance.now();col.setPointerCapture(e.pointerId);col.classList.add('drag');e.preventDefault()});
- col.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dy=e.clientY-lastY;y+=dy;v=dy/Math.max(.008,(now-lastT)/1000);lastY=e.clientY;lastT=now});
- const end=()=>{if(!drag)return;drag=false;col.classList.remove('drag');if(performance.now()-lastT>80)v=0;v=Math.max(-2500,Math.min(2500,v))};
- col.addEventListener('pointerup',end);col.addEventListener('pointercancel',end);
 });})();
+</script>
+<script>
+/* етапи 2×2: напливають при прокрутці */
+(()=>{const ls=[...document.querySelectorAll('.appr li')];if(!ls.length)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
+  ls.forEach(l=>io.observe(l))})();
+/* контакти: вибір пунктів і копіювання короткого повідомлення перед переходом у Telegram */
+(()=>{const b=document.querySelector('.brief');if(!b)return;const ok=b.querySelector('.bf-ok');
+  b.querySelectorAll('.chips button').forEach(c=>c.addEventListener('click',()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true')));
+  b.querySelector('.bf .btn').addEventListener('click',()=>{const s=[...b.querySelectorAll('.chips button[aria-pressed="true"]')].map(c=>c.textContent);
+    if(!s.length)return;const t=b.dataset.msg+s.join(', ')+'.';
+    try{navigator.clipboard.writeText(t).then(()=>{ok.textContent=b.dataset.ok}).catch(()=>{})}catch(_){}})})();
+</script>
+<script id="dna-js">
+// ДНК з точок у розділі «Від ідеї до сайту»: дві спіралі й перемички, повільно обертаються
+(()=>{const sec=document.getElementById('steps'),tl=sec&&sec.querySelector('.tl');if(!tl)return;
+const c=document.createElement('canvas');c.className='dna';c.setAttribute('aria-hidden','true');sec.appendChild(c);
+const x=c.getContext('2d'),red=matchMedia('(prefers-reduced-motion:reduce)').matches;let W=0,H=0,dpr=1,run=false,t=0,last=0;
+function fit(){const mob=innerWidth<=760,h=sec.querySelector('h2'),t0=mob?tl.offsetTop-30:h.offsetTop;c.style.top=t0+'px';c.style.height=(tl.offsetTop+tl.offsetHeight+30-t0)+'px';c.style.left=mob?'':(tl.offsetLeft+Math.min(tl.offsetWidth,980)-300)+'px';dpr=Math.min(devicePixelRatio||1,2);W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);draw()}
+const A=[70,255,150],B=[0,170,120];
+function col(f,z){const m=a=>Math.round(A[a]+(B[a]-A[a])*f),l=.25+.75*(z+1)/2;return `rgba(${m(0)},${m(1)},${m(2)},${l})`}
+function dot(px,py,r,cl){x.fillStyle=cl;x.fillRect(px-r/2,py-r/2,r,r)}
+function draw(){x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+ const cx=W/2,amp=Math.min(W*.34,140),k=Math.PI*2/Math.max(260,H/2.6),step=W<200?5:4.5;
+ for(let y=0;y<H;y+=step){const f=y/H,ph=y*k+t,wob=Math.sin(y*.011+t*.7)*6;
+  for(let s=0;s<2;s++){for(let j=-6;j<=6;j++){const p=ph+s*Math.PI+j*.05,z=Math.cos(p),px=cx+wob+amp*Math.sin(p);dot(px,y,1.4+1.6*(z+1)/2,col(f,z))}}}
+ const gap=W<200?12:14;
+ for(let y=gap/2;y<H;y+=gap){const f=y/H,ph=y*k+t,wob=Math.sin(y*.011+t*.7)*6,s1=Math.sin(ph),z=Math.cos(ph),n=Math.max(4,Math.round(Math.abs(s1)*amp*2/5));
+  for(let i=1;i<n;i++){const u=i/n,px=cx+wob+amp*s1*(1-2*u),zz=z*(1-2*u);dot(px,y,1.3+1.2*(zz+1)/2,col(f,zz).replace(/[\d.]+\)$/,m=>(parseFloat(m)*.8).toFixed(2)+')'))}}
+ x.globalCompositeOperation='source-over'}
+function loop(ts){if(!run)return;if(ts-last>30){t+=.018;last=ts;draw()}requestAnimationFrame(loop)}
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run&&!red){run=true;requestAnimationFrame(loop)}if(!v)run=false},{rootMargin:'100px'}).observe(c);
+addEventListener('resize',fit);addEventListener('load',fit);fit()})();
 </script>
 </body>
 </html>
